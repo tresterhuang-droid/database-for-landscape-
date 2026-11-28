@@ -992,5 +992,103 @@
   "type": "程序",
   "title": "權利變換計畫核定",
   "url": ""
+ },
+ {
+  "case": "fire-huwei-sugar",
+  "date": "2010",
+  "type": "衝突",
+  "title": "宿舍火災",
+  "url": ""
+ },
+ {
+  "case": "fire-huwei-sugar",
+  "date": "2014-05-08",
+  "type": "衝突",
+  "title": "又一棟燒毀，剩11棟",
+  "url": ""
+ },
+ {
+  "case": "fire-huwei-sugar",
+  "date": "2015-05-11",
+  "type": "衝突",
+  "title": "第三次起火",
+  "url": ""
+ },
+ {
+  "case": "fire-checheng",
+  "date": "2013",
+  "type": "衝突",
+  "title": "火災",
+  "url": ""
+ },
+ {
+  "case": "fire-hualien-tra",
+  "date": "2006",
+  "type": "衝突",
+  "title": "民權路宿舍火災",
+  "url": ""
+ },
+ {
+  "case": "fire-hualien-tra",
+  "date": "2011",
+  "type": "衝突",
+  "title": "舊火車站宿舍火災",
+  "url": ""
+ },
+ {
+  "case": "fire-hualien-tra",
+  "date": "2012",
+  "type": "衝突",
+  "title": "自由路、重慶路宿舍火災",
+  "url": ""
+ },
+ {
+  "case": "fire-shoushantang",
+  "date": "2024-03-10",
+  "type": "衝突",
+  "title": "燒雜草延燒，左護龍屋頂燒毀",
+  "url": ""
+ },
+ {
+  "case": "fire-shoushantang",
+  "date": "2025",
+  "type": "司法",
+  "title": "彰化地院判失火罪2月",
+  "url": ""
+ },
+ {
+  "case": "informal-penghu-power",
+  "date": "2019-08-03",
+  "type": "衝突",
+  "title": "縣府封閉出入口拆除舊電廠機房",
+  "url": ""
+ },
+ {
+  "case": "informal-chiayi-junyakusho",
+  "date": "2005-02-03",
+  "type": "程序",
+  "title": "古蹟評鑑暫不予指定",
+  "url": ""
+ },
+ {
+  "case": "informal-chiayi-junyakusho",
+  "date": "2009-05-21",
+  "type": "程序",
+  "title": "文建會逕列暫定古蹟",
+  "url": ""
+ },
+ {
+  "case": "informal-chiayi-junyakusho",
+  "date": "2010-02-08",
+  "type": "程序",
+  "title": "審議決議不指定",
+  "url": ""
+ },
+ {
+  "case": "informal-chiayi-junyakusho",
+  "date": "2010-11-30",
+  "type": "程序",
+  "title": "拆除完成",
+  "url": ""
  }
 ]
