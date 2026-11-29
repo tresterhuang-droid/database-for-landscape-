@@ -107,3 +107,4 @@ let log = [];
 try { log = require('child_process').execSync('git log --date=short --pretty=%ad%x09%h%x09%s', { cwd: root }).toString().trim().split('\n').map(l => l.split('\t')).filter(([, , s]) => s && !/^Initial commit|^同步/.test(s)).map(([d, h, s]) => ({ d, h, s })); } catch (e) {}
 fs.writeFileSync(path.join(root, 'docs/changelog.js'), '/* 由 tools/build.js 依 git 紀錄產生 */\nwindow.WAVE_LOG = ' + JSON.stringify(log) + ';\n');
 console.log(cases.length, 'cases,', bounds.features.length, 'boundaries,', official.features.length, 'official,', moi.length, 'moi,', events.length, 'events,');
+require('./build-en');

@@ -29,3 +29,6 @@ body>header .tally b{color:#fff}body>header .tally{color:#a0a0a0}
 body>footer{background:#1a1a1a;color:#a0a0a0;border-top:0}
 body>footer a{color:#fff}body>footer a:hover{color:var(--brand)}
 .foot-mark{height:28px;width:auto;vertical-align:middle;margin-right:10px;opacity:.9}
+/* 語言切換 */
+body>header a.lang{margin-left:auto;padding:3px 12px;border:1px solid #555;border-radius:999px;font-size:13px;letter-spacing:.08em;text-decoration:none;color:#fff}
+body>header a.lang:hover{border-color:var(--brand);color:var(--brand)}

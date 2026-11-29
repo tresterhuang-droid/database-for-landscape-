@@ -69,7 +69,7 @@ footer{padding:16px max(4vw,18px);border-top:1px solid var(--line);font-size:13p
 </head>
 <body>
 <header>
-  <div class="brand"><a class="brand-logo" href="https://waveintaiwan.com" title="台灣浪潮協會官網"><img src="brand/logo.png" srcset="brand/logo.png 1x, brand/logo@2x.png 2x" alt="社團法人台灣浪潮協會 Wave in Taiwan" height="44"></a><span class="brand-sub">城鄉觀測</span>　｜　<a href="./">回到地圖</a>　｜　<a href="method.html">收錄方法</a>　｜　<a href="data.html">資料下載</a></div>
+  <div class="brand"><a class="brand-logo" href="https://waveintaiwan.com" title="台灣浪潮協會官網"><img src="brand/logo.png" srcset="brand/logo.png 1x, brand/logo@2x.png 2x" alt="社團法人台灣浪潮協會 Wave in Taiwan" height="44"></a><span class="brand-sub">城鄉觀測</span><a class="lang" href="en/" hreflang="en" lang="en">EN</a>　｜　<a href="./">回到地圖</a>　｜　<a href="method.html">收錄方法</a>　｜　<a href="data.html">資料下載</a></div>
 </header>
 <main class="wrap">
   <h1>制度時間軸</h1>
@@ -109,5 +109,6 @@ footer{padding:16px max(4vw,18px);border-top:1px solid var(--line);font-size:13p
   draw();
 })();
 </script>
+<script>for(const a of document.querySelectorAll("a.lang"))a.addEventListener("click",e=>{if(location.hash){e.preventDefault();location.href=a.getAttribute("href")+location.hash}})</script>
 </body>
 </html>

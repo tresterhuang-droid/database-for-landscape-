@@ -1,0 +1,548 @@
+{
+ "aerotropolis": {
+  "name": "Taoyuan Aerotropolis (Airport Zone and Surrounding Areas)",
+  "summary": "To accommodate Taoyuan Airport’s third runway and expansion, a special district was designated and its land acquired by zone expropriation. It is the largest zone expropriation in Taiwan’s history, affecting more than 30,000 residents. Priority voluntary relocation began in 2022; because handover of resettlement housing and resettlement blocks was delayed, the final relocation deadline was extended from October 2024 to the end of 2026.",
+  "controversy": "The government justifies the public interest through airport expansion, industrial land and national gateway development, and local groups such as promotion associations have publicly backed faster expropriation. Opponents and a volunteer legal team question the excessive scope, argue that expropriating before planning turns urban planning into a tool for expropriation, and dispute how far the promise to “build first, demolish later” has been kept, as well as the price and quality of resettlement housing. In 2023 the Taipei High Administrative Court ruled for nine residents, finding that the review had not substantively examined public interest and necessity; other residents whose cases were finally lost filed for constitutional review in 2026.",
+  "period": "Proposed 2009, ongoing",
+  "area_note": "3,147.8 ha planned for zone expropriation; announced so far are the Airport Zone (1,413.2 ha) and Phase 1 of the surrounding areas (1,185.25 ha) (MOI Department of Land Administration, “Statistics of Announced Zone Expropriation Cases”, approved 10 May 2021); the special district plan covers about 4,564 ha in total",
+  "agency": "Civil Aeronautics Administration (MOTC); Taoyuan City Government",
+  "wave_view": "[Draft, pending association review] The crux of the Aerotropolis is not only how much compensation is paid, but the spatial politics by which a national project is translated into “expropriate everything”: the runway land the airport needs and a special district meant to balance its finances with development revenue are bound into a single procedure. Settlements like Zhuwei, with around a thousand households, have no column in the compensation register for their social ties, religious networks and industrial memory. The question worth pressing is whether the case for public interest can be layered: which land the airport needs to operate, and which land the project’s finances need."
+ },
+ "dapu": {
+  "name": "Dapu, Miaoli (Zhunan Science Park Surrounding Special District)",
+  "summary": "Miaoli County Government carried out zone expropriation for development around the Zhunan base of Hsinchu Science Park. In 2010 excavators driven into rice fields drew national attention; in 2013, while the residents’ self-help association was petitioning in Taipei, the county forcibly demolished four homes including the Chang Pharmacy. After litigation and negotiation, the Ministry of the Interior settled with the parties in 2017, and rebuilding of the Chang Pharmacy on its original site began in 2018.",
+  "controversy": "The county maintained that it acted lawfully for industrial development; former magistrate Liu Cheng-hung later still said everything had been done according to law. Expropriated households and their lawyers said negotiated purchase was a formality and that the Ministry never substantively examined necessity and public interest. In 2014 the Taichung High Administrative Court found the expropriation unlawful but rejected the claim for return of land as objectively impossible; it is regarded as the first land expropriation in Taiwan revoked by an administrative court. Farmers also note that few factories moved in after development and that the area has largely turned residential.",
+  "period": "From 2009; Chang Pharmacy rebuilt on site from 2018",
+  "area_note": "Official name: “Areas surrounding the Zhunan base of Hsinchu Science Park, Miaoli County”; more than 800 parcels expropriated; MOI Department of Land Administration statistics, approved 14 April 2009",
+  "agency": "Miaoli County Government (expropriation approved by the Ministry of the Interior)",
+  "wave_view": "[Draft, pending association review] Dapu became a turning point because it made visible the gap between “administration according to law” and legitimacy: the procedure was completed, the court confirmed it was unlawful, and yet the houses were gone. The question it leaves for the system is how prior review can bear real responsibility for scrutiny, when the courts can only confirm an error after the fact."
+ },
+ "wanbao": {
+  "name": "Wanbao, Miaoli (Houlong Technology Park)",
+  "summary": "Miaoli County Government planned to develop the Houlong Technology Park by zone expropriation over a large area of special agricultural land in Wanbao Village. Farmers organized resistance from 2008, and in 2011 the Ministry of the Interior’s Regional Planning Committee rejected the site as unsuitable. It is often seen as the first successful campaign against expropriation in contemporary Taiwan.",
+  "controversy": "The county pushed the project on grounds of demand for industrial land; the Wanbao Community Development Association and the self-help association said more than 70% of residents objected, stressing the many values of farmland and the state’s past investment in irrigation and farm roads. The committee’s review focused on rezoning special agricultural land, the need for an industrial zone and the suitability of the site. In 2025 Miaoli County proposed industrial reserve land in Zhunan and Houlong in its national land functional zoning, which the National Land Planning Review Committee did not approve; the land question remains open.",
+  "period": "Resistance from 2008; rejected by the Regional Planning Committee 2011",
+  "area_note": "Most of the plan area is special agricultural land where farmland consolidation has been completed",
+  "agency": "Miaoli County Government"
+ },
+ "shezi": {
+  "name": "Shezi Island, Taipei (Eco-Shezi Island)",
+  "summary": "After Typhoon Gloria in 1963, Shezi Island was designated a flood zone under building restrictions for more than half a century. Taipei City Government is pursuing “Eco-Shezi Island” through zone expropriation of the whole area. Negotiated purchase and public hearings began in 2025; at the end of May 2026 the city submitted the zone expropriation plan to the Ministry of the Interior, and in August the Land Expropriation Review Committee held a working group meeting. The city aims to begin demolition in 2027, start construction in 2028 and finish in 2041.",
+  "controversy": "The city cites the lifting of the long-standing building ban, flood control and comprehensive development as necessary, and says supporters are in the majority. The Shezi Island self-help association has collected more than a thousand objections, calling for the ban to be lifted and for rebuilding in place, and opposing the inclusion of all existing settlements in the expropriation. In April 2025 the Taipei High Administrative Court revoked the environmental impact assessment decision; the city has appealed and says the procedure is unaffected. Groups such as the Taiwan Association for Human Rights criticize the plan’s total budget of about NT$234.2 billion as financially unviable; scholars question using the public interest of an urban plan directly as the basis for zone expropriation.",
+  "period": "Building ban 1963; zone expropriation procedure from 2025",
+  "area_note": "Zone expropriation boundary published by Taipei City Government, about 303 ha as measured; the city expects two phases of about seven years of construction each",
+  "agency": "Taipei City Government",
+  "wave_view": "[Draft, pending association review] The paradox of Shezi Island is that more than fifty years of building restrictions were an arrangement under which the island bore flood risk for greater Taipei, and the solution now offered is to reorganize the island wholesale through state power once again. The question is not whether to develop, but whether “clear first, rebuild later” is the only path left. Proposals to retain the island’s nine settlements deserve to be assessed as a serious alternative, not treated as objections within a procedure."
+ },
+ "beishike": {
+  "name": "Beitou–Shilin Technology Park",
+  "summary": "Originally conceived as the Taipei Media Park, the project was later reframed as a technology park and developed by zone expropriation. The city applied “build first, demolish later” in two phases, constructing dedicated housing to resettle displaced households first. After expropriation the land was offered to investors through superficies rights; in 2025 Nvidia’s headquarters was confirmed for plots T17 and T18.",
+  "controversy": "Because “build first, demolish later” reduced conflict over demolition, the city often cites the case as a model of resettlement; a Control Yuan investigation has reviewed how demolition and resettlement were carried out. In recent years the dispute has shifted to superficies tenders and cancellations (Shin Kong Life withdrew from T17 and T18).",
+  "period": "Task force set up 2004; master plan in effect 2009",
+  "area_note": "Zone expropriation area; detailed plan covers 194.29 ha; MOI Department of Land Administration statistics, approved 5 March 2009",
+  "agency": "Taipei City Government"
+ },
+ "danhai": {
+  "name": "Danhai New Town Phase 2 (Danhai Science City)",
+  "summary": "Phase 1 of Danhai New Town has been developed, but Phase 2 stalled for years; the Control Yuan found overall progress seriously behind schedule. In 2024 the National Land Management Agency began assessing zone expropriation and surveying landowners for the first development area of Phase 2, and in July 2026 put the master and detailed plans for 662 ha on public exhibition under the name “Danhai Science City”, to be developed as a whole by zone expropriation.",
+  "controversy": "Officials cite industrial investment, the Danjiang Bridge and the capital region corridor policy as reasons. The new town’s past as a mainly residential development with vacancies and population below expectations has led observers to ask whether Phase 2’s industrial demand is real. Local responses after the exhibition remain to be followed.",
+  "period": "Development plan revised 2013; urban plan exhibited 2026",
+  "area_note": "First development area of the Phase 2 development zone; the whole new town special district is about 1,613.78 ha",
+  "agency": "National Land Management Agency, Ministry of the Interior"
+ },
+ "tucheng": {
+  "name": "Tucheng Deferred Development Area, New Taipei",
+  "summary": "Located around MRT Tucheng Station and the Jincheng interchange of National Freeway 3, the area’s development was restricted by a military building ban around an ammunition depot. The city plans comprehensive development by zone expropriation, securing about 55% of the land for public facilities including social housing, schools and parks.",
+  "controversy": "Public information is currently mostly the city’s own planning explanations; landowner views and disputes are yet to be added.",
+  "period": "Urban plan review from 2025",
+  "agency": "New Taipei City Government"
+ },
+ "puqian": {
+  "name": "Puqian Zone 4-7, Banqiao, New Taipei",
+  "summary": "On the border of Banqiao and Zhonghe, the city is using zone expropriation to clear a road bottleneck and add residential land, a park and social welfare facilities. In March 2026 the Ministry of the Interior’s land expropriation committee approved the compensation land ratio; the city expects to announce the expropriation at year’s end and start works in the first half of the following year.",
+  "controversy": "The city says about 75% of private land is held by owners who agree to take part. A small-scale “urban stitching” zone expropriation; information on disputes is yet to be added.",
+  "period": "Under review 2026",
+  "agency": "New Taipei City Government"
+ },
+ "bitan": {
+  "name": "North of Bitan Bridge, Xindian, New Taipei (Unit F)",
+  "summary": "North of the junction of National Freeway 3 and Bitan Bridge, the area is currently mostly gravel yards, scrub and grassland. It has about 150 landowners and some 180 buildings; a public hearing on the project plan and a briefing on the appraisal of structures were held in September 2025.",
+  "controversy": "Information yet to be added.",
+  "period": "Project plan public hearing 2025",
+  "agency": "New Taipei City Government"
+ },
+ "fengjiang": {
+  "name": "Expanded Fengjiang Area, New Taipei",
+  "summary": "Lying between Xinzhuang, Wugu and Taishan and designated for industrial development, the plan would use zone expropriation to bring in knowledge-based industries and corporate headquarters, in step with new ramps at the Wugu interchange and the Wugu–Taishan light rail.",
+  "controversy": "Information yet to be added.",
+  "period": "Approved by the New Taipei urban planning committee 2026; to be submitted to the Ministry of the Interior",
+  "area_note": "Master plan area",
+  "agency": "New Taipei City Government"
+ },
+ "a7": {
+  "name": "Airport MRT A7 Station District (Linkou)",
+  "summary": "Under the banner of an “action plan to improve ordinary people’s lives”, affordable housing and a dedicated industrial zone were planned, with zone expropriation carried out ahead of planning. Land for the affordable housing and industrial zone was pre-sold before the expropriation was announced, and works were badly delayed by mismatches between the urban plan boundary and cadastral records, among other problems.",
+  "controversy": "The Control Yuan formally censured the pre-sale before expropriation; the Ministry of the Interior said it was following Executive Yuan policy. The self-help association said compensation, calculated as the announced current land value plus a markup, fell far below post-development land prices, and protested that the lottery rules for allocating land left many original residents with worse plots on slopes and grave sites.",
+  "period": "Approved 2010; expropriation announced 2011",
+  "area_note": "Phase 1 zone expropriation area; project plan area 236.13 ha; MOI Department of Land Administration statistics, approved 8 August 2011",
+  "agency": "Ministry of the Interior (Construction and Planning Agency; Department of Land Administration)"
+ },
+ "hsr-taoyuan": {
+  "name": "HSR Taoyuan Station Special District (Qingpu)",
+  "summary": "One of five special districts planned along the high-speed rail and developed as a whole by zone expropriation. A speculative wave of rapid land turnover appeared as soon as the line opened.",
+  "controversy": "Information yet to be added (possible additions: compensation land ratio, change in land prices after development, investment in the station district).",
+  "period": "Around the opening of the high-speed rail",
+  "area_note": "MOI Department of Land Administration statistics, approved 23 December 1998",
+  "agency": "Ministry of the Interior; Ministry of Transportation and Communications"
+ },
+ "hsr-hsinchu": {
+  "name": "HSR Hsinchu Station Special District (Liujia, Zhubei)",
+  "summary": "One of the five high-speed rail special districts, developed by zone expropriation. Drawing on the Hsinchu Science Park workforce, it is regarded as the fastest-growing station district and became the basis of the case for the later Taiwan Knowledge Economy Park (Puyu Project).",
+  "controversy": "Information yet to be added (possible additions: how house prices and land value gains were distributed, transformation of farming settlements).",
+  "period": "Around the opening of the high-speed rail",
+  "area_note": "MOI Department of Land Administration statistics, approved 23 December 1998",
+  "agency": "Ministry of the Interior; Ministry of Transportation and Communications"
+ },
+ "tkep": {
+  "name": "Taiwan Knowledge Economy Flagship Park (formerly the Puyu Project)",
+  "summary": "In Zhubei and Qionglin near HSR Hsinchu Station, the special district is planned to combine housing and commerce, schools and knowledge industries. It failed to pass the Ministry of the Interior’s urban planning committee in 2016, and the county resubmitted a revised plan; in 2025 a pre-hearing briefing was held, and inter-ministerial coordination confirmed the national major project area as about 450 ha in total.",
+  "controversy": "Supporters (the county and local representatives) cite saturated land at the science park, industry–academia cooperation and jobs; county figures put opponents of zone expropriation at about 6%. The self-help association and scholars who oppose it say it will destroy a large area of prime farmland and displace Hakka farming settlements, call it “a fake park for real speculation”, and point to earlier land expropriated for schools that never moved in to question the demand.",
+  "period": "Designated a national major project 2004, ongoing",
+  "area_note": "Plan area about 435 to 450 ha, of which about 360 ha is proposed for zone expropriation",
+  "agency": "Hsinchu County Government"
+ },
+ "hsp3": {
+  "name": "Hsinchu Science Park Phase 3 (Erchongpu, Zhudong)",
+  "summary": "Toucong, Erchong and Sanchong in Zhudong were zoned for industry more than thirty years ago. After the Science Park Bureau abandoned expropriation in 1995, the county revived the plan under names such as the “Zhudong Erchongpu urban plan amendment”. In August 2025 the Ministry of the Interior’s land expropriation committee approved its review of the public interest and necessity assessment; in 2026 the Executive Yuan said it hoped review would be accelerated once procedures were complete.",
+  "controversy": "The county cites the Taoyuan–Hsinchu–Miaoli “Greater Silicon Valley” policy, industrial land reserves and social housing as the public interest, and says about 57 ha will be zoned agricultural so that unwilling owners can stay in place. The self-help association and environmental groups note that the area is a water quality and quantity protection zone, question expropriating more farmland while industrial zones stand idle, and fear a repeat of Dapu.",
+  "period": "Abandoned by the Science Park Bureau 1995; revived under a new name in recent years",
+  "area_note": "Master plan area; about 300 ha planned for zone expropriation",
+  "agency": "Hsinchu County Government"
+ },
+ "shuinan": {
+  "name": "Former Shuinan Airport, Taichung",
+  "summary": "After Shuinan Airport was relocated, the Council for Economic Planning and Development directed in 2004 that the site be developed by zone expropriation. The expropriation was announced in 2011, and works and the allocation of compensation land were completed in 2016, producing today’s Shuinan Economic and Trade Park and Central Park.",
+  "controversy": "The compensation land ratio in the southern zone was 40%, the statutory minimum; landowners sued, and the Supreme Administrative Court dismissed the case in 2015. A Control Yuan investigation also noted disputes over low announced land values.",
+  "period": "Zone expropriation decided 2004; announced 2011; works completed 2016",
+  "area_note": "South 128.37 ha + north 121.20 ha (approved separately); MOI Department of Land Administration statistics, approved 25 February 2011",
+  "agency": "Taichung City Government"
+ },
+ "wuri-jiude": {
+  "name": "Jiude, Wuri, Taichung",
+  "summary": "Near Daqing Station, shared by Taiwan Railway and the MRT, and MRT Jiude Station, the city is using zone expropriation to stitch together the blocks of surrounding readjustment zones; works began in 2025.",
+  "controversy": "Public information is mainly the city’s own publicity; landowner views are yet to be added.",
+  "period": "Works began 2025; completion expected 2027",
+  "area_note": "MOI Department of Land Administration statistics, approved 21 October 2022",
+  "agency": "Taichung City Government"
+ },
+ "hsr-taichung": {
+  "name": "HSR Taichung Station Special District (Wuri)",
+  "summary": "One of the five high-speed rail special districts, developed by zone expropriation. Early growth was slow; in recent years the MRT Green Line, exhibition and commercial development have made Taichung the busiest high-speed rail station after Taipei.",
+  "controversy": "Information yet to be added.",
+  "period": "Around the opening of the high-speed rail",
+  "area_note": "MOI Department of Land Administration statistics, approved 23 December 1998",
+  "agency": "Ministry of the Interior; Ministry of Transportation and Communications"
+ },
+ "hsr-changhua": {
+  "name": "HSR Changhua Station Special District (Tianzhong)",
+  "summary": "The area around HSR Changhua Station was developed by zone expropriation, and the county continues to sell by tender the buildable land acquired through it.",
+  "controversy": "Information yet to be added (possible additions: slow growth of the station district and land sales).",
+  "period": "Completed; buildable land being sold in stages",
+  "area_note": "MOI Department of Land Administration statistics, approved 17 August 2009",
+  "agency": "Changhua County Government"
+ },
+ "hsr-chiayi": {
+  "name": "HSR Chiayi Station Special District (Taibao)",
+  "summary": "One of the five high-speed rail special districts, developed by zone expropriation.",
+  "controversy": "Information yet to be added.",
+  "period": "Around the opening of the high-speed rail",
+  "area_note": "MOI Department of Land Administration statistics, approved 26 January 1999",
+  "agency": "Ministry of the Interior; Ministry of Transportation and Communications"
+ },
+ "hsr-tainan": {
+  "name": "HSR Tainan Station Special District (Shalun)",
+  "summary": "One of the five high-speed rail special districts, developed by zone expropriation. In recent years the Shalun Green Energy Science City, Academia Sinica’s southern campus, malls and exhibition venues have moved in; at the end of 2025 the Railway Bureau invited investment for the dedicated industrial zone.",
+  "controversy": "Information yet to be added (compare also the dispute over grass owl habitat at the Shalun site of Southern Taiwan Science Park Phase 4).",
+  "period": "Around the opening of the high-speed rail",
+  "area_note": "MOI Department of Land Administration statistics, approved 16 January 1999",
+  "agency": "Ministry of the Interior; Ministry of Transportation and Communications"
+ },
+ "stsp-ao": {
+  "name": "Southern Science Park Special District, Development Blocks A, B, C, D, E, N and O",
+  "summary": "Surrounding Southern Taiwan Science Park and the Shugu park across Anding, Shanhua and Xinshi. Expropriation was announced from November to December 2025, involving more than 2,000 landowners. In June 2026 the city granted TSMC about 15.46 ha of the dedicated industrial zone in Block A for expansion under a 50-year special superficies right.",
+  "controversy": "The city cites keeping advanced semiconductor processes rooted in Taiwan as grounds for urgency and public interest. Industrial land acquired by zone expropriation is being provided directly to a specific company through special superficies rights, and how that procedure and price were set deserves continued scrutiny; information on landowner and local views is yet to be added.",
+  "period": "Expropriation announced 2025; works and investment 2026",
+  "area_note": "MOI Department of Land Administration statistics, approved 31 October 2025",
+  "agency": "Tainan City Government"
+ },
+ "dashe": {
+  "name": "Dashe, Kaohsiung (Special Review of Conditional Areas)",
+  "summary": "The city reviewed public facilities, external transport and flood detention for the old settlement, using zone expropriation to add residential land and public facilities to house workers from nearby industrial parks. In December 2025 the land expropriation committee approved the public interest and necessity, and in September 2026 the Ministry of the Interior’s urban planning committee approved the plan.",
+  "controversy": "The city says it has the consent of more than 70% of landowners. Information on objections is yet to be added.",
+  "period": "Approved by the land expropriation committee 2025; by the urban planning committee 2026",
+  "area_note": "About 56 ha of new residential land and about 39 ha of public facilities",
+  "agency": "Kaohsiung City Government"
+ },
+ "arsenal205": {
+  "name": "205th Arsenal, Kaohsiung",
+  "summary": "At the heart of the Asia New Bay Area, the site is being developed by zone expropriation after the Ministry of National Defense’s arsenal moved out; the lottery allocation of compensation land and first registration are complete. Because of long-term soil contamination, remediation must proceed in three work zones, expected to finish in 2027 and 2029, before the whole site can be developed.",
+  "controversy": "Local attention focuses on how delays in remediation affect investment; the military funds the cleanup, and some buildings and suspected contamination points remain to be investigated.",
+  "period": "Urban plan 2013; soil remediation until 2029",
+  "area_note": "About 29.3 ha of building land and about 29.04 ha of public facilities; MOI Department of Land Administration statistics, approved 31 May 2018",
+  "agency": "Kaohsiung City Government"
+ },
+ "yilan-hsr": {
+  "name": "Yilan HSR Station Special District",
+  "summary": "The extension of the high-speed rail to Yilan was approved by the Executive Yuan in July 2026. Yilan Station will sit south of the county administrative centre, and a special district of about 420 ha around it is proposed for zone expropriation. The Railway Bureau hopes to complete Ministry of the Interior review by mid-2027.",
+  "controversy": "The government cites balanced development within the county and better transport. A monitoring alliance and experts question the opaque site selection and the possible loss of a large area of paddy fields, argue that relief of traffic on National Freeway 5 will be limited, note that nearby farmland prices have risen sharply, and ask whether land development interests are driving transport decisions.",
+  "period": "HSR extension to Yilan approved by the Executive Yuan 2026",
+  "area_note": "Planned area of the special district",
+  "agency": "Yilan County Government; Railway Bureau, MOTC"
+ },
+ "luodong": {
+  "name": "Luodong Industrial and Protection Zone, Yilan",
+  "summary": "Half a century ago, land beside the Luodong River was zoned industrial and protected for flood control and placed under long-term building restrictions. In 2018 the Ministry of the Interior’s urban planning committee approved the correction and amendment of the Luodong urban plan; in June 2026 the land expropriation committee approved the zone expropriation plan, and the release of the zone has entered its substantive stage.",
+  "controversy": "Officials and local representatives cite flood control, disaster prevention and land activation; information on the share returned to landowners and local views is yet to be added.",
+  "period": "Approved by the urban planning committee 2018; by the land expropriation committee 2026",
+  "area_note": "Around a hundred hectares",
+  "agency": "Yilan County Government"
+ },
+ "taitung-fengrong": {
+  "name": "Fengrong and Fengle, Taitung (South District)",
+  "summary": "The county is pursuing comprehensive development of the Dafeng area of Taitung City, planning a fire station, the Malan gathering house and about 1 ha of land for social housing. Title deeds were handed to 67 landowners in April 2026; works began after several failed tenders.",
+  "controversy": "Information yet to be added (possible additions: arrangements for the Malan Amis gathering house, reasons for failed tenders).",
+  "period": "About six years; title deeds issued 2026",
+  "area_note": "MOI Department of Land Administration statistics, approved 31 October 2019",
+  "agency": "Taitung County Government"
+ },
+ "wenzaizhen": {
+  "name": "Wenzizhen Land Readjustment, Xinzhuang and Taishan",
+  "summary": "New Taipei City is developing the Wenzizhen area by public land readjustment, in two zones divided by Zhongzheng Road. Zone 1 has more than 4,000 landowners and over 8,000 parcels before readjustment; the allocation results completed their public notice period in 2025, and uncontested land has been registered, while contested parcels remain to be resolved. Institutionally this is land readjustment, not zone expropriation: owners in principle keep title and contribute land for public facilities and development costs in proportion.",
+  "controversy": "The zone contains many existing homes and factories. The Meihua New Village self-help association says the land returned is not enough to rebuild homes and fears “a second Dapu”; anti-eviction groups demand the plan be sent back and redrawn, respecting the wishes of residents of lawful homes. The city cites comprehensive development after flood plain restrictions on the Tamsui River were lifted, and the need to address industrial pollution and clusters of illegal factories.",
+  "period": "Ministry of the Interior urban planning committee decided on public land readjustment 2014; urban plan issued 2020; Zone 1 allocation and registration 2025",
+  "area_note": "Zone 1 (north of Zhongzheng Road) about 276 ha and Zone 2 (south) about 122 ha, about 397 ha in total, the largest land readjustment in New Taipei’s history",
+  "agency": "Department of Land Administration, New Taipei City Government"
+ },
+ "liming": {
+  "name": "Liming Owner-Initiated Land Readjustment, Unit 2, Taichung (Liming Kindergarten)",
+  "summary": "The Liming owner-initiated readjustment zone is developed under the direction of a readjustment association. Liming Kindergarten, inside the zone, refused to take part and has been in litigation with the association for more than a decade; in January 2026 the court ruled for the association in the fifth retrial, ordering the kindergarten to demolish its buildings and return the land. A separate criminal case concerns the late former legislator Yang Wen-hsin, accused of using nominee landowners to inflate demolition compensation and public works costs to obtain land in lieu of costs; in the first retrial 8,854 ping (about 2.9 ha) of land was confiscated as criminal proceeds, with an estimated market value of about NT$7 billion.",
+  "controversy": "The kindergarten and anti-readjustment groups point out that once the city approves an owner-initiated readjustment, dissenting owners have no way out, and criticize weak oversight after approval. The city says it acts according to law, that the rules are set by the central authority and it will follow future amendments, and that it respects the criminal ruling and has strengthened oversight.",
+  "period": "More than a decade of litigation; fifth retrial ruling January 2026",
+  "agency": "Liming Owner-Initiated Land Readjustment Association, Unit 2 (approved by Taichung City Government)"
+ },
+ "dafudi": {
+  "name": "Dafudi Owner-Initiated Land Readjustment, Shengang",
+  "summary": "The Dafudi readjustment dispute has run for years. On 8 February 2026 the head of the self-help association, surnamed Tseng, set a fire on the Taipei MRT to protest owner-initiated readjustment. On the 26th of the same month, several anti-readjustment self-help associations petitioned Taichung City Government, criticizing the city for allowing owner-initiated readjustment to proliferate. The association’s subsequent progress is yet to be added.",
+  "controversy": "The self-help association says residents within the zone were forced to take part; the arson itself is being prosecuted. This page records the institutional context of the readjustment dispute and does not assess individual conduct.",
+  "period": "Dispute of more than ten years; Taipei MRT arson 8 February 2026",
+  "agency": "Shengang Dafudi Owner-Initiated Land Readjustment Association (approved by Taichung City Government)"
+ },
+ "hsr-xinshizhen": {
+  "name": "Taichung HSR New Town Owner-Initiated Land Readjustment",
+  "summary": "In May 2025 the Supreme Court ruled that the election of board members of this and five other readjustment associations had not met the statutory consent ratio and was therefore void; the self-help association argues that at least 13 associations have thereby lost their legitimacy. The associations, citing divergent views of the Supreme Court and the Supreme Administrative Court, applied for a uniform interpretation, which the Constitutional Court accepted on 22 October 2025.",
+  "controversy": "At issue is whether the consent threshold in Article 13 of the Regulations for Encouraging Landowners to Undertake Land Readjustment applies to the election as a whole or to each candidate individually. This seemingly technical question decides whether many owner-initiated readjustment associations in Taichung were validly formed. Owner-initiated readjustment in Taichung covers about 918 ha, the most in Taiwan.",
+  "period": "Preparatory committee 2005; approved by the city 2009; accepted by the Constitutional Court 2025",
+  "agency": "Taichung HSR New Town Owner-Initiated Land Readjustment Association"
+ },
+ "dianxi": {
+  "name": "Dianxi Owner-Initiated Land Readjustment, Tainan",
+  "summary": "Former Tainan City Council speaker Kuo Hsin-liang was indicted on charges of soliciting a bribe of ten million NT dollars from a land developer through the Dianxi owner-initiated readjustment. Landowners unwilling to take part formed a self-help association and held a press conference together with an anti-readjustment group from Hudi, Dashu, Kaohsiung.",
+  "controversy": "The self-help association says that under the current system unwilling owners have no chance even to say no. The Ministry of the Interior responded that, given public concern over owner-initiated readjustment, the relevant rules do need strengthening.",
+  "period": "Self-help association press conference after the former speaker’s bribery indictment (reported by PTS)",
+  "agency": "Dianxi Owner-Initiated Land Readjustment Association (approved by Tainan City Government)"
+ },
+ "wenlinyuan": {
+  "name": "Wenlinyuan Urban Renewal, Shilin (the Wang Family)",
+  "summary": "Of the 38 households at Wenlinyuan, 36 signed consent in 2007. The dissenting Wang family refused to move, and in March 2012 Taipei City Government carried out a late-night demolition on the developer’s behalf under the law, sparking large-scale protests. Work resumed after the Wang family settled with the developer in 2014, and the building received its occupancy permit and was handed over in May 2016.",
+  "controversy": "The case led to Constitutional Interpretation No. 709 (2013), which found some procedural provisions of the then Urban Renewal Act unconstitutional and required fuller hearings and information disclosure. The other side is the long wait of consenting households: several died in the meantime and more than ten withdrew.",
+  "period": "Consent signed 2007; forced demolition 2012; completed and handed over 2016",
+  "agency": "Le Young Construction (implementer); Taipei City Government"
+ },
+ "yongchun": {
+  "name": "Yongchun Urban Renewal, Xinyi",
+  "summary": "The Yongchun renewal area was designated in June 2000 and works began in 2016. Dissenting households challenged the city’s approval of the renewal business plan and rights transformation plan in administrative court; in July 2017 the Supreme Administrative Court ruled against the city with finality, and works stopped. The city re-ran the review and re-approved implementation in January 2018.",
+  "controversy": "The court found flaws in the selection rules and in calculating construction management and risk management fees. Consenting households criticized the court for leaving more than a hundred households homeless on the grounds of a few dissenters; dissenters argue that the current system lets developers control valuation and allocation, with too little transparency.",
+  "period": "Renewal area designated 2000; final ruling against the city 2017; re-approved 2018",
+  "agency": "Sen Yeh Construction (implementer); Taipei City Government"
+ },
+ "zhongtai": {
+  "name": "Zhongtai Garden Plaza Urban Renewal, Zhongshan",
+  "summary": "Built in 1977, Zhongtai Garden Plaza never received an occupancy permit because it did not match its design drawings; residents paid and moved in but held no land or building title. After renewal began in 2010 most residents gradually gave in. In January 2021 the city issued a demolition permit, then twice, in March and July, ordered work stopped to clarify title.",
+  "controversy": "Residents allege they were forced out through seizures and auctions based on fictitious debts; those involved have been finally convicted. The implementer criticized the city for approving demolition and then halting it. The case shows how, in an old community with unclear title, residents can be turned from “occupants” into “unauthorized occupiers” in the renewal process.",
+  "period": "Built 1977; renewal began 2010; two stoppages after the demolition permit in 2021",
+  "area_note": "Site about 1,700 ping (about 0.56 ha), originally 164 households",
+  "agency": "Farglory-affiliated Baojia Construction and others (implementers); Taipei City Government"
+ },
+ "wenzhou52": {
+  "name": "NTU Japanese-Era Dormitories, Lane 52 Wenzhou Street",
+  "summary": "Taipei City Government listed the Japanese-era dormitories at Nos. 1–8, Lane 52 Wenzhou Street for monitoring from 2002, but reviews in 2022 and 2024 found the former residences of Chen Chi-lu and Tsao Yung-ho, among others, to lack heritage value. National Taiwan University then demolished Nos. 1–5 and the two scholars’ residences, and many old trees were cut down. The Control Yuan opened an investigation.",
+  "controversy": "The Control Yuan’s report indicates that NTU appears to have demolished quickly to facilitate urban renewal involving a small amount of private land. The case sits on the boundary between urban renewal and heritage preservation: the buildings had been listed for monitoring but never gained legal status.",
+  "period": "Listed for monitoring 2002; found to lack heritage value 2022 and 2024; demolished thereafter; Control Yuan investigation 2026",
+  "agency": "National Taiwan University; Department of Cultural Affairs, Taipei City Government",
+  "legal": "Removed from the monitoring list; never designated or registered"
+ },
+ "fire-huaguang": {
+  "name": "Huaguang Community (around the former Taihoku Prison staff housing): fires and demolition",
+  "summary": "Huaguang Community, around the former Taihoku Prison, was planned as a “Taipei Wall Street” under a national land activation policy. From 2008 the Ministry of Justice and other agencies sued residents to demolish their homes and return the land, and demolition began in February 2013. Fires broke out in the community during demolition, and the northern staff housing was demolished on the same day civic groups presented new evidence and were preparing to renominate it for heritage status. According to the fire list, the community caught fire in 2008, 2011 and 2013, and on 25 September 2016 four Japanese-style houses of the former prison’s southern staff housing were destroyed.",
+  "controversy": "Petitioners alleged that the fire of 5 February 2013 was “deliberately set to drive residents out”. The Control Yuan obtained the Taipei Fire Department’s investigation, which found that “electrical causes (indoor wiring) cannot be ruled out”, and considered this at odds with the petitioners’ account. This site presents both accounts and does not infer the cause of fire.",
+  "period": "Fires in 2008, 2011, 2013 and 2016; eviction suits from 2008; demolition 2013",
+  "area_note": "Huaguang special district development area about 11 ha",
+  "agency": "Taipei Detention Center, Agency of Corrections, Ministry of Justice (land manager)",
+  "legal": "Parts of the prison wall are a municipal monument; most buildings burned or demolished had no heritage status"
+ },
+ "fire-nancaiyuan": {
+  "name": "Former Nancaiyuan Japanese-Style Dormitories Fire",
+  "summary": "On 4 August 2016 fire struck the former Nancaiyuan Japanese-style dormitories, which hold municipal monument and historic building status. The case is often discussed alongside several other fires at Japanese-style dormitories in Taipei that year.",
+  "controversy": "Heritage groups cite the case to show that idle legal heritage without day-to-day management and fire protection is hard to protect from damage even once it has status. The cause of fire follows the official investigation; this site does not infer it.",
+  "period": "Fire 4 August 2016",
+  "agency": "Taipei City Government",
+  "legal": "One municipal monument and three historic buildings"
+ },
+ "fire-zhengzhou": {
+  "name": "Zhengzhou Road Railway Dormitories Fire",
+  "summary": "The Taiwan Railway Japanese-style dormitories in Lane 38, Zhengzhou Road, near the North Gate, caught fire in 2011 and again on 8 October 2016, when the wooden houses burned completely. The dormitories were owned by Taiwan Railway and had not been registered as heritage at the time.",
+  "controversy": "The case shows a blind spot in fire statistics: when old buildings without heritage status burn, they are usually not counted as heritage fires, yet that is often exactly when preservation disputes are fiercest.",
+  "period": "Fire 2011; again 8 October 2016",
+  "agency": "Taiwan Railway Administration (at the time)",
+  "legal": "No heritage status"
+ },
+ "fire-taichung-zhouting": {
+  "name": "Taichung Prefectural Hall Annex Buildings Fire",
+  "summary": "On 10 November 2016 fire struck the annex buildings of the Taichung Prefectural Hall, a historic building, two days after the fire at the Zhengzhou Road railway dormitories in Taipei.",
+  "controversy": "The cause of fire follows the official investigation; this site does not infer it.",
+  "period": "Fire 10 November 2016",
+  "agency": "Taichung City Government",
+  "legal": "Historic building"
+ },
+ "fire-taichung-prison": {
+  "name": "Taichung Prison Martial Arts Hall and Staff Housing Fires",
+  "summary": "The Taichung Prison martial arts hall caught fire in 2006 and was later restored and reused. On 3 June 2020, Building Q in the northern section of the nearby prison staff housing caught fire. Two fires within a decade in the same historic quarter make it a representative case of repeated fires.",
+  "controversy": "The cause of fire follows the official investigation; this site does not infer it. The status “Completed” refers to the restoration of the martial arts hall; the restoration of Building Q is yet to be added.",
+  "period": "Martial arts hall fire 2006; Building Q fire 3 June 2020",
+  "agency": "Taichung City Government",
+  "legal": "Martial arts hall is a municipal monument; staff housing is a historic building"
+ },
+ "fire-kaohsiung-signal": {
+  "name": "Kaohsiung Port Station North Signal Box Fire",
+  "summary": "On 13 May 2020 fire struck the north signal box of Kaohsiung Port Station in Hamasen. The signal box is part of the railway industrial heritage.",
+  "controversy": "The cause of fire follows the official investigation; this site does not infer it.",
+  "period": "Fire 13 May 2020",
+  "agency": "Kaohsiung City Government",
+  "legal": "Historic building (Kaohsiung Port Station heritage)"
+ },
+ "fire-zhengqi": {
+  "name": "Zhengqi Building Fire, Dawu Camp, Pingtung",
+  "summary": "In the early hours of 5 February 2023, fire broke out on the second floor of the Zhengqi Building, the main office of the former parachute training centre at Dawu Camp, and burned for several hours before being put out. The camp’s 13 historic buildings were under restoration at the time; with extra funding for the Zhengqi Building, the whole site was completed in early 2025.",
+  "controversy": "Pingtung County’s Cultural Heritage Office said the fire was caused by careless use of fire by a homeless person, damaging the timber roof frame. The case also shows that the period of restoration works, when buildings are unoccupied, carries higher fire risk.",
+  "period": "Fire 5 February 2023; restored thereafter",
+  "agency": "Pingtung County Government",
+  "legal": "Historic building"
+ },
+ "fire-zhengbin": {
+  "name": "Keelung Fishermen’s Association Zhengbin Building Fire",
+  "summary": "On 26 December 2013 fire struck the Keelung Fishermen’s Association Zhengbin Building at Zhengbin Fishing Port. The building had long stood idle, and discussion of its preservation and reuse continued for years afterwards.",
+  "controversy": "The cause of fire follows the official investigation; this site does not infer it.",
+  "period": "Fire 26 December 2013",
+  "agency": "Keelung Fishermen’s Association (owner)",
+  "legal": "Historic building"
+ },
+ "fire-yangmingshan": {
+  "name": "Yangmingshan US Military Housing and Grass Mountain Chateau Fires",
+  "summary": "The Grass Mountain Chateau was destroyed by fire in 2007 and later rebuilt. On 13 February 2017 fire also struck the Yangmingshan US military housing, registered as a cultural landscape. Both belong to Yangmingshan’s post-war historic landscape.",
+  "controversy": "The cause of fire follows the official investigation; this site does not infer it. “Completed” refers to the rebuilding of the Grass Mountain Chateau; the restoration of the damaged military housing is yet to be added.",
+  "period": "Grass Mountain Chateau fire 2007; US military housing fire 13 February 2017",
+  "agency": "Taipei City Government and others",
+  "legal": "Grass Mountain Chateau is a historic building; the US military housing is a cultural landscape"
+ },
+ "fire-nanguo": {
+  "name": "Changhua Nanguo Magistrate Residences Fire",
+  "summary": "Late on 4 January 2019, a fire at the nearly century-old Nanguo magistrate residences on Gongyuan Road, Changhua City, destroyed two houses. The two houses in the group already listed as county monuments were unaffected. The fire department described the burned buildings as “abandoned houses”; the cause was left to the fire investigation.",
+  "controversy": "The case shows the gap in protection between buildings “with status” and “without status” within a single group.",
+  "period": "Fire 4 January 2019",
+  "agency": "Changhua County Government",
+  "legal": "Partly county monuments; the burned buildings had no heritage status"
+ },
+ "fire-madou-xie": {
+  "name": "Xie Family Old House Fire, Madou",
+  "summary": "On 1 January 2019, fire struck a Japanese-era Xie family house in Xiecuoliao, Madou, burning two large holes in the roof and damaging the main hall and one wing. The house is privately owned and has no heritage status.",
+  "controversy": "A privately owned old house without status carries no legal fire protection obligation or subsidy, and after a fire there is no preservation procedure to follow. The point marks an approximate location.",
+  "period": "Fire 2019",
+  "agency": "Private",
+  "legal": "No heritage status"
+ },
+ "informal-takushoku": {
+  "name": "Taiwan Colonization Company Granary",
+  "summary": "The Taiwan Colonization Company granary in Lane 11, Section 1, Hangzhou South Road, was one of the few surviving Japanese-era granaries. It was judged to lack heritage value in 2017; after an urban renewal plan for the site was approved, heritage groups were gathering new evidence to renominate it, but the building was demolished on the 16th.",
+  "controversy": "A city councillor criticized the Department of Cultural Affairs for ordering work stopped that day without starting the provisional monument procedure, allowing the contractor to complete the demolition.",
+  "period": "Found to lack heritage value 2017; demolished in the year the renewal plan was approved (year to check)",
+  "agency": "Forestry Bureau; Land Bank of Taiwan (owners)",
+  "legal": "No heritage status"
+ },
+ "informal-tianwaitian": {
+  "name": "Tianwaitian Theatre",
+  "summary": "Tianwaitian was built by the Wu Luan-chi family of Taichung and rebuilt in 1936 as a public theatre. From 2014 it went through heritage review three times, each time decided as “not designated, not registered”. In April 2020 the owner began demolishing it over the Qingming holiday, and the Ministry of Culture directly listed it as a provisional monument to stop the work; after the owner’s appeal to the Executive Yuan succeeded, provisional monument status was revoked, and it was demolished in early 2021.",
+  "controversy": "The Ministry of Culture, Taichung City Government and the owner were in conflict: the ministry considered the review outcome at odds with research; the city said it had decided not to designate in accordance with procedure; the owner’s lawyer argued that private property and the local decision should be respected. A civic heritage trust campaign to buy the building failed.",
+  "period": "Rebuilt and opened 1936; failed three heritage reviews from 2014; provisional monument revoked 2020; demolished 2021",
+  "agency": "Private",
+  "legal": "Review: not designated, not registered; provisional monument status revoked"
+ },
+ "informal-taichungsi": {
+  "name": "Remains of Gokokusan Taichung Temple",
+  "summary": "In June 2025, while demolishing and clearing a plot in an alley in Central District, Taichung, a landowner uncovered what appear to be the remains of the century-old Gokokusan Taichung Temple. Taichung’s heritage review rejected heritage status in February 2026, and the owner then hired a crew to demolish it, planning a car park.",
+  "controversy": "Local representatives and local historians see the case as a repeat of the Tianwaitian Theatre and argue that both heritage recognition and preservation procedures need review.",
+  "period": "Found during site clearance June 2025; rejected by review February 2026; demolished thereafter",
+  "agency": "Private",
+  "legal": "Review: not designated, not registered"
+ },
+ "informal-hsinchu-commerce": {
+  "name": "Hsinchu Commercial Vocational High School Japanese-Style Dormitories",
+  "summary": "Seven Japanese-style teachers’ dormitories at Hsinchu Commercial Vocational High School had been listed for monitoring by Hsinchu City’s Cultural Affairs Bureau. At the end of 2024 a review kept one building on the list and removed the other six, which the school plans to demolish for new classrooms. Heritage groups renominated two buildings as historic buildings and asked for the provisional monument procedure to be started.",
+  "controversy": "Supporters of preservation argue that the dormitories, together with the surrounding roads and walls, form a complete cultural landscape and include the former residence of a notable figure; the school needs new classrooms.",
+  "period": "Six buildings removed from the list at the end of 2024; renominated by heritage groups 2025",
+  "area_note": "Originally seven teachers’ dormitories",
+  "agency": "National Hsinchu Commercial Vocational High School; Cultural Affairs Bureau, Hsinchu City",
+  "legal": "One building still listed for monitoring; six removed from the list"
+ },
+ "informal-lanyang-bridge": {
+  "name": "Old Lanyang Bridge (Combined Rail and Road Bridge)",
+  "summary": "The old Lanyang Bridge was registered as a Yilan County historic building in 2002. Because of the reconstruction of the new Lanyang Bridge and a river management plan, Yilan County Government revoked its heritage status in 2025 on grounds of public safety and obstruction of flow. Civic groups filed an administrative appeal, and the Ministry of Culture replied that the revocation procedure was flawed.",
+  "controversy": "The county cites an insufficient flood cross-section endangering residents on both banks during typhoons; civic groups argue that the structure retains its original form, that years of neglect are the managing agency’s responsibility, and that the revocation did not meet statutory requirements. The case moves from formal to informal: the bridge once had legal status, which was later revoked.",
+  "period": "Registered as a historic building 2002; registration revoked 2025; under appeal",
+  "agency": "Highway Bureau, MOTC; Cultural Affairs Bureau, Yilan County Government",
+  "legal": "Historic building registration revoked (under dispute)"
+ },
+ "fire-dasyueshan": {
+  "name": "Dongshi Daxueshan Sawmill Fire",
+  "summary": "The Daxueshan Forestry Company sawmill is an important remnant of Taiwan’s forestry history, registered as a historic building in 2002; it caught fire in 2006.",
+  "controversy": "The cause of fire follows fire investigations or statements by the competent authority; this site does not infer it. The case is included from the fire list; its condition after the fire is yet to be verified, and the point marks an approximate location.",
+  "period": "Fire 2006",
+  "legal": "Historic building (registered 2002)"
+ },
+ "fire-tainan-agri": {
+  "name": "Former Tainan Prefectural Agricultural Experiment Station Office Fire",
+  "summary": "The office of the former Tainan Prefectural Agricultural Experiment Station caught fire in 2006.",
+  "controversy": "The cause of fire follows fire investigations or statements by the competent authority; this site does not infer it. The case is included from the fire list; its condition after the fire is yet to be verified, and the point marks an approximate location.",
+  "period": "Fire 2006",
+  "legal": "Municipal monument (as noted in the list)"
+ },
+ "fire-jingyuan": {
+  "name": "Jingyuan, Huang Family Old House Fire, Qingshui",
+  "summary": "Jingyuan, the Huang family old house in Qingshui, is a historic building; its buildings were completely destroyed in a fire in 2007.",
+  "controversy": "The cause of fire follows fire investigations or statements by the competent authority; this site does not infer it. The case is included from the fire list; its condition after the fire is yet to be verified, and the point marks an approximate location.",
+  "period": "Fire 2007; buildings completely destroyed",
+  "legal": "Historic building"
+ },
+ "fire-xiucaicuo": {
+  "name": "Xiucai House, Luzhou: Fire and Demolition",
+  "summary": "From 2004 the heritage authority negotiated with the owner of the century-old Xiucai House in Luzhou over recognizing it as a monument. It was set on fire in 2008 and demolished in 2009.",
+  "controversy": "The cause of fire follows fire investigations or statements by the competent authority; this site does not infer it. The list records it as malicious arson. The case is typical of “no protection during negotiation”: the building had not yet gained status, and negotiation itself gave no provisional protection. The case is included from the fire list; its condition after the fire is yet to be verified, and the point marks an approximate location.",
+  "period": "Monument negotiation from 2004; fire 2008; demolished 2009",
+  "legal": "Under negotiation for monument status; designation never completed"
+ },
+ "fire-fengshan-longshan": {
+  "name": "Fengshan Longshan Temple Fire",
+  "summary": "Fengshan Longshan Temple, a national monument, caught fire in 2012; the Ministry of Culture assisted in the response.",
+  "controversy": "The cause of fire follows fire investigations or statements by the competent authority; this site does not infer it. The list records suspected arson. The case is included from the fire list; its condition after the fire is yet to be verified, and the point marks an approximate location.",
+  "period": "Fire 2012",
+  "legal": "National monument"
+ },
+ "fire-lukang-fengshan": {
+  "name": "Lukang Fengshan Temple Fire",
+  "summary": "Lukang Fengshan Temple, a county monument, caught fire early on 24 August 2016.",
+  "controversy": "The cause of fire follows fire investigations or statements by the competent authority; this site does not infer it. The list records the cause as under investigation, not ruling out embers left after worshippers’ offerings. The case is included from the fire list; its condition after the fire is yet to be verified, and the point marks an approximate location.",
+  "period": "Fire 24 August 2016",
+  "legal": "County monument"
+ },
+ "fire-changhua-guandi": {
+  "name": "Changhua Guandi Temple Fire",
+  "summary": "Changhua Guandi Temple, a county monument, caught fire on 8 February 2017.",
+  "controversy": "The cause of fire follows fire investigations or statements by the competent authority; this site does not infer it. The case is included from the fire list; its condition after the fire is yet to be verified, and the point marks an approximate location.",
+  "period": "Fire 8 February 2017",
+  "legal": "County monument"
+ },
+ "fengshan-station": {
+  "name": "Readjustment No. 85 around Fengshan Station, Kaohsiung",
+  "summary": "After Kaohsiung’s railway was moved underground, the city redeveloped more than eight hectares around Fengshan Station by public land readjustment. Of more than a hundred households originally there, only the Chen family had not moved at the time of reporting; the self-help association protested at City Hall and scuffled with officials.",
+  "controversy": "The self-help association questioned why homes had to be demolished when there had been wide road space in front of the station, other than to expand commercial development; it demanded no demolition during talks and asked for the mayor to meet them in person. The city’s deputy secretary-general said channels for dialogue had always been open and promised to report to the mayor.",
+  "period": "Carried out after the railway went underground; demolition protests reported by PTS",
+  "area_note": "About 8 ha",
+  "agency": "Land Administration Bureau, Kaohsiung City Government"
+ },
+ "wucuo": {
+  "name": "Wucuo Owner-Initiated Land Readjustment, Daliao, Kaohsiung (No. 74)",
+  "summary": "The Wucuo owner-initiated readjustment association was approved by Kaohsiung City Government in September 2022. Twenty-six households, more than a hundred residents, were included in the zone against their will; they petitioned the city repeatedly and reported fences and excavators appearing near their homes. The city asked the association to remove dissenting owners from the zone; when the association failed to submit a plan by the deadline, the Land Administration Bureau revoked the approval on 21 April 2023.",
+  "controversy": "This is one of the few cases where a local government revoked approval of an owner-initiated readjustment on its own initiative, citing “priority protection of the vulnerable and the public good”; it can be compared with the many cases in Taichung and Tainan still in litigation.",
+  "period": "Approved September 2022; approval revoked by the city 21 April 2023",
+  "area_note": "About 8.01 ha",
+  "agency": "Wucuo Owner-Initiated Land Readjustment Association (approved, then revoked, by Kaohsiung City Government)"
+ },
+ "yonghe-zhulin": {
+  "name": "Zhulin Section Urban Renewal, Yonghe, New Taipei (Demolition by the City)",
+  "summary": "For the Zhulin Section renewal near Wangxi Elementary School in Yonghe, the rights transformation plan was approved in 2023. After nine rounds of mediation, only one owner remained: a person living in the United States since 1999 who could not be contacted. New Taipei’s urban renewal and dispute review committee decided on demolition, carried out by the city on the implementer’s behalf; it was the third review-based demolition in New Taipei.",
+  "controversy": "The city stresses that it tried to make contact through the Ministry of Foreign Affairs, the National Immigration Agency and other channels and completed the procedure. The question the case raises is how an owner who cannot be reached comes to be treated procedurally as having “expressed a view”. Since New Taipei adopted its demolition rules in 2019, it has accepted six demolition cases.",
+  "period": "Rights transformation plan approved 2023; demolished by the city thereafter",
+  "agency": "Implementer; Urban Renewal Division, Urban and Rural Development Department, New Taipei City Government"
+ },
+ "informal-putian": {
+  "name": "Pu’an Hall, Mazutian, Tucheng",
+  "summary": "Pu’an Hall in Mazutian, Tucheng, is a century old. Scholars note that New Taipei City Government treated landowner consent as a requirement for heritage designation or registration and long failed to announce its status, leading to the forced demolition of some buildings by the landowner.",
+  "controversy": "Several scholars petitioned the Control Yuan, calling for heritage review to respect professional judgement and be open and transparent, and pointing out that the gap between listing and review allowed those so inclined to cause damage. Those preserving the Chang family old house in Hengchun, Pingtung, have cited the case to describe a similar predicament.",
+  "period": "Some buildings demolished by the landowner during heritage review; scholars petitioned the Control Yuan",
+  "agency": "Cultural Affairs Department, New Taipei City Government",
+  "legal": "Under review; status not announced"
+ },
+ "fire-huwei-sugar": {
+  "name": "Huwei Sugar Factory Japanese-Style Dormitories: Repeated Fires",
+  "summary": "The Japanese-style dormitories of the Huwei Sugar Factory stood idle for years after residents moved out and caught fire one after another. After another building burned early on 8 May 2014, only 11 remained in the whole dormitory area. The Huwei township mayor described the dormitories as Yunlin County’s largest and most representative heritage; Taiwan Sugar said funding and legal limits made it difficult for the company to lead redevelopment.",
+  "controversy": "The cause of fire follows fire investigations or statements by the competent authority; this site does not infer it. The township office and local history groups have called on Taiwan Sugar and the central government to adopt a “house protection policy”. That the dormitory area saw “almost one building burn a year” is typical of how vacancy interacts with an owner’s lack of incentive to maintain. The nearby Jianguo Second Village in Huwei also caught fire several times and is listed separately in the inventory.",
+  "period": "Several fires including 2010, 8 May 2014 and 11 May 2015",
+  "agency": "Taiwan Sugar Corporation (owner)",
+  "legal": "Owned by Taiwan Sugar; the list records no heritage status at the time of the fires"
+ },
+ "fire-checheng": {
+  "name": "Checheng Japanese-Style Dormitories Fire, Shuili",
+  "summary": "The Japanese-style dormitories at Checheng, Shuili, Nantou, caught fire in 2013. Checheng is a forestry settlement at the end of the Jiji Line, and the dormitories are part of its character.",
+  "controversy": "The cause of fire follows fire investigations or statements by the competent authority; this site does not infer it. The case is included from the fire list as a comparison case for Nantou County; its condition after the fire is yet to be verified, and the point marks an approximate location.",
+  "period": "Fire 2013",
+  "legal": "The list records no heritage status at the time of the fire"
+ },
+ "fire-hualien-tra": {
+  "name": "Former Railway Dormitories, Hualien City: Repeated Fires",
+  "summary": "Railway dormitories around the old Hualien station caught fire in at least four places between 2006 and 2012: Minquan Road, near the old station, Ziyou Road and Chongqing Road. After the station moved, the surrounding dormitories gradually fell vacant.",
+  "controversy": "The cause of fire follows fire investigations or statements by the competent authority; this site does not infer it. That several vacant dormitories of the same type and owner burned within a few years suggests the problem lies not in any single building but in the lack of management over a whole set of vacant dormitories. The point is placed near the old station to represent the group.",
+  "period": "Minquan Road 2006; old station 2011; Ziyou Road and Chongqing Road 2012",
+  "agency": "Taiwan Railway (owner)",
+  "legal": "The list records no heritage status at the time of the fires"
+ },
+ "fire-shoushantang": {
+  "name": "Chen Family Shoushan Hall Fire, Tianzhong",
+  "summary": "On 10 March 2024 an elderly neighbour burning weeds on vacant land near his home let the fire spread to the Chen Family Shoushan Hall, a county monument; the roof of the left wing burned, timber walls were charred and documents inside were destroyed. The Changhua District Court sentenced him to two months, commutable to a fine, for negligently burning an occupied building.",
+  "controversy": "The cause of this fire has been confirmed by a court ruling. Changhua County’s Cultural Affairs Bureau applied to the Bureau of Cultural Heritage for emergency repair funds and fined the person responsible under the Cultural Heritage Preservation Act. It is one of the few heritage fires whose cause and responsibility have both been confirmed in court.",
+  "period": "Fire 10 March 2024; Changhua District Court conviction for negligent fire",
+  "legal": "County monument"
+ },
+ "informal-penghu-power": {
+  "name": "Old Power Plant and Longgui Park, Penghu",
+  "summary": "Penghu County Government sought to develop the old power plant as tourism land, and even Longgui Park, where residents relax, was included in the urban plan amendment. Civic groups petitioned the Construction and Planning Agency, the Ministry of Culture and the Control Yuan. Over the weekend of 3 August 2019, the county closed the entrances and demolished the plant’s engine room with excavators.",
+  "controversy": "Civic groups argue that this was the site of a century-old power plant and question whether a former county adviser who sat on the heritage committee while managing the site recused himself; he said he did recuse during review, that the demolished engine room was built in 1983, and that the heritage review voted 9 to 0 against listing it as a historic building. The county said it informed the village office before work began and that access was restricted to prevent protests.",
+  "period": "Rejected by heritage review; demolished 3 August 2019",
+  "agency": "Penghu County Government",
+  "legal": "Heritage review rejected registration as a historic building"
+ },
+ "informal-chiayi-junyakusho": {
+  "name": "Chiayi District Office (Gun’yakusho)",
+  "summary": "The Chiayi District Office stood on the planned site of the northern building of the city administration centre. Civic groups nominated it as a monument in 2005; the city’s assessment decided “not to designate for now” and never reviewed it again. In May 2009 the Council for Cultural Affairs directly listed it as a provisional monument, and the city appealed; in February 2010 the city’s review decided not to designate, and it was demolished on 30 November that year.",
+  "controversy": "The Control Yuan’s investigation found that the city neglected to settle the building’s heritage value early, leaving five years of continuous dispute; and the planned northern building was still unbuilt after the demolition, stuck at the planning stage for more than 18 years. Local history groups have since cited the case as a reminder that provisional monument status is not a final verdict.",
+  "period": "Nominated 2005; provisional monument listed by the Council for Cultural Affairs 2009; not designated February 2010; demolished 30 November 2010",
+  "agency": "Chiayi City Government",
+  "legal": "Not designated after provisional monument listing"
+ },
+ "informal-xinying-guo": {
+  "name": "Kuo Family House, Taizigong, Xinying",
+  "summary": "A private house built in the 1930s, more than 80 years old. When Tainan’s Cultural Heritage Management Office learned that the owner planned to sell the land and building, it carried out a site visit for listing; after listing was completed but before review began, the owner demolished the house without warning.",
+  "controversy": "The office’s director explained that review must begin within six months of listing, and that once in review a building is treated as a provisional monument, with damage punishable by fines of up to NT$20 million; the Kuo house was demolished precisely in this gap. Tainan afterwards adopted a new rule: listing is treated as entering review, and a building is listed as a provisional monument on the day of the site visit. The case shows that, for preserving private old houses, gaps in the system matter more than individual will. The point marks an approximate location.",
+  "period": "Demolished by the owner after listing and before review (reported by PTS)",
+  "agency": "Private",
+  "legal": "Listed for monitoring; review not begun"
+ }
+}

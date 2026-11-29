@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contested Landscapes of Taiwan | Wave in Taiwan</title>
+<meta name="description" content="A map by Wave in Taiwan of zone expropriation, urban land readjustment, urban renewal, heritage fires and unrecognized heritage buildings across Taiwan: progress, controversy and timelines, with a published methodology.">
+<link rel="canonical" href="https://map.waveintaiwan.com/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wave in Taiwan">
+<meta property="og:title" content="Contested Landscapes of Taiwan">
+<meta property="og:description" content="Zone expropriation, urban land readjustment, urban renewal, heritage fires and unrecognized heritage buildings: progress, controversy, timelines, resettlement costs and institutional context, every case with verifiable sources.">
+<meta property="og:url" content="https://map.waveintaiwan.com/en/">
+<meta property="og:image" content="https://map.waveintaiwan.com/og/site.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../vendor/leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  A public research platform: calm, verifiable, like an open survey atlas
+   IDEA   Cadastral survey atlas: map on the left page, case register on the right
+   PICTURE Taiwan and county lines in ink; cases as stamped dots sized by area
+   COLOUR Paper and ink; seal red marks work in progress, ochre, blue, grey and green the rest
+   TYPE   headings and body in sans serif; LAYOUT map and register side by side, stacked on narrow screens */
+:root{color-scheme:light dark;
+--bg:light-dark(#fdfdfb,#121417);--ink:light-dark(#16181d,#e8e6e1);--mute:light-dark(#5f636b,#a3a6ad);
+--line:light-dark(#d9d8d3,#2c3036);--sea:light-dark(#eef2f4,#171c22);--land:light-dark(#ffffff,#1d2127);
+--card:light-dark(#f6f5f1,#1a1e23);
+--s-run:#b3261e;--s-rev:#b7791f;--s-plan:#2f5d8a;--s-done:light-dark(#6b6f76,#8d9198);--s-stop:#3f7d4e;
+--s-disp:#7b3fa0;--s-lost:light-dark(#2b2d31,#c9c5bd);--s-unk:light-dark(#c4c6cb,#53575e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif;line-height:1.2;text-wrap:balance;margin:0}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--s-plan);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;padding:20px max(3vw,16px) 16px;border-bottom:1px solid var(--line)}
+.brand{font-size:13px;color:var(--mute);letter-spacing:.04em}
+.brand a{text-decoration:none}
+h1{font-size:clamp(28px,3.4vw,40px)}
+.lede{margin:6px 0 0;color:var(--mute);font-size:15px;max-width:46em}
+.tally{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.tally b{display:block;font-size:26px;font-family:"Noto Serif TC",serif;line-height:1.1}
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);height:calc(100vh - 118px);min-height:560px}
+.map{position:relative;background:var(--sea);border-right:1px solid var(--line);overflow:hidden}
+#map{position:absolute;inset:0;background:var(--sea);font:inherit}
+.leaflet-container{background:var(--sea);font-family:inherit}
+.leaflet-tooltip{font:14px/1.4 inherit;border-radius:4px}
+.leaflet-control-attribution{font-size:11px}
+.layers{position:absolute;right:12px;top:64px;z-index:500;width:min(320px,calc(100% - 24px));max-height:calc(100% - 140px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 14px 12px;display:none;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.layers.open{display:block}
+.layers h4{font-family:"Noto Serif TC",serif;font-size:15px;margin:12px 0 4px}
+.lyr{display:grid;grid-template-columns:22px 1fr;gap:6px;padding:6px 0;cursor:pointer;align-items:start}
+.lyr input{width:18px;height:18px;margin:3px 0 0}
+.lyr b{font-weight:500;font-size:15px}.lyr small{display:block;color:var(--mute);font-size:13px;line-height:1.5}
+.lyr em{display:block;font-style:normal;color:var(--s-run);font-size:12px}
+.lyr select{display:block;margin-top:6px;font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--land);color:var(--ink)}
+.admtip{font-size:13px}
+.moi summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center}
+.moi table{width:100%;border-collapse:collapse;font-size:14px}.moi th,.moi td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.moi td:first-child,.moi td:nth-child(3){white-space:nowrap}.moi .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lyrnote{font-size:13px;color:var(--mute);margin:2px 0 0;line-height:1.6}
+.tools{position:absolute;right:56px;top:10px;z-index:500;display:flex;gap:6px}
+.tools button{height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);font-size:14px;border-radius:6px}
+.leaflet-top.leaflet-right{top:0}
+.legend{position:absolute;z-index:500;left:12px;bottom:12px;background:color-mix(in srgb,var(--bg) 92%,transparent);border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:13px;line-height:1.6}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.panel{display:flex;flex-direction:column;overflow:hidden}
+.bar{padding:12px 20px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.bar input{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--land);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:none;border-radius:999px;padding:6px 12px;font-size:14px;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{border-color:var(--ink)}.chip[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.chip i{width:9px;height:9px;border-radius:50%}
+.chips.types .chip svg{width:12px;height:12px}
+.mk svg{display:block;overflow:visible}.mk{transition:opacity .2s}.mk.dim{opacity:.18}.mk.on svg *{stroke:var(--ink);stroke-width:3}
+.legend .lg{display:grid;grid-template-columns:14px 1fr;gap:0 6px;align-items:center}.legend hr{border:0;border-top:1px solid var(--line);margin:4px 0}.legend .lh{display:block;font-size:12px;color:var(--mute);font-weight:500}
+.list .tp{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-right:6px;font-weight:400}
+.types-intro{margin:10px 0 0;padding:0;list-style:none;font-size:15px}.types-intro li{display:grid;grid-template-columns:18px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}.types-intro svg{width:14px;height:14px;margin-top:5px}
+.cite{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:14px;user-select:all}.fix{font-size:14px}
+.more{display:inline-block;margin-top:10px;font-weight:500}
+.scrollpane{overflow-y:auto;flex:1;padding:0 20px 40px}
+.list{list-style:none;margin:0;padding:0}
+.list li button{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:12px 1fr auto;gap:4px 12px;align-items:baseline}
+.list li button:hover .nm{text-decoration:underline}
+.list .sw{width:10px;height:10px;border-radius:50%;align-self:center}
+.nm{font-weight:700}.meta{grid-column:2/4;color:var(--mute);font-size:14px}
+.st{font-size:13px;color:var(--mute);white-space:nowrap}
+.intro{padding:20px 0 8px}
+.intro h2,.detail h2{font-size:26px;margin-bottom:10px}
+.intro p{margin:0 0 12px}
+.law{border-left:2px solid var(--line);margin:14px 0;padding:2px 0 2px 14px;font-size:15px}
+.law b{font-family:"Noto Serif TC",serif}
+.sec{font-family:"Noto Serif TC",serif;font-size:17px;margin:26px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+.back{background:none;border:0;padding:14px 0 6px;color:var(--mute);font-size:14px;min-height:44px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;padding:2px 10px;border-radius:999px;color:#fff}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:15px;margin:14px 0 0}
+.facts dt{color:var(--mute)}.facts dd{margin:0}
+.tl{list-style:none;margin:6px 0 0;padding:0;position:relative}
+.tl:before{content:"";position:absolute;left:5.5px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.tl li{position:relative;padding:0 0 14px 26px}
+.tl li:before{content:"";position:absolute;left:0;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+.tl li.t-Judicial:before{border-color:var(--s-plan)}.tl li.t-Conflict:before{border-color:var(--s-run);background:var(--s-run)}
+.tl li.t-Scheduled:before{border-style:dashed}
+.tl time{font-variant-numeric:tabular-nums;font-weight:700;font-size:14px;white-space:nowrap}
+.tl .ty{font-size:12px;color:var(--mute);margin-left:8px}
+.tl p{margin:2px 0 0;font-size:15px}
+.view{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-top:8px}
+.view small{display:block;color:var(--mute);font-size:13px;margin-bottom:6px}
+.view p{margin:0;font-size:15px}
+.cmp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:16px;font-size:14px}.cmp span{color:var(--mute);margin-right:4px}
+.cmp button{border:1px solid var(--line);background:none;border-radius:999px;padding:6px 12px;min-height:36px;font-size:14px}.cmp button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.src{font-size:14px;padding-left:1.2em;margin:6px 0 0}.src li{margin-bottom:4px}
+.empty{color:var(--mute);padding:24px 0}
+footer{padding:14px max(3vw,16px);border-top:1px solid var(--line);font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+@media(max-width:860px){
+main{grid-template-columns:1fr;height:auto}
+.map{height:62vh;min-height:380px;border-right:0;border-bottom:1px solid var(--line)}
+.panel{overflow:visible}.scrollpane{overflow:visible}
+.legend{display:none}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.cost{width:100%;border-collapse:collapse;font-size:15px;margin:4px 0 6px}
+.cost th{text-align:left;vertical-align:top;font-weight:600;white-space:nowrap;padding:8px 12px 8px 0;border-top:1px solid var(--line,#e5e2da);color:var(--ink,#222)}
+.cost td{padding:8px 0;border-top:1px solid var(--line,#e5e2da);line-height:1.6}
+.cost td small{display:block;color:var(--mute,#777);font-size:13px;margin-top:2px}
+.cost-note{font-size:13px;color:var(--mute,#777)}
+.tl li.t-Institutional{background:color-mix(in srgb,var(--line) 35%,transparent);border-radius:6px;padding-top:4px;margin-bottom:6px}
+.src .arc{margin-left:8px;font-size:12px;padding:0 6px;border:1px solid var(--line);border-radius:4px;text-decoration:none;color:var(--mute)}
+.dead{margin-left:8px;font-size:12px;padding:0 6px;border-radius:4px;background:color-mix(in srgb,#b3261e 14%,transparent);color:light-dark(#8c1d18,#f2b8b5)}
+.verify{font-size:13px;color:var(--mute);margin-top:8px}.verify.stale{color:light-dark(#8c1d18,#f2b8b5)}
+.cost .arc{margin-left:6px;font-size:11px;text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.share{font:inherit;font-size:14px;padding:3px 12px;border:1px solid var(--ink);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer}
+.her span{display:block;width:10px;height:10px;transform:rotate(45deg);background:#fff;border:2.5px solid light-dark(#7a4a12,#e0b070);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.her-list{padding-left:1.2em;margin:4px 0 8px;font-size:15px;columns:2;column-gap:24px}.her-list li{break-inside:avoid;margin-bottom:3px}.her-list small{color:var(--mute)}
+@media(max-width:600px){.her-list{columns:1}}
+.timebar{position:absolute;right:56px;top:62px;z-index:800;display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 14px;box-shadow:0 2px 10px rgba(0,0,0,.12);width:min(470px,calc(100% - 180px));flex-wrap:wrap}
+@media(max-width:600px){.timebar{right:8px;left:8px;width:auto}}
+.timebar input{flex:1;min-width:140px;accent-color:var(--ink)}.timebar output{font-family:"Noto Serif TC",serif;font-weight:700;font-size:18px;min-width:4.2em}
+.timebar button{font:inherit;width:34px;height:34px;border:1px solid var(--ink);border-radius:50%;background:transparent;color:var(--ink);cursor:pointer}
+.tnote{flex-basis:100%;font-size:12px;color:var(--mute);text-align:center}
+.timebar[hidden]{display:none}
+#timebtn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pulse svg{animation:pulse 1.1s ease-out infinite}@keyframes pulse{0%{filter:drop-shadow(0 0 0 rgba(179,38,30,.9))}100%{filter:drop-shadow(0 0 9px rgba(179,38,30,0))}}
+.leaflet-interactive.pulse{animation:pulse 1.1s ease-out infinite}
+.oi-mk-old{display:grid;place-items:center;width:18px;height:18px;border-radius:5px;background:var(--bg);border:2px solid #1f7a74;color:#1f7a74;font:700 11px/1 "Noto Sans TC",sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.oi-mk-old2{background:#1f7a74;color:#fff;transform:scale(1.25)}
+.oi-key{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:4px;border:1.5px solid #1f7a74;color:#1f7a74;font-size:10px;font-weight:700;margin-right:6px;vertical-align:-2px}
+.oi-toggle{cursor:pointer}.oi-toggle input{margin:0}
+.oi-kicker{font-size:13px;color:var(--mute);margin:0 0 4px}
+.oi-list{padding-left:1.2em;font-size:15px}.oi-list li{margin-bottom:4px}
+.oi-card{border:1px solid var(--line);border-left:3px solid #245d8c;border-radius:6px;padding:10px 14px;margin:6px 0 10px}.oi-card p{margin:0 0 6px}
+.btn-out{display:inline-block;padding:7px 14px;border:1px solid var(--ink);border-radius:6px;text-decoration:none;font-size:15px}
+.oi-home{font-size:14px;color:var(--mute);margin-top:10px}
+.oi-mk svg{display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}.oi-mk.on svg{transform:scale(1.35)}
+.oi-ico{vertical-align:-2px}
+.quick{position:absolute;left:10px;right:10px;top:10px;z-index:600;display:flex;gap:4px;overflow-x:auto;padding:3px;background:color-mix(in srgb,var(--bg) 92%,transparent);border:1px solid var(--line);border-radius:8px;scrollbar-width:thin}
+.quick button{flex:none;display:flex;align-items:center;gap:4px;height:34px;padding:0 9px;border:0;border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.quick button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.quick button[aria-pressed=true] svg g{fill:currentColor}
+.map .tools{top:60px}.map .leaflet-top.leaflet-right{margin-top:50px}.timebar{top:112px!important}
+</style>
+<link rel="stylesheet" href="../brand/brand.css">
+<link rel="icon" href="../brand/icon-32.png" sizes="32x32"><link rel="icon" href="../brand/icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="../brand/icon-180.png">
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div>
+    <div class="brand"><a class="brand-logo" href="https://waveintaiwan.com" title="Wave in Taiwan website"><img src="../brand/logo.png" srcset="../brand/logo.png 1x, ../brand/logo@2x.png 2x" alt="Wave in Taiwan Association Wave in Taiwan" height="44"></a><span class="brand-sub">Urban–Rural Watch</span><a class="lang" href="../" hreflang="zh-Hant" lang="zh-Hant">中文</a></div>
+    <h1>Contested Landscapes of Taiwan</h1>
+    <p class="lede">Zone expropriation, urban land readjustment and urban renewal rewrite who owns land and how it is used; heritage fires and unrecognized old buildings are the gaps the same forces leave in collective memory. We put these cases back on the map and in time, and publish our <a href="method.html">methodology</a>.</p>
+  </div>
+  <div class="tally" id="tally"></div>
+</header>
+
+<main>
+  <section class="map" aria-label="Case map">
+    <div id="map"></div>
+    <div class="quick" id="quick" role="toolbar" aria-label="Quick view"></div>
+    <div class="tools">
+      <button id="lyrbtn" aria-label="Layers" title="Layers">Layers</button>
+      <button id="zreset" aria-label="Back to all Taiwan" title="Back to all Taiwan">All Taiwan</button>
+      <button id="timebtn" aria-pressed="false" title="View cases by year">Time</button>
+    </div>
+    <div class="timebar" id="timebar" hidden>
+      <button id="tplay" aria-label="Play">▶</button>
+      <input type="range" id="tyear" min="1982" max="2026" step="1" aria-label="Year">
+      <output id="tout"></output>
+      <span class="tnote" id="tnote"></span>
+    </div>
+    <div class="layers" id="layers"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="panel" aria-label="Case register">
+    <div class="bar">
+      <input id="q" type="search" placeholder="Search cases, counties or keywords" aria-label="Search cases">
+      <div id="chips" style="display:flex;flex-direction:column;gap:6px"></div>
+    </div>
+    <div class="scrollpane" id="pane"></div>
+  </section>
+</main>
+
+<footer><img class="foot-mark" src="../brand/logo-mark.png" alt="" width="37" height="28">
+  <span>Compiled by Wave in Taiwan　|　<a href="method.html">methodology</a>　 | 　<a href="timeline.html">Institutional timeline</a>　 | 　<a href="data.html">Data & citation</a>　|　Last updated: <span id="upd"></span></span>
+  <span>Facts are compiled from public reporting, government documents and court rulings; “Wave’s View” is the association’s commentary and is labelled separately. Corrections and additional sources are welcome by email.</span>
+</footer>
+
+<script src="../vendor/leaflet.js"></script>
+<script src="bounds.js"></script>
+<script src="../vendor/topojson-client.min.js"></script>
+<script src="../towns.js"></script>
+<script src="official.js"></script>
+<script src="moi.js"></script>
+<script src="data.js"></script>
+<script src="costs.js"></script>
+<script src="institutions.js"></script>
+<script src="../links.js"></script>
+<script src="overlap.js"></script>
+<script src="ourisland.js"></script>
+<script src="../config.js"></script>
+<script>
+{
+// Status: one set of definitions for all five types; colour shows status only
+const STATUS = [
+  {k:'Planned', c:'var(--s-plan)', d:'Proposed or nominated, not yet in statutory review'},
+  {k:'Under Review', c:'var(--s-rev)',  d:'In statutory review: urban planning, land expropriation, urban renewal or heritage review'},
+  {k:'In Progress', c:'var(--s-run)',  d:'Approved; expropriation, readjustment, demolition, construction or restoration under way'},
+  {k:'Contested', c:'var(--s-disp)', d:'Main process stalled by litigation, appeals, investigations or protest'},
+  {k:'Completed', c:'var(--s-done)', d:'Development, land allocation or restoration completed'},
+  {k:'Lost', c:'var(--s-lost)', d:'Building or settlement demolished or burned; irreversible'},
+  {k:'Halted',   c:'var(--s-stop)', d:'Withdrawn, rejected or terminated'},
+  {k:'Unverified',   c:'var(--s-unk)',  d:'Status after the event not yet verified'}
+];
+const TYPES = [
+  {k:'Zone Expropriation', shape:'circle', d:'Government expropriates a whole zone and returns part as compensation land'},
+  {k:'Land Readjustment', shape:'square', d:'Owners keep title and give up land in proportion to cover public facilities and costs; public or owner-initiated'},
+  {k:'Urban Renewal', shape:'diamond', d:'Redevelopment or rehabilitation under the Urban Renewal Act'},
+  {k:'Heritage Fires', shape:'triangle', d:'Fires in the last 20 years at buildings with heritage status or potential'},
+  {k:'Unrecognized Heritage', shape:'ring', d:'Publicly argued heritage value, but without or stripped of legal status'}
+];
+const shapeSVG = (shape, fill, size, stroke = '#fff') => {
+  const h = size / 2, w = 1.5;
+  const body = shape === 'square' ? `<rect x="${w}" y="${w}" width="${size - 2*w}" height="${size - 2*w}" rx="1.5"/>`
+    : shape === 'diamond' ? `<polygon points="${h},${w} ${size - w},${h} ${h},${size - w} ${w},${h}"/>`
+    : shape === 'triangle' ? `<polygon points="${h},${w} ${size - w},${size - w} ${w},${size - w}"/>`
+    : shape === 'ring' ? `<circle cx="${h}" cy="${h}" r="${h - 3}" fill="none" stroke="${fill}" stroke-width="4"/><circle cx="${h}" cy="${h}" r="${h - 0.8}" fill="none" stroke="${stroke}" stroke-width="1.2"/>`
+    : `<circle cx="${h}" cy="${h}" r="${h - w}"/>`;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><g fill="${fill}" stroke="${stroke}" stroke-width="${w}">${body}</g></svg>`;
+};
+const typeOf = c => TYPES.find(x => x.k === (c.type || 'Zone Expropriation')) || TYPES[0];
+const col = s => (STATUS.find(x => x.k === s) || STATUS[STATUS.length - 1]).c;
+const probe = document.createElement('i'); probe.style.display = 'none'; document.body.appendChild(probe);
+const rc = v => { probe.style.color = v; return getComputedStyle(probe).color; };
+const esc = v => String(v ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '#';
+const fmtArea = a => a ? Number(a).toLocaleString('zh-TW', {maximumFractionDigits: 2}) + ' ha' : '—';
+
+let CASES = window.WAVE_CASES || [], EVENTS = window.WAVE_EVENTS || [];
+const cfg = window.WAVE_CONFIG || {};
+let active = new Set(STATUS.map(s => s.k)), activeT = new Set(TYPES.map(s => s.k)), query = '', current = null, caseOn = true;
+
+/* ---------- CSV (Google Sheets back end) ---------- */
+function parseCSV(text) {
+  const rows = []; let row = [], f = '', q = false;
+  text = text.replace(/^﻿/, '');
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i+1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i+1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+    else f += c;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  const head = rows.shift().map(h => h.trim());
+  return rows.filter(r => r.some(x => x.trim())).map(r => Object.fromEntries(head.map((h, i) => [h, (r[i] || '').trim()])));
+}
+async function loadSheet() {
+  if (!cfg.casesCsv || !cfg.eventsCsv) return false;
+  try {
+    const [a, b] = await Promise.all([cfg.casesCsv, cfg.eventsCsv].map(u => fetch(u).then(r => { if (!r.ok) throw 0; return r.text(); })));
+    const cs = parseCSV(a).filter(c => c.id && c.lat && c.lng).map(c => ({...c, lat:+c.lat, lng:+c.lng, area: c.area ? +c.area : null,
+      sources: (c.sources || '').split('\n').map(l => { const p = l.split('|'); return {t: p[0].trim(), u: (p[1] || '').trim()}; }).filter(s => s.t)}));
+    const ev = parseCSV(b).filter(e => e.case && e.date);
+    if (cs.length) { cs.forEach(c => { c.status = ({'完成':'Completed','已修復':'Completed','受損':'Unverified'})[c.status] || c.status; }); CASES = cs; EVENTS = ev; return true; }
+  } catch (e) {}
+  return false;
+}
+
+/* ---------- Map ---------- */
+const NLSC = id => `https://wmts.nlsc.gov.tw/wmts/${id}/default/GoogleMapsCompatible/{z}/{y}/{x}`;
+const NLSC_ATTR = 'Map data: National Land Surveying and Mapping Center';
+const map = L.map('map', {zoomControl: false, minZoom: 7, maxZoom: 18, zoomSnap: 0.5, attributionControl: true})
+  .fitBounds([[21.85, 119.3], [25.35, 122.05]]);
+map.attributionControl.setPrefix(false);
+L.control.zoom({position: 'topright', zoomInTitle: 'Zoom in', zoomOutTitle: 'Zoom out'}).addTo(map);
+map.createPane('admin').style.zIndex = 405;
+map.createPane('bounds').style.zIndex = 410;
+map.createPane('dots').style.zIndex = 420;
+
+const PHOTO_YEARS = [2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014];
+let photoYear = 'latest';
+const photoId = () => photoYear === 'latest' ? 'PHOTO2' : 'PHOTO' + photoYear;
+const tile = (id, o = {}) => L.tileLayer(NLSC(id), {maxZoom: 19, maxNativeZoom: 18, attribution: NLSC_ATTR, ...o});
+
+/* Vector administrative boundaries (townships always on, villages loaded on demand) */
+const topo = (t, k) => topojson.feature(t, t.objects[k]);
+let townLayer = null, villLayer = null, villLoading = false;
+const lineStyle = (w, dash) => ({color: rc('var(--ink)'), weight: w, opacity: .55, dashArray: dash, fill: true, fillOpacity: 0});
+function adminTip(l, p) { l.bindTooltip(`${p.c}${p.t}${p.v ? ' ' + p.v : ''}`, {sticky: true, direction: 'top', className: 'admtip'}); }
+function makeTowns() { return L.geoJSON(TOWNF, {pane: 'admin', style: lineStyle(1.1), onEachFeature: (f, l) => adminTip(l, f.properties)}); }
+function loadVillages(cb) {
+  if (window.WAVE_VILLAGES) return cb();
+  if (villLoading) return; villLoading = true;
+  const s = document.createElement('script'); s.src = '../villages.js'; s.onload = () => { villLoading = false; cb(); }; document.body.appendChild(s);
+}
+function makeVillages() { return L.geoJSON(topo(WAVE_VILLAGES, 'villages'), {pane: 'admin', style: lineStyle(.6, '2 3'), onEachFeature: (f, l) => adminTip(l, f.properties)}); }
+/* County outlines and land fill (the terrain map uses translucent white to soften the shading) */
+const TOWNF = topo(WAVE_TOWNS, 'towns');
+const COUNTY_MESH = topojson.mesh(WAVE_TOWNS, WAVE_TOWNS.objects.towns, (a, b) => a === b || a.properties.c !== b.properties.c);
+const landFill = op => L.layerGroup([
+  L.geoJSON(TOWNF, {interactive: false, style: {stroke: false, fillColor: rc('var(--land)'), fillOpacity: op}}),
+  L.geoJSON(COUNTY_MESH, {interactive: false, style: {color: rc('var(--ink)'), weight: 1.4, opacity: .7, fill: false}})]);
+
+const OFF_COL = {'Completed': 'var(--s-done)', 'in progress': 'var(--s-run)', 'Planned': 'var(--s-plan)'};
+function makeOfficial() {
+  return L.geoJSON(window.WAVE_OFFICIAL, {pane: 'bounds', filter: f => !f.properties.case,
+    style: f => ({color: rc(OFF_COL[f.properties.status] || 'var(--s-done)'), weight: 1.6, fillOpacity: .18, fillColor: rc(OFF_COL[f.properties.status] || 'var(--s-done)')}),
+    onEachFeature: (f, l) => {
+      const p = f.properties;
+      l.bindTooltip(`${p.county} ${p.name} (${p.status})`, {sticky: true});
+      l.on('click', () => p.case ? go(p.case) : l.bindPopup(`<b>${esc(p.county)} ${esc(p.name)}</b><br>Status: ${esc(p.status)}<br>Drawn area about ${esc(fmtArea(p.area_ha))}<br><a href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">Sources</a>`).openPopup());
+    }});
+}
+const normC = n => String(n || '').replace(/^臺/, '台');
+function moiByCounty() {
+  const m = {};
+  for (const r of window.WAVE_MOI || []) { const k = normC(r.county); m[k] = m[k] || {n: 0, a: 0, run: 0}; m[k].n++; m[k].a += r.area || 0; if (r.status === 'in progress') m[k].run++; }
+  return m;
+}
+function makeChoro() {
+  const by = moiByCounty(), max = Math.max(...Object.values(by).map(v => v.a));
+  const counties = [...new Set(WAVE_TOWNS.objects.towns.geometries.map(g => g.properties.c))];
+  const feats = counties.map(c => ({type: 'Feature', properties: {c, ...(by[normC(c)] || {n: 0, a: 0, run: 0})}, geometry: topojson.merge(WAVE_TOWNS, WAVE_TOWNS.objects.towns.geometries.filter(g => g.properties.c === c))}));
+  const ink = rc('var(--s-run)');
+  return L.geoJSON({type: 'FeatureCollection', features: feats}, {pane: 'admin',
+    style: f => ({stroke: true, color: '#fff', weight: .6, fillColor: ink, fillOpacity: f.properties.a ? .08 + .62 * Math.sqrt(f.properties.a / max) : 0}),
+    onEachFeature: (f, l) => l.bindTooltip(`${f.properties.c}: announced ${f.properties.n}  cases, totalling about ${Math.round(f.properties.a).toLocaleString('zh-TW')} ha${f.properties.run ? ` (in progress ${f.properties.run}  cases)` : ''}`, {sticky: true})});
+}
+const LAYERS = [
+  {id:'terrain', kind:'base', name:'Terrain & hydrology', desc:'Hillshade, water land (rivers, irrigation channels, ponds) and county lines, without roads or place names. Use with township and village boundaries.',
+    make: () => L.layerGroup([tile('MOI_HILLSHADE', {opacity: .9}), tile('LUIMAP04', {opacity: .85}), landFill(.42)])},
+  {id:'vector', kind:'base', name:'Simplified counties', desc:'Built-in vector base map with no external dependency.', make: () => landFill(1)},
+  {id:'EMAP01', kind:'base', name:'Greyscale e-map', desc:'Roads and place names in greyscale so case colours stand out.', make: () => tile('EMAP01')},
+  {id:'EMAP', kind:'base', name:'Taiwan e-Map', desc:'Colour e-map.', make: () => tile('EMAP')},
+  {id:'PHOTO', kind:'base', name:'Orthophotos (choose year)', desc:'Aerial imagery. Switch years to compare settlements, farmland and grading before and after.', make: () => tile(photoId())},
+  {id:'SHADER', kind:'base', name:'Shaded relief', desc:'Terrain map with elevation in colour.', make: () => tile('MOI_SHADERMAP')},
+  {id:'OFFICIAL', kind:'over', grp:'Officially published boundaries', name:'Expropriation boundaries (official data)', desc:'Boundaries taken directly from government open data. Currently 20 areas in Taipei (Department of Land Administration, Taipei City Government); other counties will follow. Click a boundary for its name and status.', make: makeOfficial},
+  {id:'MOICHORO', kind:'over', grp:'Officially published boundaries', name:'Announced expropriation area by county', desc:'Totals from the Ministry of the Interior’s statistics on announced zone expropriation cases (to 2025, 150 cases); darker means larger area.', make: makeChoro},
+  {id:'TOWNV', kind:'over', grp:'Boundaries', name:'Township boundaries', desc:'Hover or tap to see district names.', make: makeTowns},
+  {id:'VILLV', kind:'over', grp:'Boundaries', name:'Village boundaries', desc:'About 7,700 villages (about 1 MB, downloaded when turned on).', make: null},
+  {id:'LANDSECT2', kind:'over', grp:'Boundary clues', name:'Cadastral sections', desc:'Cadastral section lines and names. Sections labelled in cyan were created by industrial zone consolidation or zone expropriation; this is the closest official nationwide proxy for expropriation boundaries. Visible at street scale.', make: () => tile('LANDSECT2', {opacity: .95})},
+  {id:'DDEM052', kind:'over', grp:'Boundary clues', name:'LiDAR terrain change', desc:'Difference between two airborne LiDAR surveys, marking significant elevation change: large-scale grading, filling and excavation.', make: () => tile('DDEM052', {opacity: .8})},
+  {id:'LUIMAP', kind:'over', grp:'Land & institutions', name:'Current Land Use (latest)', desc:'Current use: agriculture, buildings, transport. Compare the original land fabric inside the boundary.', make: () => tile('LUIMAP', {opacity: .65})},
+  {id:'LUIMAP82', kind:'over', grp:'Land & institutions', name:'Land Use Survey (1993)', desc:'1990s land use, for comparing thirty years of change.', make: () => tile('LUIMAP82', {opacity: .65})},
+  {id:'nURBAN1', kind:'over', grp:'Land & institutions', name:'Non-urban land use zones', desc:'Special and general agricultural zones, etc. Check whether a boundary takes prime farmland.', make: () => tile('nURBAN1', {opacity: .6})},
+  {id:'LAND_OPENDATA', kind:'over', grp:'Land & institutions', name:'Public land', desc:'The Land Expropriation Act requires priority use of public land without other planned use; this layer helps test site selection.', make: () => tile('LAND_OPENDATA', {opacity: .75})},
+  {id:'CONTOUR', kind:'over', grp:'Terrain', name:'Contours', desc:'2010 to 2015 digital terrain model.', make: () => tile('MOI_CONTOUR_2', {opacity: .8})}
+];
+const layerObj = {}, layerOn = new Set(), layerErr = new Set();
+function watchErr(id, l) {
+  const each = x => x.on && x.on('tileerror', () => { if (!layerErr.has(id)) { layerErr.add(id); renderLayers(); } });
+  l.eachLayer ? l.eachLayer(each) : each(l);
+}
+function layer(id) {
+  if (!layerObj[id]) { const d = LAYERS.find(x => x.id === id); layerObj[id] = d.make(); watchErr(id, layerObj[id]); }
+  return layerObj[id];
+}
+function setLayer(id, on) {
+  const d = LAYERS.find(x => x.id === id);
+  if (id === 'VILLV') {
+    if (on) { layerOn.add(id); loadVillages(() => { if (!layerOn.has('VILLV')) return; villLayer = villLayer || makeVillages(); villLayer.addTo(map); renderLayers(); }); }
+    else { layerOn.delete(id); villLayer && map.removeLayer(villLayer); }
+    return save(), renderLayers();
+  }
+  if (d.kind === 'base' && on) LAYERS.filter(x => x.kind === 'base' && x.id !== id).forEach(x => { layerOn.delete(x.id); if (layerObj[x.id]) map.removeLayer(layerObj[x.id]); });
+  on ? (layerOn.add(id), layer(id).addTo(map)) : (layerOn.delete(id), layerObj[id] && map.removeLayer(layerObj[id]));
+  save(); renderLayers();
+}
+function save() { try { localStorage.setItem('wave-layers3', JSON.stringify({on: [...layerOn], year: photoYear})); } catch (e) {} }
+function setPhotoYear(y) {
+  photoYear = y;
+  if (layerObj.PHOTO) { map.removeLayer(layerObj.PHOTO); delete layerObj.PHOTO; layerErr.delete('PHOTO'); }
+  if (!layerOn.has('PHOTO')) setLayer('PHOTO', true); else { layer('PHOTO').addTo(map); save(); renderLayers(); }
+}
+function renderLayers() {
+  const row = d => `<label class="lyr"><input type="${d.kind === 'base' ? 'radio' : 'checkbox'}" name="${d.kind}" value="${d.id}" ${layerOn.has(d.id) ? 'checked' : ''}>
+    <span><b>${d.name}</b>${layerErr.has(d.id) ? '<em>Cannot load here; visible on the live site</em>' : ''}${d.id === 'VILLV' && villLoading ? '<em style="color:var(--mute)">Loading…</em>' : ''}<small>${d.desc}</small>
+    ${d.id === 'PHOTO' ? `<select id="pyear" aria-label="Imagery year"><option value="latest"${photoYear === 'latest' ? ' selected' : ''}>Latest</option>${PHOTO_YEARS.map(y => `<option value="${y}"${String(photoYear) === String(y) ? ' selected' : ''}>${y} (ROC ${y - 1911})</option>`).join('')}</select>` : ''}</span></label>`;
+  const grps = [...new Set(LAYERS.filter(d => d.grp).map(d => d.grp))];
+  document.getElementById('layers').innerHTML =
+    `<h4>Base maps</h4>${LAYERS.filter(d => d.kind === 'base').map(row).join('')}` +
+    grps.map(g => `<h4>${g}</h4>${LAYERS.filter(d => d.grp === g).map(row).join('')}`).join('') +
+    `<h4>Boundaries compiled by this site</h4><p class="lyrnote">${BOUNDS.features.length ? `Included ${BOUNDS.features.length}  case boundaries. Solid lines are officially announced boundaries; dashed lines are “indicative boundaries” traced from cadastral sections classified as zone expropriation on NLSC maps, not official drawings.` : 'Official boundaries are being compiled; cases are shown as points sized by area. Turn on “Cadastral sections” to compare the cyan section names.'}</p>`;
+  document.querySelectorAll('#layers input').forEach(i => i.onchange = () => setLayer(i.value, i.checked));
+  const py = document.getElementById('pyear'); if (py) { py.onclick = e => e.preventDefault(); py.onchange = () => setPhotoYear(py.value); }
+}
+document.getElementById('lyrbtn').onclick = () => document.getElementById('layers').classList.toggle('open');
+
+let BOUNDS = window.WAVE_BOUNDS || {type:'FeatureCollection', features:[]};
+const boundLayer = L.geoJSON(null, {pane:'bounds',
+  style: f => ({color: rc(col(caseOf(f.properties.case)?.status)), weight: 2, fillOpacity: .22, fillColor: rc(col(caseOf(f.properties.case)?.status)), dashArray: /indicative|數化/.test(f.properties.precision) ? '6 5' : null}),
+  onEachFeature: (f, l) => { if (f.properties.precision === 'indicative boundary') l.bindTooltip('indicative boundary', {sticky: true}); l.on('click', () => go(f.properties.case)); }}).addTo(map);
+const caseOf = id => CASES.find(c => c.id === id);
+const boundOf = id => BOUNDS.features.find(f => f.properties.case === id);
+
+const radius = a => a ? Math.max(6, Math.min(24, Math.sqrt(a) * 0.45)) : 6;
+const dotLayer = L.layerGroup().addTo(map);
+let markers = {};
+function drawDots() {
+  dotLayer.clearLayers(); markers = {};
+  boundLayer.clearLayers(); boundLayer.addData(BOUNDS);
+  [...CASES].sort((a, b) => radius(b.area) - radius(a.area)).forEach(c => {
+    const ty = typeOf(c), tip = `${c.name} (${ty.k} | ${c.status})`;
+    const m = (ty.shape === 'circle'
+      ? L.circleMarker([c.lat, c.lng], {pane:'dots', radius: radius(c.area), color:'#fff', weight:1.5, fillColor: rc(col(c.status)), fillOpacity:.85})
+      : L.marker([c.lat, c.lng], {pane:'dots', keyboard:false, icon: L.divIcon({className:'mk', html: shapeSVG(ty.shape, rc(col(c.status)), 18), iconSize:[18, 18], iconAnchor:[9, 9]})}))
+      .bindTooltip(tip, {direction:'top', offset:[0, -6]})
+      .on('click', () => go(c.id));
+    m.addTo(dotLayer); markers[c.id] = m;
+  });
+  styleDots();
+}
+function styleDots() {
+  const vis = new Set(filtered().map(c => c.id));
+  for (const [id, m] of Object.entries(markers)) {
+    const on = id === current, show = vis.has(id);
+    if (m.setStyle) { m.setStyle({fillOpacity: show ? .85 : .12, opacity: show ? 1 : .3, color: on ? rc('var(--ink)') : '#fff', weight: on ? 3 : 1.5}); if (on) m.bringToFront(); }
+    else { const el = m.getElement(); if (el) { el.classList.toggle('dim', !show); el.classList.toggle('on', on); } m.setZIndexOffset(on ? 1000 : 0); }
+    const el2 = m.getElement && m.getElement(); if (el2) el2.classList.toggle('pulse', timeYear != null && show && activeIn(CASES.find(x => x.id === id), timeYear));
+  }
+}
+/* ---------- Further reading: Our Island ---------- */
+let showOI = true, oiLayer = null, oiFieldAll = false;
+// Our own island icon (not the Our Island trademark): solid = feature series, outlined = On Site
+const OIC = '#245d8c';
+function oiIcon(size, field) {
+  const bg = field ? '#fff' : OIC, fg = field ? OIC : '#fff';
+  return `<svg class="oi-ico" width="${size}" height="${size}" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="5" fill="${bg}" stroke="${OIC}" stroke-width="2"/><path d="M4.5 12.2c1.6-3.6 3.4-5.4 5.5-5.4s3.9 1.8 5.5 5.4z" fill="${fg}"/><path d="M3.8 14.6c1 .7 2 .7 3 0s2-.7 3 0 2 .7 3 0 2-.7 3 0" fill="none" stroke="${fg}" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+}
+const OI = () => window.WAVE_OI || [];
+function drawOI() {
+  if (oiLayer) { map.removeLayer(oiLayer); oiLayer = null; }
+  if (!showOI) return;
+  const fieldOn = oiFieldAll || map.getZoom() >= 10;
+  oiLayer = L.layerGroup(OI().filter(r => !r.field || fieldOn || current === 'oi-' + r.id).map(r => L.marker([r.lat, r.lng], {pane: 'dots', icon: L.divIcon({className: 'oi-mk' + (current === 'oi-' + r.id ? ' on' : ''), html: oiIcon(r.field ? 15 : 22, r.field), iconSize: r.field ? [15, 15] : [22, 22], iconAnchor: r.field ? [7, 7] : [11, 11]})})
+    .bindTooltip(`Our Island${esc(r.title)}`, {direction: 'top'}).on('click', () => go('oi-' + r.id)))).addTo(map);
+}
+function renderOI(r) {
+  const c = r.case && CASES.find(x => x.id === r.case);
+  document.getElementById('pane').innerHTML = `<button class="back" id="back">← All cases</button>
+  <article class="detail">
+    <p class="oi-kicker">${oiIcon(14, !!r.field)} Further reading · PTS Our Island ${r.field ? 'On Site' : 'Feature'}・${esc(r.kind)}</p>
+    <h2>${esc(r.title)}</h2>
+    <dl class="facts"><dt>Location</dt><dd>${esc(r.place)}${r.field && r.prec === 'Township' ? '<small> (township centroid)</small>' : ''}${r.field && r.prec === 'County' ? '<small> (county centroid)</small>' : ''}</dd><dt>${r.field ? 'Date' : 'Latest report'}</dt><dd>${esc(r.latest)}</dd>${c ? `<dt>Case on this map</dt><dd><a href="#${esc(c.id)}">${esc(c.name)}</a></dd>` : ''}</dl>
+    <h3 class="sec">${r.field ? 'On-site report summary' : 'Series summary'}</h3><p>${esc(r.summary)}</p>
+    ${r.reports.length ? `<h3 class="sec">Related reports, past three years</h3><ul class="oi-list">${r.reports.map(x => `<li><a href="${esc(safeUrl(x.u))}" target="_blank" rel="noopener">${esc(x.t)}</a></li>`).join('')}</ul>` : ''}
+    <p><a class="btn-out" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">Read on Our Island: ${r.field ? 'the original report' : 'the full series'} →</a></p>
+    <p class="cost-note">Summaries are written by Wave in Taiwan in its own words, not reproduced from the original; copyright in the reports and video belongs to PTS’s Our Island. ${r.field ? 'Located from place names in the report; not the exact site. ' : 'Points mark the approximate area covered by the series. '}<a href="method.html#ourisland">About this layer</a></p>
+  </article>`;
+  document.getElementById('back').onclick = () => { location.hash = ''; };
+  map.flyTo([r.lat, r.lng], Math.max(map.getZoom(), 11), {duration: .6});
+}
+function oiBlock(c) {
+  const rs = OI().filter(r => r.case === c.id); if (!rs.length) return '';
+  return `<h3 class="sec">Further reading</h3>${rs.map(r => `<div class="oi-card"><p class="oi-kicker">${oiIcon(14, !!r.field)} PTS Our Island${r.field ? 'On Site・' : 'feature · latest report  '}${esc(r.latest)}</p><p><a href="#oi-${esc(r.id)}"><b>${esc(r.title)}</b></a></p><p>${esc(r.summary)}</p><p><a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${r.field ? 'Read the original report' : 'Read the full series'} →</a></p></div>`).join('')}`;
+}
+let herLayer = null;
+function showHeritage(c) {
+  if (herLayer) { map.removeLayer(herLayer); herLayer = null; }
+  const ov = c && (window.WAVE_OVERLAP || {})[c.id]; if (!ov || !ov.length) return;
+  herLayer = L.layerGroup(ov.map(h => L.marker([h.lat, h.lng], {pane: 'dots', keyboard: false, icon: L.divIcon({className: 'her', html: '<span></span>', iconSize: [12, 12], iconAnchor: [6, 6]})})
+    .bindTooltip(`${esc(h.name)}<br><small>${esc(h.lvl || h.cls)}</small>`, {direction: 'top'}))).addTo(map);
+}
+function zoomTo(c) {
+  const b = boundOf(c.id);
+  if (b) map.flyToBounds(L.geoJSON(b).getBounds(), {padding:[40, 40], duration:.7, maxZoom:16});
+  else map.flyTo([c.lat, c.lng], 13.5, {duration:.7});
+}
+{
+  const bar = document.getElementById('timebar'), btn = document.getElementById('timebtn'), rng = document.getElementById('tyear'), play = document.getElementById('tplay');
+  const stop = () => { clearInterval(timer); timer = null; play.textContent = '▶'; play.setAttribute('aria-label', 'Play'); };
+  btn.onclick = () => { const on = bar.hidden; bar.hidden = !on; btn.setAttribute('aria-pressed', on); if (on) { rng.value = rng.value || 2026; setYear(+rng.value); } else { stop(); setYear(null); } };
+  rng.oninput = () => { stop(); setYear(+rng.value); };
+  const qy = +new URLSearchParams(location.search).get('year'); if (qy >= 1982 && qy <= 2026) { bar.hidden = false; btn.setAttribute('aria-pressed', true); rng.value = qy; setTimeout(() => setYear(qy), 0); }
+  play.onclick = () => { if (timer) return stop(); if (+rng.value >= 2026) rng.value = 1995; play.textContent = '❚❚'; play.setAttribute('aria-label', 'Pause');
+    timer = setInterval(() => { if (+rng.value >= 2026) return stop(); rng.value = +rng.value + 1; setYear(+rng.value); }, 900); setYear(+rng.value); };
+}
+document.getElementById('zreset').onclick = () => map.flyToBounds([[21.85, 119.3], [25.35, 122.05]], {duration:.5});
+new ResizeObserver(() => map.invalidateSize()).observe(document.getElementById('map'));
+let saved = null; try { saved = JSON.parse(localStorage.getItem('wave-layers3')); } catch (e) {}
+if (saved && saved.year) photoYear = saved.year;
+(saved && saved.on && saved.on.length ? saved.on : ['terrain', 'TOWNV', 'OFFICIAL']).forEach(id => LAYERS.some(d => d.id === id) && setLayer(id, true));
+if (![...layerOn].some(id => LAYERS.find(d => d.id === id).kind === 'base')) setLayer('terrain', true);
+
+/* ---------- Filters and list ---------- */
+/* ---------- Time slider ---------- */
+let timeYear = null, timer = null;
+const FY = {};
+const firstYear = c => FY[c.id] ?? (FY[c.id] = Math.min(...EVENTS.filter(e => e.case === c.id).map(e => +String(e.date).slice(0, 4)).filter(Boolean), (String(c.period || '').match(/(19|20)\d\d/) || [9999])[0] * 1));
+const activeIn = (c, y) => EVENTS.some(e => e.case === c.id && String(e.date).startsWith(String(y)));
+function setYear(y) {
+  timeYear = y; document.getElementById('tout').textContent = y == null ? '' : String(y);
+  if (y != null) {
+    const shown = CASES.filter(c => firstYear(c) <= y).length, act = CASES.filter(c => activeIn(c, y)).length;
+    document.getElementById('tnote').textContent = `Shown:  ${shown}  cases shown ·  ${act}  cases with events that year (pulsing) · colours show current status`;
+  }
+  styleDots(); if (!current) renderHome();
+}
+function filtered() {
+  const q = query.toLowerCase();
+  if (!caseOn) return [];
+  return CASES.filter(c => active.has(c.status) && activeT.has(typeOf(c).k) && (timeYear == null || firstYear(c) <= timeYear) && (!q || [c.name, c.county, c.summary, c.agency, c.controversy, c.type, c.legal].join(' ').toLowerCase().includes(q)));
+}
+function renderChrome() {
+  const n = s => CASES.filter(c => c.status === s).length, nt = k => CASES.filter(c => typeOf(c).k === k).length;
+  const usedS = STATUS.filter(s => n(s.k));
+  document.getElementById('tally').innerHTML =
+    `<div><b>${CASES.length}</b>Cases</div>` + TYPES.map(s => `<div><b>${nt(s.k)}</b>${s.k}</div>`).join('');
+  document.getElementById('legend').innerHTML = '<b class="lh">Status</b>' + usedS.map(s => `<div><i style="background:${s.c}"></i>${s.k}</div>`).join('') +
+    '<hr><b class="lh">Type</b>' + TYPES.map(s => `<div class="lg">${shapeSVG(s.shape, rc('var(--mute)'), 12)}<span>${s.k}</span></div>`).join('') +
+    `<hr><b class="lh">Further reading</b><label class="lg oi-toggle"><input type="checkbox" id="oiOn" ${showOI ? 'checked' : ''}><span>${oiIcon(13, false)} Our Island features ${OI().filter(r => !r.field).length}</span></label><div class="lg" style="padding-left:20px">${oiIcon(12, true)}<span>On Site ${OI().filter(r => r.field).length}</span></div><div style="font-size:11px;color:var(--mute);padding-left:20px;max-width:150px;line-height:1.4">Shown when zoomed in or when “Our Island” is selected</div>`;
+  document.getElementById('oiOn').onchange = e => { showOI = e.target.checked; drawOI(); renderQuick(); };
+  document.getElementById('chips').innerHTML =
+    `<div class="chips">${usedS.map(s => `<button class="chip" data-s="${s.k}" aria-pressed="${active.has(s.k)}" title="${esc(s.d)}"><i style="background:${s.c}"></i>${s.k} ${n(s.k)}</button>`).join('')}</div>` +
+    `<div class="chips types">${TYPES.map(s => `<button class="chip" data-t="${s.k}" aria-pressed="${activeT.has(s.k)}" title="${esc(s.d)}">${shapeSVG(s.shape, rc('var(--mute)'), 12)}${s.k} ${nt(s.k)}</button>`).join('')}</div>`;
+  document.querySelectorAll('.chip').forEach(b => b.onclick = () => {
+    const [set, all] = b.dataset.t ? [activeT, TYPES] : [active, STATUS], k = b.dataset.t || b.dataset.s;
+    caseOn = true;
+    set.has(k) ? set.delete(k) : set.add(k);
+    if (!set.size) all.forEach(x => set.add(x.k));
+    renderChrome(); styleDots(); if (!current) renderHome();
+  });
+  document.getElementById('upd').textContent = cfg.updated || '';
+  renderQuick();
+}
+function quickMode() {
+  if (!caseOn) return showOI ? 'oi' : '';
+  if (activeT.size === TYPES.length) return showOI ? 'all' : 'cases';
+  return activeT.size === 1 && !showOI ? [...activeT][0] : '';
+}
+function renderQuick() {
+  const m = quickMode(), btn = (k, label, icon = '') => `<button data-q="${k}" aria-pressed="${m === k}">${icon}${label}</button>`;
+  document.getElementById('quick').innerHTML = btn('all', 'All') + (OI().length ? btn('oi', 'Our Island', oiIcon(13, false)) : '') +
+    TYPES.map(t => btn(t.k, t.k, shapeSVG(t.shape, rc('var(--mute)'), 11))).join('');
+  document.querySelectorAll('#quick button').forEach(b => b.onclick = () => setQuick(b.dataset.q));
+}
+function setQuick(k) {
+  active = new Set(STATUS.map(s => s.k));
+  oiFieldAll = k === 'oi';
+  if (k === 'all') { caseOn = true; activeT = new Set(TYPES.map(s => s.k)); showOI = true; }
+  else if (k === 'cases') { caseOn = true; activeT = new Set(TYPES.map(s => s.k)); showOI = false; }
+  else if (k === 'oi') { caseOn = false; showOI = true; }
+  else { caseOn = true; activeT = new Set([k]); showOI = false; }
+  if (current) location.hash = '';
+  renderChrome(); styleDots(); drawOI(); if (!current) renderHome();
+  const pts = (k === 'oi' ? OI() : filtered()).map(x => [x.lat, x.lng]).filter(p => p[0] > 21 && p[1] < 122.5);
+  if (pts.length > 1) map.flyToBounds(pts, {padding: [40, 40], maxZoom: 11, duration: .6});
+}
+const order = s => STATUS.findIndex(x => x.k === s);
+function listHTML() {
+  const rows = filtered().sort((a, b) => order(a.status) - order(b.status) || b.lat - a.lat);
+  if (!rows.length) return '<p class="empty">No cases match.</p>';
+  return '<ul class="list">' + rows.map(c => `<li><button data-id="${esc(c.id)}">
+    <span class="sw" style="background:${col(c.status)}"></span><span class="nm"><span class="tp">${esc(typeOf(c).k)}</span>${esc(c.name)}</span><span class="st">${esc(c.status)}</span>
+    <span class="meta">${esc(c.county)}${c.area ? '　' + esc(fmtArea(c.area)) : ''}　${esc(c.period)}</span></button></li>`).join('') + '</ul>';
+}
+function renderHome() {
+  const pane = document.getElementById('pane');
+  pane.innerHTML = `<div class="intro">
+    <h2>What this map covers</h2>
+    <p>The five types rest on different laws, yet the same questions keep returning: who decides whether a piece of land or a building stays, whether those who disagree have any way out, and who bears the loss.</p>
+    <ul class="types-intro">${TYPES.map(s => `<li>${shapeSVG(s.shape, rc('var(--mute)'), 14)}<span><b>${s.k}</b>　${esc(s.d)}</span></li>`).join('')}</ul>
+    <a class="more" href="method.html">How cases are selected: methodology and selection funnel →</a>
+    ${OI().length ? `<p class="oi-home">${oiIcon(14, false)} ${oiIcon(14, true)} Island icons mark reports from PTS’s Our Island over the past three years: solid for feature series, outlined for “On Site” reports. Click for a summary and a link to the original report, or use “Our Island” above the map to show this layer alone.<a href="method.html#ourisland">About this layer</a></p>` : ''}
+    <h3 class="sec">What is zone expropriation?</h3>
+    <p>The government expropriates all private land within a defined zone, replans roads, parks and other public facilities, and returns part of the buildable land to the original owners as “compensation land” (by law, in principle 50% of the expropriated area and never less than 40%). The remaining land is sold, leased or let under surface rights to cover the cost of development.</p>
+    <p>Supporters see it as a way to carry out comprehensive development without large public budgets. Critics point out that it makes local governments planner, expropriator and land seller at once, and that the pull of development revenue can turn the review of “public interest” and “necessity” into a formality.</p>
+    <div class="law"><b>2011Dec </b>　After the Dapu and Xiangsiliao incidents, the Legislative Yuan amended the Land Expropriation Act to compensate at market value and to require pre-expropriation assessment of social, economic, cultural, ecological and sustainability factors. The public hearing system demanded by civil groups was not adopted.</div>
+    <div class="law"><b>2023Jun </b>　The Taipei High Administrative Court ruled for 9 residents in the Aerotropolis case, finding that the review committee had not substantively examined public interest and necessity.</div>
+    <div class="law"><b>2026May </b>　Residents expropriated for the Taoyuan Aerotropolis petitioned for constitutional review, challenging provisions on zone expropriation, advance expropriation and separate expropriation of land and improvements.</div>
+    ${moiHTML()}
+    <h3 class="sec">Case register</h3><p class="lyrnote">Urban land readjustment, urban renewal, heritage fires and unrecognized heritage buildings are a first batch; for selection criteria and gaps, see <a href="method.html">methodology</a>.</p></div>` + listHTML();
+  bindList();
+}
+function moiHTML() {
+  const M = window.WAVE_MOI || []; if (!M.length) return '';
+  const done = M.filter(r => r.status === 'completed'), run = M.filter(r => r.status === 'in progress');
+  const sum = a => Math.round(a.reduce((s, r) => s + (r.area || 0), 0)).toLocaleString('zh-TW');
+  const rocDate = d => d ? `${d.slice(0, -4)}.${d.slice(-4, -2)}` : '';
+  const rows = [...M].sort((a, b) => (b.area || 0) - (a.area || 0)).map(r => `<tr><td>${esc(r.county)}</td><td>${esc(r.name)}</td><td>${esc(r.status)}</td><td class="num">${r.area ? esc(r.area.toFixed(1)) : ''}</td><td class="num">${esc(rocDate(r.date))}</td></tr>`).join('');
+  return `<h3 class="sec">How much zone expropriation is there?</h3>
+    <p>According to the Ministry of the Interior, by 2025 Taiwan had announced ${M.length}  cases, totalling about ${sum(M)}  ha; of these, completed: ${done.length}  cases (about ${sum(done)}  ha), in progress: ${run.length}  cases (about ${sum(run)}  ha). These figures exclude cases still being planned or reviewed, such as Shezi Island, the Taiwan Knowledge Economy Park and Hsinchu Science Park Phase 3.</p>
+    <details class="moi"><summary>Show all announced cases nationwide (by area)</summary>
+    <div class="scroll"><table class="stack"><thead><tr><th>County</th><th>Case</th><th>Status</th><th class="num">Area (ha)</th><th class="num">Approved (ROC yr)</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="lyrnote">Sources: <a href="https://data.gov.tw/dataset/127668" target="_blank" rel="noopener">Ministry of the Interior, “Statistics of Announced Zone Expropriation Cases”</a></p></details>`;
+}
+function bindList() { document.querySelectorAll('.list button').forEach(b => b.onclick = () => go(b.dataset.id)); }
+
+/* ---------- Case page ---------- */
+const pageURL = c => 'https://map.waveintaiwan.com/en/c/' + c.id + '.html';
+const fixURL = c => {
+  const cfg = window.WAVE_CONFIG || {}, title = `[Correction] ${c.name}`, body = `Case: ${c.name} (${pageURL(c)})\n\nWhat needs correcting or adding:\n\nVerifiable source:\n`;
+  return cfg.contactEmail ? `mailto:${cfg.contactEmail}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`
+    : `https://github.com/tresterhuang-droid/database-for-landscape-/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+};
+const srcLink = (u, t) => { const L = (window.WAVE_LINKS || {})[u] || {}; return `<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${esc(t)}</a>${L.x ? '<span class="dead">Link dead</span>' : ''}${L.a ? `<a class="arc" href="${esc(safeUrl(L.a))}" target="_blank" rel="noopener" title="Archived snapshot (Wayback Machine)">Archive</a>` : ''}`; };
+const daysSince = d => d ? Math.floor((Date.now() - new Date(d + 'T00:00:00+08:00')) / 864e5) : Infinity;
+const COST_KEYS = ['Affected population', 'Affected households', 'Landowners', 'Households displaced', 'Share of small landowners', 'Consent ratio', 'Compensation land ratio', 'Compensation land', 'Resettlement capacity', 'Resettlement method', 'Priority relocation', 'Resettlement gap', 'Vulnerable groups', 'Development cost', 'Resettlement cost', 'Compensation paid', 'Compensation land issued', 'Expropriation area', 'Aftermath', 'Judicial'];
+function overlapBlock(c) {
+  const ov = (window.WAVE_OVERLAP || {})[c.id], b = boundOf(c.id);
+  if (!b || !/Zone Expropriation|Land Readjustment|Urban Renewal/.test(typeOf(c).k)) return '';
+  if (!window.WAVE_OVERLAP_READY) return '';
+  if (!ov || !ov.length) return `<h3 class="sec">Heritage inside the boundary</h3><p class="empty">Compared against Bureau of Cultural Heritage open data, this case’s ${esc(b.properties.precision === 'indicative boundary' ? 'indicative boundary' : 'boundary')} contains no designated or registered monuments, historic buildings, settlements or commemorative buildings. Unregistered old buildings are not included in the comparison.<a href="method.html#overlap">Method</a></p>`;
+  const cnt = ov.reduce((m, h) => (m[h.cls] = (m[h.cls] || 0) + 1, m), {});
+  return `<h3 class="sec">Heritage inside the boundary</h3>
+    <p>${esc(b.properties.precision === 'indicative boundary' ? 'indicative boundary' : 'boundary')} contains ${Object.entries(cnt).map(([k, n]) => `${n} × ${esc(k)}`).join(', ')}, shown on the map as small diamonds.</p>
+    <ul class="her-list">${ov.map(h => `<li><a href="${esc(safeUrl(h.url))}" target="_blank" rel="noopener">${esc(h.name)}</a>　<small>${esc(h.lvl || h.cls)}</small></li>`).join('')}</ul>
+    <p class="cost-note">A point inside the boundary does not mean the site will be affected; some heritage may already be designated for preservation in the plan. ${b.properties.precision === 'indicative boundary' ? 'This boundary is indicative; points near the edge may be misplaced. ' : ''}<a href="method.html#overlap">Method</a></p>`;
+}
+function costBlock(c) {
+  const rows = (window.WAVE_COSTS || []).filter(r => r.case === c.id).sort((a, b) => COST_KEYS.indexOf(a.key) - COST_KEYS.indexOf(b.key));
+  if (typeOf(c).k !== 'Zone Expropriation') return '';
+  if (!rows.length) return `<h3 class="sec">Resettlement and costs</h3><p class="empty">No verifiable source has yet been found for this case’s resettlement and cost indicators.<a href="method.html#costs">About the indicators</a></p>`;
+  return `<h3 class="sec">Resettlement and costs</h3>
+    <table class="cost"><tbody>${rows.map(r => `<tr><th>${esc(r.key)}</th><td>${esc(r.value)}<small>${esc(r.voice)}${r.as_of ? '・' + esc(r.as_of) : ''}・${srcLink(r.url, r.source)}</small></td></tr>`).join('')}</tbody></table>
+    <p class="cost-note">Figures come from different dates and definitions; official and civil accounts are shown side by side and are not added up or converted into each other. <a href="method.html#costs">About the indicators</a></p>`;
+}
+function renderCase(c) {
+  const ev = EVENTS.filter(e => e.case === c.id).concat((window.WAVE_INST || []).filter(r => r.kind !== 'Event' && r.cases.includes(c.id)).map(r => ({ date: r.date, type: 'Institutional', title: r.title, url: r.url }))).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const pane = document.getElementById('pane');
+  pane.innerHTML = `<button class="back" id="back">← All cases</button>
+  <article class="detail">
+    <h2>${esc(c.name)}</h2>
+    <span class="badge" style="background:${col(c.status)}">${esc(c.status)}</span>
+    <dl class="facts">
+      <dt>Type</dt><dd>${esc(typeOf(c).k)}</dd>
+      <dt>County</dt><dd>${esc(c.county)}</dd>
+      ${c.legal ? `<dt>Heritage status</dt><dd>${esc(c.legal)}</dd>` : ''}
+      ${c.area || c.area_note || typeOf(c).k === 'Zone Expropriation' ? `<dt>Area</dt><dd>${esc(fmtArea(c.area))}${c.area_note ? '<br><span style="color:var(--mute);font-size:14px">' + esc(c.area_note) + '</span>' : ''}</dd>` : ''}
+      <dt>${/Heritage Fires|Unrecognized/.test(typeOf(c).k) ? 'Owner / authority' : 'Lead agency'}</dt><dd>${esc(c.agency || '—')}</dd>
+      <dt>Period</dt><dd>${esc(c.period || '—')}</dd>
+      <dt>Verified</dt><dd>${esc(c.verified || 'Not recorded')}${daysSince(c.verified) > 180 ? '　<span class="dead">Not rechecked for 6+ months</span>' : ''}</dd>
+      <dt>boundary</dt><dd>${(b => b ? (b.properties.precision === 'indicative boundary' ? `<strong>indicative boundary</strong>: traced from <a href="${esc(safeUrl(b.properties.url))}" target="_blank" rel="noopener">${esc(b.properties.source)}</a> section lines; drawn area about ${esc(fmtArea(b.properties.area_ha))}${c.area ? ', announced area ' + esc(fmtArea(c.area)) : ''}. Not an officially announced boundary; for location and scale only.${b.properties.caveat ? '<br><span style="color:var(--mute);font-size:14px">' + esc(b.properties.caveat) + '</span>' : ''}` : `${esc(b.properties.precision)}: <a href="${esc(safeUrl(b.properties.url))}" target="_blank" rel="noopener">${esc(b.properties.source)}</a>${b.properties.area_ha ? ' (drawn area about ' + esc(fmtArea(b.properties.area_ha)) + ')' : ''}${b.properties.caveat ? '<br><span style="color:var(--mute);font-size:14px">' + esc(b.properties.caveat) + '</span>' : ''}`) : (/Heritage Fires|Unrecognized/.test(typeOf(c).k) ? '<span style="color:var(--mute)">Single buildings or groups, shown as points at approximate locations</span>' : '<span style="color:var(--mute)">Official boundary pending; shown as a point</span>'))(boundOf(c.id))}</dd>
+    </dl>
+    <div class="cmp" aria-label="Compare on map">
+      <span>Compare on map</span>
+      <button data-y="2014">2014 imagery</button><button data-y="latest">Latest imagery</button>
+      <button data-l="LANDSECT2">Cadastral sections</button><button data-l="DDEM052">LiDAR grading</button><button data-l="LUIMAP82">1993 land use</button>
+    </div>
+    <h3 class="sec">Progress</h3><p>${esc(c.summary)}</p>
+    <h3 class="sec">Controversy and positions</h3><p>${esc(c.controversy || 'Pending.')}</p>
+    ${overlapBlock(c)}
+    ${oiBlock(c)}
+    ${costBlock(c)}
+    <h3 class="sec">Timeline</h3>${(window.WAVE_INST || []).some(r => r.kind !== 'Event' && r.cases.includes(c.id)) ? '<p class="lyrnote">Grey “Institutional” entries are laws and constitutional interpretations relevant to this case; for the full comparison see <a href="timeline.html">Institutional timeline</a>.</p>' : ''}
+    ${ev.length ? '<ol class="tl">' + ev.map(e => `<li class="t-${esc(e.type)}"><time>${esc(e.date)}</time><span class="ty">${esc(e.type)}</span>
+      <p>${e.url ? `<a href="${esc(safeUrl(e.url))}" target="_blank" rel="noopener">${esc(e.title)}</a>` : esc(e.title)}</p></li>`).join('') + '</ol>' : '<p class="empty">Timeline pending.</p>'}
+    ${c.wave_view ? `<h3 class="sec">Wave’s View</h3><div class="view"><small>Association commentary, not a statement of fact</small><p>${esc(c.wave_view)}</p></div>` : ''}
+    <h3 class="sec">Sources</h3>
+    <ol class="src">${(c.sources || []).map(s => `<li>${srcLink(s.u, s.t)}</li>`).join('')}</ol>
+    <p class="verify${daysSince(c.verified) > 180 ? ' stale' : ''}">Last verified: ${esc(c.verified || 'Not recorded')}${daysSince(c.verified) > 180 ? '. This case has not been rechecked for over six months and may have changed; updates are welcome.' : ''}　<a href="method.html#verify">About verification and archiving</a></p>
+    <h3 class="sec">Cite and correct</h3>
+    <p class="cite">Wave in Taiwan. “${esc(c.name)}.” Contested Landscapes of Taiwan. ${esc(pageURL(c))}. Accessed ${new Date().toISOString().slice(0, 10)}.</p>
+    <p class="fix"><button class="share" id="share" type="button">Share this case</button>　<a href="c/${esc(c.id)}.html">Case page</a>　 | 　<a href="${esc(fixURL(c))}" target="_blank" rel="noopener">Report an error or add a source</a>　 | 　<a href="data.html">Download all data</a></p>
+  </article>`;
+  document.getElementById('back').onclick = () => { location.hash = ''; };
+  document.getElementById('share').onclick = async ev => {
+    const u = pageURL(c), b = ev.currentTarget;
+    try { if (navigator.share) { await navigator.share({ title: c.name, url: u }); return; } await navigator.clipboard.writeText(u); b.textContent = 'Link copied'; }
+    catch (e) { if (e.name !== 'AbortError') { b.textContent = u; } }
+  };
+  pane.querySelectorAll('.cmp button').forEach(b => {
+    if (b.dataset.l) b.setAttribute('aria-pressed', layerOn.has(b.dataset.l));
+    b.onclick = () => {
+      if (b.dataset.y) setPhotoYear(b.dataset.y);
+      else { const on = !layerOn.has(b.dataset.l); setLayer(b.dataset.l, on); b.setAttribute('aria-pressed', on); }
+      if (map.getZoom() < 13) map.flyTo([c.lat, c.lng], 14, {duration: .6});
+      if (matchMedia('(max-width:860px)').matches) document.querySelector('.map').scrollIntoView({behavior: 'smooth'});
+    };
+  });
+  pane.scrollTop = 0;
+}
+
+/* ---------- Routing (#case id) ---------- */
+function go(id) { if (location.hash.slice(1) === id) route(); else location.hash = id; }
+function route() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const c = CASES.find(x => x.id === id);
+  const oi = !c && id.startsWith('oi-') && OI().find(r => 'oi-' + r.id === id);
+  current = c ? c.id : (oi ? id : null);
+  showHeritage(c);
+  drawOI();
+  if (oi) { renderOI(oi); styleDots(); if (matchMedia('(max-width:860px)').matches) document.getElementById('pane').scrollIntoView({behavior:'smooth'}); return; }
+  if (c) { renderCase(c); zoomTo(c); if (matchMedia('(max-width:860px)').matches) document.getElementById('pane').scrollIntoView({behavior:'smooth'}); }
+  else renderHome();
+  styleDots();
+}
+addEventListener('hashchange', route);
+document.getElementById('q').addEventListener('input', e => { query = e.target.value.trim(); styleDots(); if (current) location.hash = ''; else renderHome(); });
+
+function start() { renderChrome(); renderLayers(); drawDots(); route(); map.on('zoomend', () => { if (showOI && !oiFieldAll) drawOI(); }); }
+start();
+loadSheet().then(ok => { if (ok) start(); });
+}
+</script>
+<script>for(const a of document.querySelectorAll("a.lang"))a.addEventListener("click",e=>{if(location.hash){e.preventDefault();location.href=a.getAttribute("href")+location.hash}})</script>
+</body>
+</html>

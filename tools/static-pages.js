@@ -3,6 +3,8 @@ const fs = require('fs'), path = require('path');
 const SITE = 'https://map.waveintaiwan.com';
 const STATUS_C = { 規劃中: '#2f5d8a', 審議中: '#b7791f', 執行中: '#b3261e', 爭議中: '#7b3fa0', 已完成: '#6b6f76', 已滅失: '#2b2d31', 中止: '#3f7d4e', 待查: '#8a8d93' };
 const SHAPE = { 區段徵收: 'circle', 市地重劃: 'square', 都市更新: 'diamond', 古蹟燒: 'triangle', 非正式歷史建築: 'ring' };
+const { UI } = require('./i18n');
+for (const M of [STATUS_C, SHAPE]) for (const k of Object.keys(M)) if (UI[k]) M[UI[k]] = M[k];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const safe = u => /^https?:\/\//.test(u || '') ? u : '#';
 const shapeSVG = (shape, fill, size) => {
@@ -17,14 +19,15 @@ const shapeSVG = (shape, fill, size) => {
 const clip = (s, n) => { s = String(s || '').replace(/\s+/g, ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
 const fmtArea = a => a == null ? '' : (a >= 100 ? Math.round(a).toLocaleString('en') : a) + ' 公頃';
 
-module.exports = function staticPages({ root, cases, events, costs, inst, links, overlaps = {}, oi = [] }) {
-  const out = path.join(root, 'docs/c'); fs.mkdirSync(out, { recursive: true });
+module.exports = function staticPages({ root, cases, events, costs, inst, links, overlaps = {}, oi = [], lang = 'zh', post = h => h }) {
+  const EN = lang === 'en', BASE = EN ? SITE + '/en' : SITE;
+  const out = path.join(root, EN ? 'docs/en/c' : 'docs/c'); fs.mkdirSync(out, { recursive: true });
   for (const f of fs.readdirSync(out)) if (f.endsWith('.html')) fs.unlinkSync(path.join(out, f));
   const css = fs.readFileSync(path.join(root, 'tools/static-page.css'), 'utf8');
   const src = (u, t) => { const L = links[u] || {}; return `<a href="${esc(safe(u))}" rel="noopener">${esc(t)}</a>${L.x ? '<span class="dead">原連結失效</span>' : ''}${L.a ? ` <a class="arc" href="${esc(L.a)}" rel="noopener">封存</a>` : ''}`; };
   const urls = [];
   for (const c of cases) {
-    const type = c.type || '區段徵收', url = `${SITE}/c/${c.id}.html`;
+    const type = c.type || '區段徵收', url = `${BASE}/c/${c.id}.html`;
     const og = fs.existsSync(path.join(root, 'docs/og', c.id + '.jpg')) ? `${SITE}/og/${c.id}.jpg` : `${SITE}/og/site.jpg`;
     const desc = clip(`${type}｜${c.county}｜${c.status}。${c.summary}`, 150);
     const ev = events.filter(e => e.case === c.id).concat(inst.filter(r => r.kind !== '事件' && r.cases.includes(c.id)).map(r => ({ date: r.date, type: '制度', title: r.title, url: r.url })))
@@ -56,7 +59,7 @@ module.exports = function staticPages({ root, cases, events, costs, inst, links,
 
 </head>
 <body>
-<header><div class="brand"><a class="brand-logo" href="https://waveintaiwan.com" title="台灣浪潮協會官網"><img src="../brand/logo.png" srcset="../brand/logo.png 1x, ../brand/logo@2x.png 2x" alt="社團法人台灣浪潮協會 Wave in Taiwan" height="44"></a><span class="brand-sub">城鄉觀測</span>　｜　<a href="../">爭議地圖</a>　｜　<a href="../method.html">收錄方法</a>　｜　<a href="../timeline.html">制度時間軸</a></div></header>
+<header><div class="brand"><a class="brand-logo" href="https://waveintaiwan.com" title="台灣浪潮協會官網"><img src="../brand/logo.png" srcset="../brand/logo.png 1x, ../brand/logo@2x.png 2x" alt="社團法人台灣浪潮協會 Wave in Taiwan" height="44"></a><span class="brand-sub">城鄉觀測</span><a class="lang" href="${EN ? '../../c/' + c.id + '.html' : '../en/c/' + c.id + '.html'}">${EN ? '中文' : 'EN'}</a>　｜　<a href="../">爭議地圖</a>　｜　<a href="../method.html">收錄方法</a>　｜　<a href="../timeline.html">制度時間軸</a></div></header>
 <main class="wrap">
   <p class="kicker">${shapeSVG(SHAPE[type] || 'circle', '#5f636b', 14)} ${esc(type)}　<span class="badge" style="background:${STATUS_C[c.status] || '#8a8d93'}">${esc(c.status)}</span></p>
   <h1>${esc(c.name)}</h1>
@@ -64,7 +67,7 @@ module.exports = function staticPages({ root, cases, events, costs, inst, links,
     <dt>縣市</dt><dd>${esc(c.county)}</dd>
     ${c.legal ? `<dt>文資身分</dt><dd>${esc(c.legal)}</dd>` : ''}
     ${c.area ? `<dt>面積</dt><dd>${esc(fmtArea(c.area))}${c.area_note ? `<small>${esc(c.area_note)}</small>` : ''}</dd>` : ''}
-    ${c.agency ? `<dt>${/古蹟燒|非正式/.test(type) ? '權屬／主管' : '主辦'}</dt><dd>${esc(c.agency)}</dd>` : ''}
+    ${c.agency ? `<dt>${/古蹟燒|非正式|Heritage Fires|Unrecognized/.test(type) ? '權屬／主管' : '主辦'}</dt><dd>${esc(c.agency)}</dd>` : ''}
     ${c.period ? `<dt>期間</dt><dd>${esc(c.period)}</dd>` : ''}
     <dt>最後查證</dt><dd>${esc(c.verified || '未記錄')}</dd>
   </dl>
@@ -87,8 +90,9 @@ module.exports = function staticPages({ root, cases, events, costs, inst, links,
 </body>
 </html>
 `;
-    fs.writeFileSync(path.join(out, c.id + '.html'), html);
+    fs.writeFileSync(path.join(out, c.id + '.html'), post(html));
   }
+  if (EN) return cases.length;
   const today = new Date().toISOString().slice(0, 10);
   const pages = [[`${SITE}/`, today], [`${SITE}/method.html`, today], [`${SITE}/timeline.html`, today], [`${SITE}/data.html`, today], ...urls];
   fs.writeFileSync(path.join(root, 'docs/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(([u, d]) => `  <url><loc>${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);

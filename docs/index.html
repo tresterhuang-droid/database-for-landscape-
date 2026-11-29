@@ -169,7 +169,7 @@ main{grid-template-columns:1fr;height:auto}
 <body>
 <header>
   <div>
-    <div class="brand"><a class="brand-logo" href="https://waveintaiwan.com" title="台灣浪潮協會官網"><img src="brand/logo.png" srcset="brand/logo.png 1x, brand/logo@2x.png 2x" alt="社團法人台灣浪潮協會 Wave in Taiwan" height="44"></a><span class="brand-sub">城鄉觀測</span></div>
+    <div class="brand"><a class="brand-logo" href="https://waveintaiwan.com" title="台灣浪潮協會官網"><img src="brand/logo.png" srcset="brand/logo.png 1x, brand/logo@2x.png 2x" alt="社團法人台灣浪潮協會 Wave in Taiwan" height="44"></a><span class="brand-sub">城鄉觀測</span><a class="lang" href="en/" hreflang="en" lang="en">EN</a></div>
     <h1>台灣爭議地景地圖</h1>
     <p class="lede">區段徵收、市地重劃、都市更新改寫土地的所有與使用；古蹟燒與未獲身分的老建築，則是同一股力量在記憶層面留下的缺口。我們把這些案件放回地圖與時間裡，並公開<a href="method.html">收錄方法</a>。</p>
   </div>
@@ -718,5 +718,6 @@ start();
 loadSheet().then(ok => { if (ok) start(); });
 }
 </script>
+<script>for(const a of document.querySelectorAll("a.lang"))a.addEventListener("click",e=>{if(location.hash){e.preventDefault();location.href=a.getAttribute("href")+location.hash}})</script>
 </body>
 </html>

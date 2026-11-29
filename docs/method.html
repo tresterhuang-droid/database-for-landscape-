@@ -56,7 +56,7 @@ footer{padding:16px max(4vw,18px);border-top:1px solid var(--line);font-size:13p
 </head>
 <body>
 <header>
-  <div class="brand"><a class="brand-logo" href="https://waveintaiwan.com" title="台灣浪潮協會官網"><img src="brand/logo.png" srcset="brand/logo.png 1x, brand/logo@2x.png 2x" alt="社團法人台灣浪潮協會 Wave in Taiwan" height="44"></a><span class="brand-sub">城鄉觀測</span>　｜　<a href="./">回到地圖</a></div>
+  <div class="brand"><a class="brand-logo" href="https://waveintaiwan.com" title="台灣浪潮協會官網"><img src="brand/logo.png" srcset="brand/logo.png 1x, brand/logo@2x.png 2x" alt="社團法人台灣浪潮協會 Wave in Taiwan" height="44"></a><span class="brand-sub">城鄉觀測</span><a class="lang" href="en/" hreflang="en" lang="en">EN</a>　｜　<a href="./">回到地圖</a></div>
 </header>
 <main class="wrap">
   <h1>收錄方法與選擇漏斗</h1>
@@ -280,5 +280,6 @@ footer{padding:16px max(4vw,18px);border-top:1px solid var(--line);font-size:13p
     F.map(r => `<tr><td class="nw">${esc(r.date)}</td><td>${esc(r.name)}${r.note ? `<br><small class="note">${esc(r.note)}</small>` : ''}</td><td class="nw">${esc(r.county)}</td><td>${esc(r.legal)}</td><td class="nw">${esc(r.cls)}</td><td class="nw">${r.case ? `<a href="./#${esc(r.case)}">看案件</a>` : ''}</td></tr>`).join('') + '</tbody>');
 })();
 </script>
+<script>for(const a of document.querySelectorAll("a.lang"))a.addEventListener("click",e=>{if(location.hash){e.preventDefault();location.href=a.getAttribute("href")+location.hash}})</script>
 </body>
 </html>
