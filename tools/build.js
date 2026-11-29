@@ -48,7 +48,7 @@ fs.writeFileSync(path.join(root, 'docs/bounds.js'), '/* 徵收範圍：由 tools
 
 // CSV
 const esc = v => { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-const caseCols = ['id', 'type', 'name', 'county', 'lat', 'lng', 'status', 'area', 'area_note', 'agency', 'period', 'summary', 'controversy', 'wave_view', 'legal', 'sources'];
+const caseCols = ['id', 'verified', 'type', 'name', 'county', 'lat', 'lng', 'status', 'area', 'area_note', 'agency', 'period', 'summary', 'controversy', 'wave_view', 'legal', 'sources'];
 const caseRows = cases.map(c => caseCols.map(k => k === 'sources' ? c.sources.map(s => s.t + ' | ' + s.u).join('\n') : c[k]).map(esc).join(','));
 fs.mkdirSync(path.join(root, 'sheet'), { recursive: true });
 fs.writeFileSync(path.join(root, 'sheet/cases.csv'), '﻿' + [caseCols.join(','), ...caseRows].join('\n'));
@@ -58,6 +58,10 @@ fs.writeFileSync(path.join(root, 'sheet/events.csv'), '﻿' + [evCols.join(','),
 const inv = fs.readFileSync(path.join(root, 'data/fire_inventory.tsv'), 'utf8').trim().split('\n').slice(1).map(l => { const [date, name, county, legal, cls, note, cs] = l.split('\t'); return { date, name, county, legal, cls, note: note || '', case: cs || '' }; });
 for (const r of inv) if (r.case && !ids.has(r.case)) throw new Error('盤點表未知案件 ' + r.case);
 fs.writeFileSync(path.join(root, 'docs/fire_inventory.js'), 'window.WAVE_FIRES = ' + JSON.stringify(inv) + ';\n');
+// 連結狀態與封存（由 tools/check-links.js 於 GitHub Actions 更新）
+const ls = fs.existsSync(path.join(root, 'data/link_status.json')) ? JSON.parse(fs.readFileSync(path.join(root, 'data/link_status.json'), 'utf8')) : {};
+const links = {}; for (const [u, o] of Object.entries(ls)) if (o.archive || o.fails >= 2) links[u] = { a: o.archive || '', x: o.fails >= 2 ? 1 : 0, c: o.checked };
+fs.writeFileSync(path.join(root, 'docs/links.js'), 'window.WAVE_LINKS = ' + JSON.stringify(links) + ';\n');
 // 制度時間軸
 const inst = fs.readFileSync(path.join(root, 'data/institutions.tsv'), 'utf8').trim().split('\n').slice(1).map(l => { const [date, domain, kind, title, note, cs, source, url] = l.split('\t'); return { date, domain, kind, title, note, cases: cs ? cs.split(',') : [], source, url }; });
 for (const r of inst) { for (const c of r.cases) if (!ids.has(c)) throw new Error('制度時間軸未知案件 ' + c); if (!/^https?:\/\//.test(r.url)) throw new Error('制度時間軸缺來源 ' + r.title); }

@@ -1,0 +1,1 @@
+window.WAVE_LINKS = {};

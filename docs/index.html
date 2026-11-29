@@ -118,6 +118,10 @@ main{grid-template-columns:1fr;height:auto}
 .cost td small{display:block;color:var(--mute,#777);font-size:13px;margin-top:2px}
 .cost-note{font-size:13px;color:var(--mute,#777)}
 .tl li.t-制度{background:color-mix(in srgb,var(--line) 35%,transparent);border-radius:6px;padding-top:4px;margin-bottom:6px}
+.src .arc{margin-left:8px;font-size:12px;padding:0 6px;border:1px solid var(--line);border-radius:4px;text-decoration:none;color:var(--mute)}
+.dead{margin-left:8px;font-size:12px;padding:0 6px;border-radius:4px;background:color-mix(in srgb,#b3261e 14%,transparent);color:light-dark(#8c1d18,#f2b8b5)}
+.verify{font-size:13px;color:var(--mute);margin-top:8px}.verify.stale{color:light-dark(#8c1d18,#f2b8b5)}
+.cost .arc{margin-left:6px;font-size:11px;text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:0 4px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -165,6 +169,7 @@ main{grid-template-columns:1fr;height:auto}
 <script src="data.js"></script>
 <script src="costs.js"></script>
 <script src="institutions.js"></script>
+<script src="links.js"></script>
 <script src="config.js"></script>
 <script>
 {
@@ -467,13 +472,15 @@ const fixURL = c => {
   return cfg.contactEmail ? `mailto:${cfg.contactEmail}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`
     : `https://github.com/tresterhuang-droid/database-for-landscape-/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
 };
+const srcLink = (u, t) => { const L = (window.WAVE_LINKS || {})[u] || {}; return `<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${esc(t)}</a>${L.x ? '<span class="dead">原連結失效</span>' : ''}${L.a ? `<a class="arc" href="${esc(safeUrl(L.a))}" target="_blank" rel="noopener" title="網頁封存快照（Wayback Machine）">封存</a>` : ''}`; };
+const daysSince = d => d ? Math.floor((Date.now() - new Date(d + 'T00:00:00+08:00')) / 864e5) : Infinity;
 const COST_KEYS = ['受影響人口', '受影響戶數', '土地所有權人', '拆遷戶數', '小地主比例', '同意比例', '抵價地比例', '抵價地', '安置量', '安置方式', '優先搬遷', '安置落差', '弱勢處境', '開發費用', '安置成本', '補償發放', '抵價地發放', '區段徵收面積', '事後處理', '司法'];
 function costBlock(c) {
   const rows = (window.WAVE_COSTS || []).filter(r => r.case === c.id).sort((a, b) => COST_KEYS.indexOf(a.key) - COST_KEYS.indexOf(b.key));
   if (typeOf(c).k !== '區段徵收') return '';
   if (!rows.length) return `<h3 class="sec">安置與代價</h3><p class="empty">本案的安置與代價指標尚未查得可查證來源。<a href="method.html#costs">指標說明</a></p>`;
   return `<h3 class="sec">安置與代價</h3>
-    <table class="cost"><tbody>${rows.map(r => `<tr><th>${esc(r.key)}</th><td>${esc(r.value)}<small>${esc(r.voice)}${r.as_of ? '・' + esc(r.as_of) : ''}・<a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(r.source)}</a></small></td></tr>`).join('')}</tbody></table>
+    <table class="cost"><tbody>${rows.map(r => `<tr><th>${esc(r.key)}</th><td>${esc(r.value)}<small>${esc(r.voice)}${r.as_of ? '・' + esc(r.as_of) : ''}・${srcLink(r.url, r.source)}</small></td></tr>`).join('')}</tbody></table>
     <p class="cost-note">各項數字來自不同時點與口徑，官方與民間說法並列，不加總、不互相換算。<a href="method.html#costs">指標說明</a></p>`;
 }
 function renderCase(c) {
@@ -490,6 +497,7 @@ function renderCase(c) {
       ${c.area || c.area_note || typeOf(c).k === '區段徵收' ? `<dt>面積</dt><dd>${esc(fmtArea(c.area))}${c.area_note ? '<br><span style="color:var(--mute);font-size:14px">' + esc(c.area_note) + '</span>' : ''}</dd>` : ''}
       <dt>${/古蹟燒|非正式/.test(typeOf(c).k) ? '權屬／主管' : '主辦'}</dt><dd>${esc(c.agency || '—')}</dd>
       <dt>期間</dt><dd>${esc(c.period || '—')}</dd>
+      <dt>查證</dt><dd>${esc(c.verified || '未記錄')}${daysSince(c.verified) > 180 ? '　<span class="dead">逾半年未複查</span>' : ''}</dd>
       <dt>範圍</dt><dd>${(b => b ? (b.properties.precision === '示意範圍' ? `<strong>示意範圍</strong>：依<a href="${esc(safeUrl(b.properties.url))}" target="_blank" rel="noopener">${esc(b.properties.source)}</a>之段界描繪，圖面約 ${esc(fmtArea(b.properties.area_ha))}${c.area ? '，公告面積 ' + esc(fmtArea(c.area)) : ''}。非官方公告範圍，僅供理解區位與規模。${b.properties.caveat ? '<br><span style="color:var(--mute);font-size:14px">' + esc(b.properties.caveat) + '</span>' : ''}` : `${esc(b.properties.precision)}：<a href="${esc(safeUrl(b.properties.url))}" target="_blank" rel="noopener">${esc(b.properties.source)}</a>${b.properties.area_ha ? '（圖面計算約 ' + esc(fmtArea(b.properties.area_ha)) + '）' : ''}${b.properties.caveat ? '<br><span style="color:var(--mute);font-size:14px">' + esc(b.properties.caveat) + '</span>' : ''}`) : (/古蹟燒|非正式/.test(typeOf(c).k) ? '<span style="color:var(--mute)">單棟或建築群，地圖以點位標示大致位置</span>' : '<span style="color:var(--mute)">官方範圍圖資待補，地圖以點位示意</span>'))(boundOf(c.id))}</dd>
     </dl>
     <div class="cmp" aria-label="在地圖上比對">
@@ -505,7 +513,8 @@ function renderCase(c) {
       <p>${e.url ? `<a href="${esc(safeUrl(e.url))}" target="_blank" rel="noopener">${esc(e.title)}</a>` : esc(e.title)}</p></li>`).join('') + '</ol>' : '<p class="empty">時間軸資料待補。</p>'}
     ${c.wave_view ? `<h3 class="sec">浪潮觀點</h3><div class="view"><small>協會評析，非事實陳述</small><p>${esc(c.wave_view)}</p></div>` : ''}
     <h3 class="sec">資料來源</h3>
-    <ol class="src">${(c.sources || []).map(s => `<li><a href="${esc(safeUrl(s.u))}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join('')}</ol>
+    <ol class="src">${(c.sources || []).map(s => `<li>${srcLink(s.u, s.t)}</li>`).join('')}</ol>
+    <p class="verify${daysSince(c.verified) > 180 ? ' stale' : ''}">最後查證：${esc(c.verified || '未記錄')}${daysSince(c.verified) > 180 ? '。本案已超過半年未複查，內容可能已有變化，歡迎回報最新進度。' : ''}　<a href="method.html#verify">查證與封存說明</a></p>
     <h3 class="sec">引用與更正</h3>
     <p class="cite">台灣浪潮協會。〈${esc(c.name)}〉，土地開發與文資爭議地圖。${esc(location.origin + location.pathname)}#${esc(c.id)}。查閱日期 ${new Date().toISOString().slice(0, 10)}。</p>
     <p class="fix"><a href="${esc(fixURL(c))}" target="_blank" rel="noopener">回報本案錯誤或補充資料</a>　｜　<a href="data.html">下載全部資料</a></p>
