@@ -70,6 +70,10 @@ fs.writeFileSync(path.join(root, 'docs/institutions.js'), 'window.WAVE_INST = ' 
 const costs = fs.readFileSync(path.join(root, 'data/costs.tsv'), 'utf8').trim().split('\n').slice(1).map(l => { const [cs, key, value, as_of, voice, source, url] = l.split('\t'); return { case: cs, key, value, as_of: as_of || '', voice, source, url }; });
 for (const r of costs) { if (!ids.has(r.case)) throw new Error('代價指標未知案件 ' + r.case); if (!/^https?:\/\//.test(r.url)) throw new Error('代價指標缺來源 ' + r.case + ' ' + r.key); }
 fs.writeFileSync(path.join(root, 'docs/costs.js'), 'window.WAVE_COSTS = ' + JSON.stringify(costs) + ';\n');
+// 每案靜態頁
+const ovp = path.join(root, 'data/heritage_overlap.json');
+const overlaps = fs.existsSync(ovp) ? JSON.parse(fs.readFileSync(ovp, 'utf8')) : {};
+require('./static-pages')({ root, cases, events, costs, inst, links, overlaps });
 // 下載檔與更新紀錄
 const dl = path.join(root, 'docs/download'); fs.mkdirSync(dl, { recursive: true });
 fs.copyFileSync(path.join(root, 'sheet/cases.csv'), path.join(dl, 'cases.csv'));

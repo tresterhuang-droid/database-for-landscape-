@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>土地開發與文資爭議地圖｜台灣浪潮協會</title>
 <meta name="description" content="台灣浪潮協會整理的全台區段徵收、市地重劃、都市更新、古蹟燒與非正式歷史建築案件地圖：進度、爭議與時間軸，並公開收錄方法。">
+<link rel="canonical" href="https://map.waveintaiwan.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="台灣浪潮協會">
+<meta property="og:title" content="土地開發與文資爭議地圖">
+<meta property="og:description" content="區段徵收、市地重劃、都市更新、古蹟燒與非正式歷史建築：進度、爭議、時間軸、安置代價與制度脈絡，每案附可查證來源。">
+<meta property="og:url" content="https://map.waveintaiwan.com/">
+<meta property="og:image" content="https://map.waveintaiwan.com/og/site.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
@@ -122,6 +131,7 @@ main{grid-template-columns:1fr;height:auto}
 .dead{margin-left:8px;font-size:12px;padding:0 6px;border-radius:4px;background:color-mix(in srgb,#b3261e 14%,transparent);color:light-dark(#8c1d18,#f2b8b5)}
 .verify{font-size:13px;color:var(--mute);margin-top:8px}.verify.stale{color:light-dark(#8c1d18,#f2b8b5)}
 .cost .arc{margin-left:6px;font-size:11px;text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.share{font:inherit;font-size:14px;padding:3px 12px;border:1px solid var(--ink);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -467,8 +477,9 @@ function moiHTML() {
 function bindList() { document.querySelectorAll('.list button').forEach(b => b.onclick = () => go(b.dataset.id)); }
 
 /* ---------- 案件頁 ---------- */
+const pageURL = c => 'https://map.waveintaiwan.com/c/' + c.id + '.html';
 const fixURL = c => {
-  const cfg = window.WAVE_CONFIG || {}, title = `［更正／補充］${c.name}`, body = `案件：${c.name}（${location.origin + location.pathname}#${c.id}）\n\n需要更正或補充的內容：\n\n可查證的來源：\n`;
+  const cfg = window.WAVE_CONFIG || {}, title = `［更正／補充］${c.name}`, body = `案件：${c.name}（${pageURL(c)}）\n\n需要更正或補充的內容：\n\n可查證的來源：\n`;
   return cfg.contactEmail ? `mailto:${cfg.contactEmail}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`
     : `https://github.com/tresterhuang-droid/database-for-landscape-/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
 };
@@ -516,10 +527,15 @@ function renderCase(c) {
     <ol class="src">${(c.sources || []).map(s => `<li>${srcLink(s.u, s.t)}</li>`).join('')}</ol>
     <p class="verify${daysSince(c.verified) > 180 ? ' stale' : ''}">最後查證：${esc(c.verified || '未記錄')}${daysSince(c.verified) > 180 ? '。本案已超過半年未複查，內容可能已有變化，歡迎回報最新進度。' : ''}　<a href="method.html#verify">查證與封存說明</a></p>
     <h3 class="sec">引用與更正</h3>
-    <p class="cite">台灣浪潮協會。〈${esc(c.name)}〉，土地開發與文資爭議地圖。${esc(location.origin + location.pathname)}#${esc(c.id)}。查閱日期 ${new Date().toISOString().slice(0, 10)}。</p>
-    <p class="fix"><a href="${esc(fixURL(c))}" target="_blank" rel="noopener">回報本案錯誤或補充資料</a>　｜　<a href="data.html">下載全部資料</a></p>
+    <p class="cite">台灣浪潮協會。〈${esc(c.name)}〉，土地開發與文資爭議地圖。${esc(pageURL(c))}。查閱日期 ${new Date().toISOString().slice(0, 10)}。</p>
+    <p class="fix"><button class="share" id="share" type="button">分享本案</button>　<a href="c/${esc(c.id)}.html">本案獨立頁面</a>　｜　<a href="${esc(fixURL(c))}" target="_blank" rel="noopener">回報本案錯誤或補充資料</a>　｜　<a href="data.html">下載全部資料</a></p>
   </article>`;
   document.getElementById('back').onclick = () => { location.hash = ''; };
+  document.getElementById('share').onclick = async ev => {
+    const u = pageURL(c), b = ev.currentTarget;
+    try { if (navigator.share) { await navigator.share({ title: c.name, url: u }); return; } await navigator.clipboard.writeText(u); b.textContent = '已複製連結'; }
+    catch (e) { if (e.name !== 'AbortError') { b.textContent = u; } }
+  };
   pane.querySelectorAll('.cmp button').forEach(b => {
     if (b.dataset.l) b.setAttribute('aria-pressed', layerOn.has(b.dataset.l));
     b.onclick = () => {
