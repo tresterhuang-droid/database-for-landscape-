@@ -144,8 +144,8 @@ main{grid-template-columns:1fr;height:auto}
 #timebtn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .pulse svg{animation:pulse 1.1s ease-out infinite}@keyframes pulse{0%{filter:drop-shadow(0 0 0 rgba(179,38,30,.9))}100%{filter:drop-shadow(0 0 9px rgba(179,38,30,0))}}
 .leaflet-interactive.pulse{animation:pulse 1.1s ease-out infinite}
-.oi-mk span{display:grid;place-items:center;width:18px;height:18px;border-radius:5px;background:var(--bg);border:2px solid #1f7a74;color:#1f7a74;font:700 11px/1 "Noto Sans TC",sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.25)}
-.oi-mk.on span{background:#1f7a74;color:#fff;transform:scale(1.25)}
+.oi-mk-old{display:grid;place-items:center;width:18px;height:18px;border-radius:5px;background:var(--bg);border:2px solid #1f7a74;color:#1f7a74;font:700 11px/1 "Noto Sans TC",sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.oi-mk-old2{background:#1f7a74;color:#fff;transform:scale(1.25)}
 .oi-key{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:4px;border:1.5px solid #1f7a74;color:#1f7a74;font-size:10px;font-weight:700;margin-right:6px;vertical-align:-2px}
 .oi-toggle{cursor:pointer}.oi-toggle input{margin:0}
 .oi-kicker{font-size:13px;color:var(--mute);margin:0 0 4px}
@@ -153,6 +153,13 @@ main{grid-template-columns:1fr;height:auto}
 .oi-card{border:1px solid var(--line);border-left:3px solid #1f7a74;border-radius:6px;padding:10px 14px;margin:6px 0 10px}.oi-card p{margin:0 0 6px}
 .btn-out{display:inline-block;padding:7px 14px;border:1px solid var(--ink);border-radius:6px;text-decoration:none;font-size:15px}
 .oi-home{font-size:14px;color:var(--mute);margin-top:10px}
+.oi-mk svg{display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}.oi-mk.on svg{transform:scale(1.35)}
+.oi-ico{vertical-align:-2px}
+.quick{position:absolute;left:10px;right:10px;top:10px;z-index:600;display:flex;gap:4px;overflow-x:auto;padding:3px;background:color-mix(in srgb,var(--bg) 92%,transparent);border:1px solid var(--line);border-radius:8px;scrollbar-width:thin}
+.quick button{flex:none;display:flex;align-items:center;gap:4px;height:34px;padding:0 9px;border:0;border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.quick button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.quick button[aria-pressed=true] svg g{fill:currentColor}
+.map .tools{top:60px}.map .leaflet-top.leaflet-right{margin-top:50px}.timebar{top:112px!important}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -169,6 +176,7 @@ main{grid-template-columns:1fr;height:auto}
 <main>
   <section class="map" aria-label="案件地圖">
     <div id="map"></div>
+    <div class="quick" id="quick" role="toolbar" aria-label="快速檢視"></div>
     <div class="tools">
       <button id="lyrbtn" aria-label="圖層" title="圖層">圖層</button>
       <button id="zreset" aria-label="回到全台" title="回到全台">全台</button>
@@ -250,7 +258,7 @@ const fmtArea = a => a ? Number(a).toLocaleString('zh-TW', {maximumFractionDigit
 
 let CASES = window.WAVE_CASES || [], EVENTS = window.WAVE_EVENTS || [];
 const cfg = window.WAVE_CONFIG || {};
-let active = new Set(STATUS.map(s => s.k)), activeT = new Set(TYPES.map(s => s.k)), query = '', current = null;
+let active = new Set(STATUS.map(s => s.k)), activeT = new Set(TYPES.map(s => s.k)), query = '', current = null, caseOn = true;
 
 /* ---------- CSV（Google 試算表後台） ---------- */
 function parseCSV(text) {
@@ -435,31 +443,37 @@ function styleDots() {
 }
 /* ---------- 延伸閱讀：《我們的島》 ---------- */
 let showOI = true, oiLayer = null;
+// 本站自繪的「島」圖示（非《我們的島》商標）：實心＝專題，空心＝島在現場
+const OIC = '#1f7a74';
+function oiIcon(size, field) {
+  const bg = field ? '#fff' : OIC, fg = field ? OIC : '#fff';
+  return `<svg class="oi-ico" width="${size}" height="${size}" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="5" fill="${bg}" stroke="${OIC}" stroke-width="2"/><path d="M4.5 12.2c1.6-3.6 3.4-5.4 5.5-5.4s3.9 1.8 5.5 5.4z" fill="${fg}"/><path d="M3.8 14.6c1 .7 2 .7 3 0s2-.7 3 0 2 .7 3 0 2-.7 3 0" fill="none" stroke="${fg}" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+}
 const OI = () => window.WAVE_OI || [];
 function drawOI() {
   if (oiLayer) { map.removeLayer(oiLayer); oiLayer = null; }
   if (!showOI) return;
-  oiLayer = L.layerGroup(OI().map(r => L.marker([r.lat, r.lng], {pane: 'dots', icon: L.divIcon({className: 'oi-mk' + (current === 'oi-' + r.id ? ' on' : ''), html: '<span>島</span>', iconSize: [20, 20], iconAnchor: [10, 10]})})
+  oiLayer = L.layerGroup(OI().map(r => L.marker([r.lat, r.lng], {pane: 'dots', icon: L.divIcon({className: 'oi-mk' + (current === 'oi-' + r.id ? ' on' : ''), html: oiIcon(r.field ? 18 : 22, r.field), iconSize: r.field ? [18, 18] : [22, 22], iconAnchor: r.field ? [9, 9] : [11, 11]})})
     .bindTooltip(`《我們的島》${esc(r.title)}`, {direction: 'top'}).on('click', () => go('oi-' + r.id)))).addTo(map);
 }
 function renderOI(r) {
   const c = r.case && CASES.find(x => x.id === r.case);
   document.getElementById('pane').innerHTML = `<button class="back" id="back">← 全部案件</button>
   <article class="detail">
-    <p class="oi-kicker"><span class="oi-key">島</span>延伸閱讀・公視《我們的島》專題・${esc(r.kind)}</p>
+    <p class="oi-kicker">${oiIcon(14, !!r.field)} 延伸閱讀・公視《我們的島》${r.field ? '島在現場' : '專題'}・${esc(r.kind)}</p>
     <h2>${esc(r.title)}</h2>
-    <dl class="facts"><dt>地點</dt><dd>${esc(r.place)}</dd><dt>最近報導</dt><dd>${esc(r.latest)}</dd>${c ? `<dt>本站案件</dt><dd><a href="#${esc(c.id)}">${esc(c.name)}</a></dd>` : ''}</dl>
-    <h3 class="sec">專題摘要</h3><p>${esc(r.summary)}</p>
+    <dl class="facts"><dt>地點</dt><dd>${esc(r.place)}</dd><dt>${r.field ? '日期' : '最近報導'}</dt><dd>${esc(r.latest)}</dd>${c ? `<dt>本站案件</dt><dd><a href="#${esc(c.id)}">${esc(c.name)}</a></dd>` : ''}</dl>
+    <h3 class="sec">${r.field ? '現場紀錄摘要' : '專題摘要'}</h3><p>${esc(r.summary)}</p>
     ${r.reports.length ? `<h3 class="sec">近三年相關報導</h3><ul class="oi-list">${r.reports.map(x => `<li><a href="${esc(safeUrl(x.u))}" target="_blank" rel="noopener">${esc(x.t)}</a></li>`).join('')}</ul>` : ''}
-    <p><a class="btn-out" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">到《我們的島》閱讀完整專題 →</a></p>
-    <p class="cost-note">摘要由台灣浪潮協會依專題內容改寫，非原文轉載；報導與影音著作權屬公共電視《我們的島》。點位為專題所述地區的大致位置。<a href="method.html#ourisland">收錄說明</a></p>
+    <p><a class="btn-out" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">到《我們的島》閱讀${r.field ? '原報導' : '完整專題'} →</a></p>
+    <p class="cost-note">摘要由台灣浪潮協會依報導內容改寫，非原文轉載；報導與影音著作權屬公共電視《我們的島》。點位為專題所述地區的大致位置。<a href="method.html#ourisland">收錄說明</a></p>
   </article>`;
   document.getElementById('back').onclick = () => { location.hash = ''; };
   map.flyTo([r.lat, r.lng], Math.max(map.getZoom(), 11), {duration: .6});
 }
 function oiBlock(c) {
   const rs = OI().filter(r => r.case === c.id); if (!rs.length) return '';
-  return `<h3 class="sec">延伸閱讀</h3>${rs.map(r => `<div class="oi-card"><p class="oi-kicker"><span class="oi-key">島</span>公視《我們的島》專題・最近報導 ${esc(r.latest)}</p><p><a href="#oi-${esc(r.id)}"><b>${esc(r.title)}</b></a></p><p>${esc(r.summary)}</p><p><a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">閱讀完整專題 →</a></p></div>`).join('')}`;
+  return `<h3 class="sec">延伸閱讀</h3>${rs.map(r => `<div class="oi-card"><p class="oi-kicker">${oiIcon(14, !!r.field)} 公視《我們的島》${r.field ? '島在現場・' : '專題・最近報導 '}${esc(r.latest)}</p><p><a href="#oi-${esc(r.id)}"><b>${esc(r.title)}</b></a></p><p>${esc(r.summary)}</p><p><a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${r.field ? '閱讀原報導' : '閱讀完整專題'} →</a></p></div>`).join('')}`;
 }
 let herLayer = null;
 function showHeritage(c) {
@@ -505,6 +519,7 @@ function setYear(y) {
 }
 function filtered() {
   const q = query.toLowerCase();
+  if (!caseOn) return [];
   return CASES.filter(c => active.has(c.status) && activeT.has(typeOf(c).k) && (timeYear == null || firstYear(c) <= timeYear) && (!q || [c.name, c.county, c.summary, c.agency, c.controversy, c.type, c.legal].join(' ').toLowerCase().includes(q)));
 }
 function renderChrome() {
@@ -514,18 +529,42 @@ function renderChrome() {
     `<div><b>${CASES.length}</b>案件</div>` + TYPES.map(s => `<div><b>${nt(s.k)}</b>${s.k}</div>`).join('');
   document.getElementById('legend').innerHTML = '<b class="lh">狀態</b>' + usedS.map(s => `<div><i style="background:${s.c}"></i>${s.k}</div>`).join('') +
     '<hr><b class="lh">類型</b>' + TYPES.map(s => `<div class="lg">${shapeSVG(s.shape, rc('var(--mute)'), 12)}<span>${s.k}</span></div>`).join('') +
-    `<hr><b class="lh">延伸閱讀</b><label class="lg oi-toggle"><input type="checkbox" id="oiOn" ${showOI ? 'checked' : ''}><span><span class="oi-key">島</span>《我們的島》專題 ${(window.WAVE_OI || []).length}</span></label>`;
-  document.getElementById('oiOn').onchange = e => { showOI = e.target.checked; drawOI(); };
+    `<hr><b class="lh">延伸閱讀</b><label class="lg oi-toggle"><input type="checkbox" id="oiOn" ${showOI ? 'checked' : ''}><span>${oiIcon(13, false)} 《我們的島》專題 ${OI().filter(r => !r.field).length}</span></label><div class="lg" style="padding-left:20px">${oiIcon(12, true)}<span>島在現場 ${OI().filter(r => r.field).length}</span></div>`;
+  document.getElementById('oiOn').onchange = e => { showOI = e.target.checked; drawOI(); renderQuick(); };
   document.getElementById('chips').innerHTML =
     `<div class="chips">${usedS.map(s => `<button class="chip" data-s="${s.k}" aria-pressed="${active.has(s.k)}" title="${esc(s.d)}"><i style="background:${s.c}"></i>${s.k} ${n(s.k)}</button>`).join('')}</div>` +
     `<div class="chips types">${TYPES.map(s => `<button class="chip" data-t="${s.k}" aria-pressed="${activeT.has(s.k)}" title="${esc(s.d)}">${shapeSVG(s.shape, rc('var(--mute)'), 12)}${s.k} ${nt(s.k)}</button>`).join('')}</div>`;
   document.querySelectorAll('.chip').forEach(b => b.onclick = () => {
     const [set, all] = b.dataset.t ? [activeT, TYPES] : [active, STATUS], k = b.dataset.t || b.dataset.s;
+    caseOn = true;
     set.has(k) ? set.delete(k) : set.add(k);
     if (!set.size) all.forEach(x => set.add(x.k));
     renderChrome(); styleDots(); if (!current) renderHome();
   });
   document.getElementById('upd').textContent = cfg.updated || '';
+  renderQuick();
+}
+function quickMode() {
+  if (!caseOn) return showOI ? 'oi' : '';
+  if (activeT.size === TYPES.length) return showOI ? 'all' : 'cases';
+  return activeT.size === 1 && !showOI ? [...activeT][0] : '';
+}
+function renderQuick() {
+  const m = quickMode(), btn = (k, label, icon = '') => `<button data-q="${k}" aria-pressed="${m === k}">${icon}${label}</button>`;
+  document.getElementById('quick').innerHTML = btn('all', '全部') + (OI().length ? btn('oi', '我們的島', oiIcon(13, false)) : '') +
+    TYPES.map(t => btn(t.k, t.k, shapeSVG(t.shape, rc('var(--mute)'), 11))).join('');
+  document.querySelectorAll('#quick button').forEach(b => b.onclick = () => setQuick(b.dataset.q));
+}
+function setQuick(k) {
+  active = new Set(STATUS.map(s => s.k));
+  if (k === 'all') { caseOn = true; activeT = new Set(TYPES.map(s => s.k)); showOI = true; }
+  else if (k === 'cases') { caseOn = true; activeT = new Set(TYPES.map(s => s.k)); showOI = false; }
+  else if (k === 'oi') { caseOn = false; showOI = true; }
+  else { caseOn = true; activeT = new Set([k]); showOI = false; }
+  if (current) location.hash = '';
+  renderChrome(); styleDots(); drawOI(); if (!current) renderHome();
+  const pts = (k === 'oi' ? OI() : filtered()).map(x => [x.lat, x.lng]).filter(p => p[0] > 21 && p[1] < 122.5);
+  if (pts.length > 1) map.flyToBounds(pts, {padding: [40, 40], maxZoom: 11, duration: .6});
 }
 const order = s => STATUS.findIndex(x => x.k === s);
 function listHTML() {
@@ -542,7 +581,7 @@ function renderHome() {
     <p>五類案件各有不同的法律依據，卻反覆出現同一組問題：誰決定一塊土地或一棟建物的去留，不同意的人有沒有退路，損失由誰承擔。</p>
     <ul class="types-intro">${TYPES.map(s => `<li>${shapeSVG(s.shape, rc('var(--mute)'), 14)}<span><b>${s.k}</b>　${esc(s.d)}</span></li>`).join('')}</ul>
     <a class="more" href="method.html">各類案件如何被選入：收錄方法與選擇漏斗 →</a>
-    ${OI().length ? `<p class="oi-home"><span class="oi-key">島</span>地圖上的「島」字方框，是公視《我們的島》近三年的相關專題，點擊可讀摘要並連到原報導。<a href="method.html#ourisland">收錄說明</a></p>` : ''}
+    ${OI().length ? `<p class="oi-home">${oiIcon(14, false)} ${oiIcon(14, true)} 地圖上的島嶼圖示是公視《我們的島》近三年的報導：實心為專題，空心為「島在現場」。點擊可讀摘要並連到原報導，也可用地圖上方的「我們的島」只看這一層。<a href="method.html#ourisland">收錄說明</a></p>` : ''}
     <h3 class="sec">區段徵收是什麼</h3>
     <p>政府將一定範圍內的私有土地全部徵收，重新規劃道路、公園等公共設施後，把一部分建築用地以「抵價地」發還原地主（法定原則為徵收總面積的50%，最低不得少於40%），其餘土地由政府標售、標租或設定地上權，用以支應開發成本。</p>
     <p>支持者視之為不必動用大量預算就能完成整體開發的工具；批評者則指出，它讓地方政府同時成為規劃者、徵收者與土地出售者，開發收益的誘因可能使「公益性」與「必要性」的審查流於形式。</p>
