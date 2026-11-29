@@ -51,9 +51,12 @@ module.exports = function staticPages({ root, cases, events, costs, inst, links,
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: c.name, description: desc, dateModified: c.verified, inLanguage: 'zh-Hant', url, image: og, publisher: { '@type': 'Organization', name: '台灣浪潮協會', url: 'https://waveintaiwan.com' }, contentLocation: { '@type': 'Place', name: c.county, geo: { '@type': 'GeoCoordinates', latitude: c.lat, longitude: c.lng } } }).replace(/</g, '\\u003c')}</script>
 <style>${css}</style>
+<link rel="stylesheet" href="../brand/brand.css">
+<link rel="icon" href="../brand/icon-32.png" sizes="32x32"><link rel="icon" href="../brand/icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="../brand/icon-180.png">
+
 </head>
 <body>
-<header><div class="brand"><a href="https://waveintaiwan.com">台灣浪潮協會 Wave in Taiwan</a>　城鄉觀測　｜　<a href="../">爭議地圖</a>　｜　<a href="../method.html">收錄方法</a>　｜　<a href="../timeline.html">制度時間軸</a></div></header>
+<header><div class="brand"><a class="brand-logo" href="https://waveintaiwan.com" title="台灣浪潮協會官網"><img src="../brand/logo.png" srcset="../brand/logo.png 1x, ../brand/logo@2x.png 2x" alt="社團法人台灣浪潮協會 Wave in Taiwan" height="44"></a><span class="brand-sub">城鄉觀測</span>　｜　<a href="../">爭議地圖</a>　｜　<a href="../method.html">收錄方法</a>　｜　<a href="../timeline.html">制度時間軸</a></div></header>
 <main class="wrap">
   <p class="kicker">${shapeSVG(SHAPE[type] || 'circle', '#5f636b', 14)} ${esc(type)}　<span class="badge" style="background:${STATUS_C[c.status] || '#8a8d93'}">${esc(c.status)}</span></p>
   <h1>${esc(c.name)}</h1>
@@ -80,7 +83,7 @@ module.exports = function staticPages({ root, cases, events, costs, inst, links,
   <p class="cite">台灣浪潮協會。〈${esc(c.name)}〉，台灣爭議地景地圖。${url}。最後查證 ${esc(c.verified || '')}。</p>
   <p class="note">發現錯誤或有可查證的補充資料，請來信 <a href="mailto:official@waveintaiwan.com?subject=${encodeURIComponent('［更正／補充］' + c.name)}">official@waveintaiwan.com</a>。資料以 CC BY 4.0 授權，可自由引用，請註明出處。</p>
 </main>
-<footer>資料整理：台灣浪潮協會　｜　<a href="../data.html">資料下載與引用</a></footer>
+<footer><img class="foot-mark" src="../brand/logo-mark.png" alt="" width="37" height="28">資料整理：台灣浪潮協會　｜　<a href="../data.html">資料下載與引用</a></footer>
 </body>
 </html>
 `;

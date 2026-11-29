@@ -1,0 +1,31 @@
+/* 台灣浪潮協會識別：色系比照 waveintaiwan.com（主色 #0bb4aa、近黑頁首頁尾、白底內文） */
+:root{
+--brand:#0bb4aa;--brand-ink:light-dark(#08867e,#3fd0c6);
+--bg:light-dark(#ffffff,#101010);--ink:light-dark(#202020,#ececec);--mute:light-dark(#6c6c77,#a0a0a0);
+--line:light-dark(#e2e2e2,#2c3338);--card:light-dark(#f8f8f8,#1a1a1a);
+--sea:light-dark(#eef5f4,#141a1c);--land:light-dark(#ffffff,#1d2124);--plan:#0bb4aa}
+body{color:light-dark(#444,#d6d6d6)}
+h1,h2,h3,.tally b{font-family:"Lato","Inter","Noto Sans TC","PingFang TC",sans-serif;font-weight:700;letter-spacing:.01em;color:var(--ink)}
+a:hover{color:var(--brand-ink)}
+:focus-visible{outline:2px solid var(--brand)!important;outline-offset:2px}
+/* 頁首：近黑底、白色協會 logo */
+body>header{background:#101010;color:#fff;border-bottom:3px solid var(--brand)}
+body>header h1{color:#fff}
+body>header .lede,body>header p{color:rgba(255,255,255,.72)}
+body>header a{color:#fff;text-decoration-color:var(--brand)}
+body>header a:hover{color:var(--brand)}
+body>header .brand{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;color:#a0a0a0;font-size:13px;letter-spacing:.06em;margin-bottom:6px}
+.brand-logo{display:inline-flex;line-height:0}.brand-logo img{height:44px;width:auto}
+.brand-sub{padding-left:14px;border-left:1px solid #444;color:#c3c4c7}
+body>header .tally b{color:#fff}body>header .tally{color:#a0a0a0}
+/* 互動元件的選取狀態改用協會主色 */
+.quick button[aria-pressed=true],.cmp button[aria-pressed=true],#timebtn[aria-pressed=true],.timebar button:hover{background:var(--brand)!important;color:#fff!important;border-color:var(--brand)!important}
+.chip[aria-pressed=true]{border-color:var(--brand)!important;background:color-mix(in srgb,var(--brand) 9%,var(--bg))!important;color:var(--ink)!important}
+.tools button:hover,.quick button:hover{border-color:var(--brand)}
+.timebar input{accent-color:var(--brand)}
+.btn,.btn-out{border-color:var(--brand)!important;color:var(--brand-ink)!important}.btn:hover,.btn-out:hover{background:var(--brand);color:#fff!important}
+.more,.back{color:var(--brand-ink)}
+/* 頁尾：比照官網深色頁尾 */
+body>footer{background:#1a1a1a;color:#a0a0a0;border-top:0}
+body>footer a{color:#fff}body>footer a:hover{color:var(--brand)}
+.foot-mark{height:28px;width:auto;vertical-align:middle;margin-right:10px;opacity:.9}

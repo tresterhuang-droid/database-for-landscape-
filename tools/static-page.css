@@ -1,4 +1,4 @@
-:root{color-scheme:light dark;--bg:light-dark(#fdfdfb,#121417);--ink:light-dark(#16181d,#e8e6e1);--mute:light-dark(#5f636b,#a3a6ad);--line:light-dark(#d9d8d3,#2c3036);--card:light-dark(#f6f5f1,#1a1e23)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101010);--ink:light-dark(#16181d,#e8e6e1);--mute:light-dark(#5f636b,#a3a6ad);--line:light-dark(#d9d8d3,#2c3036);--card:light-dark(#f6f5f1,#1a1e23)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 h1,h2{font-family:"Noto Serif TC","Songti TC",serif;line-height:1.3;margin:0}a{color:inherit;text-underline-offset:3px}
 header{padding:18px max(4vw,18px);border-bottom:1px solid var(--line)}.brand{font-size:13px;color:var(--mute)}.brand a{text-decoration:none}

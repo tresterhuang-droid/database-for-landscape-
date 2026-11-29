@@ -63,10 +63,13 @@ footer{padding:16px max(4vw,18px);border-top:1px solid var(--line);font-size:13p
 .more{font-size:13px;color:var(--mute)}
 @media(max-width:700px){.cols{grid-template-columns:1fr}.cols .hd{display:none}.yr{border-bottom:none;padding-bottom:0}.cell:empty{display:none}.cell{border-bottom:none;padding:6px 0}.cell.c2{border-bottom:1px solid var(--line);padding-bottom:14px}}
 </style>
+<link rel="stylesheet" href="brand/brand.css">
+<link rel="icon" href="brand/icon-32.png" sizes="32x32"><link rel="icon" href="brand/icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="brand/icon-180.png">
+
 </head>
 <body>
 <header>
-  <div class="brand"><a href="https://waveintaiwan.com">台灣浪潮協會 Wave in Taiwan</a>　城鄉觀測　｜　<a href="./">回到地圖</a>　｜　<a href="method.html">收錄方法</a>　｜　<a href="data.html">資料下載</a></div>
+  <div class="brand"><a class="brand-logo" href="https://waveintaiwan.com" title="台灣浪潮協會官網"><img src="brand/logo.png" srcset="brand/logo.png 1x, brand/logo@2x.png 2x" alt="社團法人台灣浪潮協會 Wave in Taiwan" height="44"></a><span class="brand-sub">城鄉觀測</span>　｜　<a href="./">回到地圖</a>　｜　<a href="method.html">收錄方法</a>　｜　<a href="data.html">資料下載</a></div>
 </header>
 <main class="wrap">
   <h1>制度時間軸</h1>
@@ -75,7 +78,7 @@ footer{padding:16px max(4vw,18px);border-top:1px solid var(--line);font-size:13p
   <div class="chips" id="chips"></div>
   <div class="cols" id="cols"><div class="hd">年份</div><div class="hd">制度：立法、修法、釋憲</div><div class="hd">個案事件</div></div>
 </main>
-<footer>資料整理：台灣浪潮協會。發現錯誤或有補充資料，歡迎來信 official@waveintaiwan.com。</footer>
+<footer><img class="foot-mark" src="brand/logo-mark.png" alt="" width="37" height="28">資料整理：台灣浪潮協會。發現錯誤或有補充資料，歡迎來信 official@waveintaiwan.com。</footer>
 <script src="data.js"></script>
 <script src="institutions.js"></script>
 <script>

@@ -51,10 +51,13 @@ ul.gaps{padding-left:1.2em}ul.gaps li{margin-bottom:10px}
 footer{padding:16px max(4vw,18px);border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 .dl{list-style:none;padding:0;margin:10px 0}.dl li{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:10px 0;border-bottom:1px solid var(--line)}.dl small{grid-column:1/-1;color:var(--mute);font-size:14px}.cite{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:15px;user-select:all}.log{list-style:none;padding:0}.log li{display:grid;grid-template-columns:6.5em 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.log time{color:var(--mute);font-variant-numeric:tabular-nums}.btn{display:inline-block;padding:8px 14px;border:1px solid var(--ink);border-radius:6px;text-decoration:none;font-weight:500;margin:4px 8px 4px 0}
 </style>
+<link rel="stylesheet" href="brand/brand.css">
+<link rel="icon" href="brand/icon-32.png" sizes="32x32"><link rel="icon" href="brand/icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="brand/icon-180.png">
+
 </head>
 <body>
 <header>
-  <div class="brand"><a href="https://waveintaiwan.com">台灣浪潮協會 Wave in Taiwan</a>　城鄉觀測　｜　<a href="./">回到地圖</a>　｜　<a href="method.html">收錄方法</a></div>
+  <div class="brand"><a class="brand-logo" href="https://waveintaiwan.com" title="台灣浪潮協會官網"><img src="brand/logo.png" srcset="brand/logo.png 1x, brand/logo@2x.png 2x" alt="社團法人台灣浪潮協會 Wave in Taiwan" height="44"></a><span class="brand-sub">城鄉觀測</span>　｜　<a href="./">回到地圖</a>　｜　<a href="method.html">收錄方法</a></div>
 </header>
 <main class="wrap">
   <h1>資料下載、引用與更新紀錄</h1>
@@ -91,7 +94,7 @@ footer{padding:16px max(4vw,18px);border-top:1px solid var(--line);font-size:13p
   <p class="note">依網站原始碼的版本紀錄自動產生。版本代碼可用於引用某一時間點的資料。</p>
   <ol class="log" id="logList"></ol>
 </main>
-<footer>資料整理：台灣浪潮協會</footer>
+<footer><img class="foot-mark" src="brand/logo-mark.png" alt="" width="37" height="28">資料整理：台灣浪潮協會</footer>
 <script src="config.js"></script>
 <script src="data.js"></script>
 <script src="changelog.js"></script>

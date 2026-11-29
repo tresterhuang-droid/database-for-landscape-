@@ -150,7 +150,7 @@ main{grid-template-columns:1fr;height:auto}
 .oi-toggle{cursor:pointer}.oi-toggle input{margin:0}
 .oi-kicker{font-size:13px;color:var(--mute);margin:0 0 4px}
 .oi-list{padding-left:1.2em;font-size:15px}.oi-list li{margin-bottom:4px}
-.oi-card{border:1px solid var(--line);border-left:3px solid #1f7a74;border-radius:6px;padding:10px 14px;margin:6px 0 10px}.oi-card p{margin:0 0 6px}
+.oi-card{border:1px solid var(--line);border-left:3px solid #245d8c;border-radius:6px;padding:10px 14px;margin:6px 0 10px}.oi-card p{margin:0 0 6px}
 .btn-out{display:inline-block;padding:7px 14px;border:1px solid var(--ink);border-radius:6px;text-decoration:none;font-size:15px}
 .oi-home{font-size:14px;color:var(--mute);margin-top:10px}
 .oi-mk svg{display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}.oi-mk.on svg{transform:scale(1.35)}
@@ -161,12 +161,15 @@ main{grid-template-columns:1fr;height:auto}
 .quick button[aria-pressed=true] svg g{fill:currentColor}
 .map .tools{top:60px}.map .leaflet-top.leaflet-right{margin-top:50px}.timebar{top:112px!important}
 </style>
+<link rel="stylesheet" href="brand/brand.css">
+<link rel="icon" href="brand/icon-32.png" sizes="32x32"><link rel="icon" href="brand/icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="brand/icon-180.png">
+
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header>
   <div>
-    <div class="brand"><a href="https://waveintaiwan.com">台灣浪潮協會 Wave in Taiwan</a>　城鄉觀測</div>
+    <div class="brand"><a class="brand-logo" href="https://waveintaiwan.com" title="台灣浪潮協會官網"><img src="brand/logo.png" srcset="brand/logo.png 1x, brand/logo@2x.png 2x" alt="社團法人台灣浪潮協會 Wave in Taiwan" height="44"></a><span class="brand-sub">城鄉觀測</span></div>
     <h1>台灣爭議地景地圖</h1>
     <p class="lede">區段徵收、市地重劃、都市更新改寫土地的所有與使用；古蹟燒與未獲身分的老建築，則是同一股力量在記憶層面留下的缺口。我們把這些案件放回地圖與時間裡，並公開<a href="method.html">收錄方法</a>。</p>
   </div>
@@ -201,7 +204,7 @@ main{grid-template-columns:1fr;height:auto}
   </section>
 </main>
 
-<footer>
+<footer><img class="foot-mark" src="brand/logo-mark.png" alt="" width="37" height="28">
   <span>資料整理：台灣浪潮協會　｜　<a href="method.html">收錄方法</a>　｜　<a href="timeline.html">制度時間軸</a>　｜　<a href="data.html">資料下載與引用</a>　｜　最後更新：<span id="upd"></span></span>
   <span>事實層依公開報導、政府文件與判決整理；「浪潮觀點」為協會評析，與事實陳述分開標示。發現錯誤或有補充資料，歡迎來信指正。</span>
 </footer>
@@ -444,7 +447,7 @@ function styleDots() {
 /* ---------- 延伸閱讀：《我們的島》 ---------- */
 let showOI = true, oiLayer = null, oiFieldAll = false;
 // 本站自繪的「島」圖示（非《我們的島》商標）：實心＝專題，空心＝島在現場
-const OIC = '#1f7a74';
+const OIC = '#245d8c';
 function oiIcon(size, field) {
   const bg = field ? '#fff' : OIC, fg = field ? OIC : '#fff';
   return `<svg class="oi-ico" width="${size}" height="${size}" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="5" fill="${bg}" stroke="${OIC}" stroke-width="2"/><path d="M4.5 12.2c1.6-3.6 3.4-5.4 5.5-5.4s3.9 1.8 5.5 5.4z" fill="${fg}"/><path d="M3.8 14.6c1 .7 2 .7 3 0s2-.7 3 0 2 .7 3 0 2-.7 3 0" fill="none" stroke="${fg}" stroke-width="1.4" stroke-linecap="round"/></svg>`;
