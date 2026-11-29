@@ -15,6 +15,7 @@ jobs:
         with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
+      - run: npm ci --prefix tools
       - run: node tools/fetch-heritage.js
       - run: node tools/build.js
       - run: node tools/overlap.js
