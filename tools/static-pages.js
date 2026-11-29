@@ -72,7 +72,7 @@ module.exports = function staticPages({ root, cases, events, costs, inst, links,
   ${cr.length ? `<h2>安置與代價</h2><table class="cost"><tbody>${cr.map(r => `<tr><th>${esc(r.key)}</th><td>${esc(r.value)}<small>${esc(r.voice)}${r.as_of ? '・' + esc(r.as_of) : ''}・${src(r.url, r.source)}</small></td></tr>`).join('')}</tbody></table><p class="note">各項數字來自不同時點與口徑，官方與民間說法並列，不加總、不互相換算。</p>` : ''}
   <h2>時間軸</h2>
   ${ev.length ? `<ol class="tl">${ev.map(e => `<li${e.type === '制度' ? ' class="inst"' : ''}><time>${esc(e.date)}</time><span class="ty">${esc(e.type)}</span> ${e.url ? `<a href="${esc(safe(e.url))}" rel="noopener">${esc(e.title)}</a>` : esc(e.title)}</li>`).join('')}</ol>` : '<p class="note">時間軸資料待補。</p>'}
-  ${oi.filter(r => r.case === c.id).map(r => `<h2>延伸閱讀</h2><div class="view"><small>公視《我們的島》${r.field ? '島在現場・' : '專題・最近報導 '}${esc(r.latest)}</small><p><b>${esc(r.title)}</b></p><p>${esc(r.summary)}</p><p><a href="https://ourisland.pts.org.tw/content/${esc(r.id)}" rel="noopener">到《我們的島》閱讀完整專題 →</a></p><small>摘要由台灣浪潮協會改寫，非原文轉載；著作權屬公共電視《我們的島》。</small></div>`).join('')}
+  ${oi.filter(r => r.case === c.id).map(r => `<h2>延伸閱讀</h2><div class="view"><small>公視《我們的島》${r.field ? '島在現場・' : '專題・最近報導 '}${esc(r.latest)}</small><p><b>${esc(r.title)}</b></p><p>${esc(r.summary)}</p><p><a href="https://ourisland.pts.org.tw/content/${esc(r.id)}" rel="noopener">到《我們的島》閱讀${r.field ? "原報導" : "完整專題"} →</a></p><small>摘要由台灣浪潮協會改寫，非原文轉載；著作權屬公共電視《我們的島》。</small></div>`).join('')}
   ${c.wave_view ? `<h2>浪潮觀點</h2><div class="view"><small>協會評析，非事實陳述</small><p>${esc(c.wave_view)}</p></div>` : ''}
   <h2>資料來源</h2>
   <ol class="src">${(c.sources || []).map(s => `<li>${src(s.u, s.t)}</li>`).join('')}</ol>
