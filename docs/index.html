@@ -117,6 +117,7 @@ main{grid-template-columns:1fr;height:auto}
 .cost td{padding:8px 0;border-top:1px solid var(--line,#e5e2da);line-height:1.6}
 .cost td small{display:block;color:var(--mute,#777);font-size:13px;margin-top:2px}
 .cost-note{font-size:13px;color:var(--mute,#777)}
+.tl li.t-制度{background:color-mix(in srgb,var(--line) 35%,transparent);border-radius:6px;padding-top:4px;margin-bottom:6px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -151,7 +152,7 @@ main{grid-template-columns:1fr;height:auto}
 </main>
 
 <footer>
-  <span>資料整理：台灣浪潮協會　｜　<a href="method.html">收錄方法</a>　｜　<a href="data.html">資料下載與引用</a>　｜　最後更新：<span id="upd"></span></span>
+  <span>資料整理：台灣浪潮協會　｜　<a href="method.html">收錄方法</a>　｜　<a href="timeline.html">制度時間軸</a>　｜　<a href="data.html">資料下載與引用</a>　｜　最後更新：<span id="upd"></span></span>
   <span>事實層依公開報導、政府文件與判決整理；「浪潮觀點」為協會評析，與事實陳述分開標示。發現錯誤或有補充資料，歡迎來信指正。</span>
 </footer>
 
@@ -163,6 +164,7 @@ main{grid-template-columns:1fr;height:auto}
 <script src="moi.js"></script>
 <script src="data.js"></script>
 <script src="costs.js"></script>
+<script src="institutions.js"></script>
 <script src="config.js"></script>
 <script>
 {
@@ -475,7 +477,7 @@ function costBlock(c) {
     <p class="cost-note">各項數字來自不同時點與口徑，官方與民間說法並列，不加總、不互相換算。<a href="method.html#costs">指標說明</a></p>`;
 }
 function renderCase(c) {
-  const ev = EVENTS.filter(e => e.case === c.id).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const ev = EVENTS.filter(e => e.case === c.id).concat((window.WAVE_INST || []).filter(r => r.kind !== '事件' && r.cases.includes(c.id)).map(r => ({ date: r.date, type: '制度', title: r.title, url: r.url }))).sort((a, b) => String(a.date).localeCompare(String(b.date)));
   const pane = document.getElementById('pane');
   pane.innerHTML = `<button class="back" id="back">← 全部案件</button>
   <article class="detail">
@@ -498,7 +500,7 @@ function renderCase(c) {
     <h3 class="sec">進度</h3><p>${esc(c.summary)}</p>
     <h3 class="sec">爭議與各方說法</h3><p>${esc(c.controversy || '資料待補。')}</p>
     ${costBlock(c)}
-    <h3 class="sec">時間軸</h3>
+    <h3 class="sec">時間軸</h3>${(window.WAVE_INST || []).some(r => r.kind !== '事件' && r.cases.includes(c.id)) ? '<p class="lyrnote">灰底「制度」節點為與本案相關的法令與釋憲，完整對照見<a href="timeline.html">制度時間軸</a>。</p>' : ''}
     ${ev.length ? '<ol class="tl">' + ev.map(e => `<li class="t-${esc(e.type)}"><time>${esc(e.date)}</time><span class="ty">${esc(e.type)}</span>
       <p>${e.url ? `<a href="${esc(safeUrl(e.url))}" target="_blank" rel="noopener">${esc(e.title)}</a>` : esc(e.title)}</p></li>`).join('') + '</ol>' : '<p class="empty">時間軸資料待補。</p>'}
     ${c.wave_view ? `<h3 class="sec">浪潮觀點</h3><div class="view"><small>協會評析，非事實陳述</small><p>${esc(c.wave_view)}</p></div>` : ''}
