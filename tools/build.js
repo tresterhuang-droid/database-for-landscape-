@@ -58,10 +58,15 @@ fs.writeFileSync(path.join(root, 'sheet/events.csv'), '﻿' + [evCols.join(','),
 const inv = fs.readFileSync(path.join(root, 'data/fire_inventory.tsv'), 'utf8').trim().split('\n').slice(1).map(l => { const [date, name, county, legal, cls, note, cs] = l.split('\t'); return { date, name, county, legal, cls, note: note || '', case: cs || '' }; });
 for (const r of inv) if (r.case && !ids.has(r.case)) throw new Error('盤點表未知案件 ' + r.case);
 fs.writeFileSync(path.join(root, 'docs/fire_inventory.js'), 'window.WAVE_FIRES = ' + JSON.stringify(inv) + ';\n');
+// 安置與代價指標
+const costs = fs.readFileSync(path.join(root, 'data/costs.tsv'), 'utf8').trim().split('\n').slice(1).map(l => { const [cs, key, value, as_of, voice, source, url] = l.split('\t'); return { case: cs, key, value, as_of: as_of || '', voice, source, url }; });
+for (const r of costs) { if (!ids.has(r.case)) throw new Error('代價指標未知案件 ' + r.case); if (!/^https?:\/\//.test(r.url)) throw new Error('代價指標缺來源 ' + r.case + ' ' + r.key); }
+fs.writeFileSync(path.join(root, 'docs/costs.js'), 'window.WAVE_COSTS = ' + JSON.stringify(costs) + ';\n');
 // 下載檔與更新紀錄
 const dl = path.join(root, 'docs/download'); fs.mkdirSync(dl, { recursive: true });
 fs.copyFileSync(path.join(root, 'sheet/cases.csv'), path.join(dl, 'cases.csv'));
 fs.copyFileSync(path.join(root, 'sheet/events.csv'), path.join(dl, 'events.csv'));
+fs.copyFileSync(path.join(root, 'data/costs.tsv'), path.join(dl, 'costs.tsv'));
 fs.writeFileSync(path.join(dl, 'cases.geojson'), JSON.stringify({ type: 'FeatureCollection', features: cases.map(c => ({ type: 'Feature', properties: Object.fromEntries(Object.entries(c).filter(([k]) => !['lat', 'lng'].includes(k)).map(([k, v]) => [k, k === 'sources' ? v.map(s => s.t + ' | ' + s.u).join('\n') : v])), geometry: { type: 'Point', coordinates: [c.lng, c.lat] } })) }));
 fs.writeFileSync(path.join(dl, 'boundaries.geojson'), JSON.stringify(bounds));
 fs.writeFileSync(path.join(dl, 'official.geojson'), JSON.stringify(official));

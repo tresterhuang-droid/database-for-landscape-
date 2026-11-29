@@ -112,6 +112,11 @@ main{grid-template-columns:1fr;height:auto}
 .legend{display:none}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.cost{width:100%;border-collapse:collapse;font-size:15px;margin:4px 0 6px}
+.cost th{text-align:left;vertical-align:top;font-weight:600;white-space:nowrap;padding:8px 12px 8px 0;border-top:1px solid var(--line,#e5e2da);color:var(--ink,#222)}
+.cost td{padding:8px 0;border-top:1px solid var(--line,#e5e2da);line-height:1.6}
+.cost td small{display:block;color:var(--mute,#777);font-size:13px;margin-top:2px}
+.cost-note{font-size:13px;color:var(--mute,#777)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -157,6 +162,7 @@ main{grid-template-columns:1fr;height:auto}
 <script src="official.js"></script>
 <script src="moi.js"></script>
 <script src="data.js"></script>
+<script src="costs.js"></script>
 <script src="config.js"></script>
 <script>
 {
@@ -459,6 +465,15 @@ const fixURL = c => {
   return cfg.contactEmail ? `mailto:${cfg.contactEmail}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`
     : `https://github.com/tresterhuang-droid/database-for-landscape-/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
 };
+const COST_KEYS = ['受影響人口', '受影響戶數', '土地所有權人', '拆遷戶數', '小地主比例', '同意比例', '抵價地比例', '抵價地', '安置量', '安置方式', '優先搬遷', '安置落差', '弱勢處境', '開發費用', '安置成本', '補償發放', '抵價地發放', '區段徵收面積', '事後處理', '司法'];
+function costBlock(c) {
+  const rows = (window.WAVE_COSTS || []).filter(r => r.case === c.id).sort((a, b) => COST_KEYS.indexOf(a.key) - COST_KEYS.indexOf(b.key));
+  if (typeOf(c).k !== '區段徵收') return '';
+  if (!rows.length) return `<h3 class="sec">安置與代價</h3><p class="empty">本案的安置與代價指標尚未查得可查證來源。<a href="method.html#costs">指標說明</a></p>`;
+  return `<h3 class="sec">安置與代價</h3>
+    <table class="cost"><tbody>${rows.map(r => `<tr><th>${esc(r.key)}</th><td>${esc(r.value)}<small>${esc(r.voice)}${r.as_of ? '・' + esc(r.as_of) : ''}・<a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(r.source)}</a></small></td></tr>`).join('')}</tbody></table>
+    <p class="cost-note">各項數字來自不同時點與口徑，官方與民間說法並列，不加總、不互相換算。<a href="method.html#costs">指標說明</a></p>`;
+}
 function renderCase(c) {
   const ev = EVENTS.filter(e => e.case === c.id).sort((a, b) => String(a.date).localeCompare(String(b.date)));
   const pane = document.getElementById('pane');
@@ -482,6 +497,7 @@ function renderCase(c) {
     </div>
     <h3 class="sec">進度</h3><p>${esc(c.summary)}</p>
     <h3 class="sec">爭議與各方說法</h3><p>${esc(c.controversy || '資料待補。')}</p>
+    ${costBlock(c)}
     <h3 class="sec">時間軸</h3>
     ${ev.length ? '<ol class="tl">' + ev.map(e => `<li class="t-${esc(e.type)}"><time>${esc(e.date)}</time><span class="ty">${esc(e.type)}</span>
       <p>${e.url ? `<a href="${esc(safeUrl(e.url))}" target="_blank" rel="noopener">${esc(e.title)}</a>` : esc(e.title)}</p></li>`).join('') + '</ol>' : '<p class="empty">時間軸資料待補。</p>'}

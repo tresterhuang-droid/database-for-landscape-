@@ -62,6 +62,7 @@ footer{padding:16px max(4vw,18px);border-top:1px solid var(--line);font-size:13p
       <li><a href="#common">共同的選擇漏斗</a></li>
       <li><a href="#types">各類型的母體、門檻與排除</a></li>
       <li><a href="#fires">古蹟燒母體盤點</a></li>
+      <li><a href="#costs">安置與代價指標（區段徵收）</a></li>
       <li><a href="#precision">點位、範圍與資料精度</a></li>
       <li><a href="#coverage">目前的收錄數量與縣市覆蓋</a></li>
       <li><a href="#gaps">未盡事項</a></li>
@@ -146,6 +147,22 @@ footer{padding:16px max(4vw,18px);border-top:1px solid var(--line);font-size:13p
   <p class="note">同一建物多次起火時分列多筆，例如虎尾台糖宿舍、華光社區、鄭州路台鐵宿舍，因此筆數大於建物數。「火災時身分」照錄列表內容；列表未記載不代表確實沒有身分，部分寺廟可能具古蹟身分而列表漏記，這類情形會在逐案查證時更正。</p>
   <div class="scroll"><table id="fireTable"><caption class="note" style="text-align:left">古蹟燒母體盤點表（可下載：<a href="download/fire_inventory.tsv">fire_inventory.tsv</a>）</caption></table></div>
 
+  <h2 id="costs">安置與代價指標（區段徵收）</h2>
+  <p>區段徵收的爭議常被濃縮成「多少人同意、多少人反對」。但一戶人家能不能在原地生活下去，取決於幾個可以被追問的變數：抵價地比例是多少，領回的土地夠不夠蓋房子，安置住宅有幾戶、要價多少，拆除發生在安置完成之前還是之後。這些數字散落在都委會與土徵審議紀錄、監察院報告、判決與新聞之中，而且常常彼此衝突。這一節的目的不是算出一個「代價總分」，而是把這些變數逐案攤開，讓「代價由誰承擔」可以被比較與檢驗。</p>
+  <div class="scroll"><table class="def">
+    <thead><tr><th>指標</th><th>記錄什麼</th><th>為什麼重要</th></tr></thead>
+    <tbody>
+      <tr><td>受影響人口／戶數、土地所有權人、拆遷戶數</td><td>計畫範圍內的人與建物規模</td><td>設籍戶數、實際居住戶數與所有權人數往往差距很大，差距本身就是爭議的一部分</td></tr>
+      <tr><td>抵價地比例、小地主比例</td><td>發還地主的土地比例，以及折算後土地過小、達不到建築門檻者的比例</td><td>法定原則是徵收總面積的50%，特殊情形不得少於40%；比例相同，對大地主與小地主的意義完全不同</td></tr>
+      <tr><td>安置量、安置方式、優先搬遷、安置落差</td><td>安置街廓與安置住宅的數量，「先建後遷」是否落實</td><td>安置能否在拆除前到位，決定居民是否被迫離開生活圈</td></tr>
+      <tr><td>開發費用、安置成本、補償發放</td><td>公部門支出與民間估計</td><td>區段徵收常被說成「不花政府預算」，實際成本需要被看見</td></tr>
+      <tr><td>同意比例、弱勢處境</td><td>意願調查結果，以及佃農、有屋無地者等制度上難以得到補償的群體</td><td>多數同意不等於所有人都能得到合理對待</td></tr>
+      <tr><td>司法、事後處理</td><td>判決結果與和解、重建等後續</td><td>判決勝訴與實際回復之間的距離</td></tr>
+    </tbody>
+  </table></div>
+  <p>記錄規則有四條。第一，每一筆數字附一個可公開連結的來源，並標註說法出自誰：官方、民間團體、監察院、法院或報導。第二，官方與民間數字衝突時並列，不由本站裁決。第三，各項數字的時點與口徑不同，不加總、不互相換算，也不用來排名。第四，查不到的欄位留白，不推估。</p>
+  <div class="scroll"><table id="costCov"><caption class="note" style="text-align:left">各區段徵收案已查得的指標（可下載：<a href="download/costs.tsv">costs.tsv</a>）</caption></table></div>
+
   <h2 id="precision">點位、範圍與資料精度</h2>
   <p>地圖上的<b>顏色只表示狀態</b>，五類案件共用同一組定義；<b>形狀表示類型</b>：圓點為區段徵收，方塊為市地重劃，菱形為都市更新，三角為古蹟燒，空心環為非正式歷史建築。區段徵收的圓點大小對應面積；其他類型面積差異太大或不適用，以固定大小呈現。</p>
   <h3>狀態的共同定義</h3>
@@ -180,6 +197,7 @@ footer{padding:16px max(4vw,18px);border-top:1px solid var(--line);font-size:13p
     <li><b>多筆火災案件狀態為「待查」。</b>火災事實已查證，但火災後是否修復尚未逐案確認，地圖上以淺灰色標示。</li>
     <li><b>部分事實待核。</b>彰化南郭郡守官舍群火災的年份、拓殖株式會社穀倉的拆除年份、台中刑務所官舍群與陽明山美軍宿舍的修復情形，案件頁已標「待核」或「待補」。</li>
     <li><b>市地重劃與都市更新缺少全國母體。</b>自辦重劃的爭議多散落在判決系統；都更爭議以台北最多報導，新北、高雄等地的案件需要逐一從判決與地方新聞補齊。</li>
+    <li><b>安置與代價指標只覆蓋部分案件。</b>目前以航空城、社子島、大埔等爭議最大、資料最多的案件優先，高鐵站區等已完成多年的案件多數仍空白。安置住宅的實際售價、領回土地後的轉售比例、原住戶回住率等更能說明代價的數字，公開資料極少，需要向主管機關申請或實地訪查。</li>
     <li><b>新類型沒有範圍圖。</b>目前只以點位呈現。重劃區範圍可從各縣市地政局的重劃區圖取得，將陸續補上。</li>
     <li><b>時間軸較簡略。</b>新類型的時間軸只記錄關鍵節點，部分事件尚未附上個別來源連結，來源列於案件頁底部。</li>
     <li><b>「浪潮觀點」只有區段徵收的三則草稿。</b>新類型尚未撰寫評析；事實層與觀點層會持續分開標示。</li>
@@ -191,6 +209,7 @@ footer{padding:16px max(4vw,18px);border-top:1px solid var(--line);font-size:13p
 <footer>資料整理：台灣浪潮協會。事實層依公開報導、政府文件與判決整理；發現錯誤或有補充資料，歡迎來信指正。</footer>
 <script src="data.js"></script>
 <script src="fire_inventory.js"></script>
+<script src="costs.js"></script>
 <script>
 (() => {
   const C = window.WAVE_CASES || [];
@@ -202,6 +221,14 @@ footer{padding:16px max(4vw,18px);border-top:1px solid var(--line);font-size:13p
   const rows = K.map(k => `<tr><td>${k}</td>${T.map(t => { const v = n(k, t); return `<td class="n${v ? '' : ' gap'}">${v || ''}</td>`; }).join('')}</tr>`).join('');
   const tot = `<tr><th>合計</th>${T.map(t => `<th class="n">${C.filter(c => (c.type || '區段徵收') === t).length}</th>`).join('')}</tr>`;
   document.getElementById('cov').insertAdjacentHTML('beforeend', head + '<tbody>' + rows + tot + '</tbody>');
+  {
+    const CR = window.WAVE_COSTS || [], ZS = C.filter(c => (c.type || '區段徵收') === '區段徵收');
+    const e = t => String(t).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+    const rows = ZS.map(c => { const r = CR.filter(x => x.case === c.id); return [c, r]; }).sort((a, b) => b[1].length - a[1].length)
+      .map(([c, r]) => `<tr><td><a href="./#${e(c.id)}">${e(c.name)}</a></td><td style="text-align:right">${r.length || ''}</td><td>${r.length ? e([...new Set(r.map(x => x.key))].join('、')) : '<span style="color:var(--mute)">尚未查得</span>'}</td></tr>`).join('');
+    const n = ZS.filter(c => CR.some(x => x.case === c.id)).length;
+    document.getElementById('costCov').insertAdjacentHTML('beforeend', `<thead><tr><th>案件</th><th>筆數</th><th>已查得指標</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="3" class="note">${ZS.length} 個區段徵收案中，${n} 案有至少一項指標，共 ${CR.length} 筆。</td></tr></tfoot>`);
+  }
   const F = window.WAVE_FIRES || [], esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const cnt = k => F.filter(r => r.cls === k).length, mapped = F.filter(r => r.case).length, ab = cnt('A') + cnt('B');
   const ids = new Set(F.filter(r => r.case).map(r => r.case));
