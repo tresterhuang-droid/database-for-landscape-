@@ -1,0 +1,31 @@
+name: 下載協會識別圖檔
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 下載 waveintaiwan.com 的 logo 與 favicon
+        run: |
+          mkdir -p docs/brand
+          B="https://waveintaiwan.com/wp-content/uploads"
+          E() { python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$1"; }
+          curl -fsSL -A "Mozilla/5.0" -o docs/brand/logo.png      "$B/2026/07/$(E 'cropped-未命名設計-768x192.png')"
+          curl -fsSL -A "Mozilla/5.0" -o docs/brand/logo@2x.png   "$B/2026/07/$(E 'cropped-未命名設計-1536x384.png')"
+          curl -fsSL -A "Mozilla/5.0" -o docs/brand/logo-mark.png "$B/2024/07/$(E '台灣浪潮響應式網站logo.png')"
+          curl -fsSL -A "Mozilla/5.0" -o docs/brand/icon-192.png  "$B/2024/07/$(E 'cropped-未命名設計-14-192x192.png')"
+          curl -fsSL -A "Mozilla/5.0" -o docs/brand/icon-32.png   "$B/2024/07/$(E 'cropped-未命名設計-14-32x32.png')"
+          curl -fsSL -A "Mozilla/5.0" -o docs/brand/icon-180.png  "$B/2024/07/$(E 'cropped-未命名設計-14-180x180.png')"
+          ls -la docs/brand
+      - name: 提交
+        run: |
+          git config user.name "wave-data-bot"
+          git config user.email "official@waveintaiwan.com"
+          git add -f docs/brand
+          git diff --cached --quiet && exit 0
+          git commit -m "同步：協會識別圖檔"
+          git pull --rebase
+          git push
