@@ -1,0 +1,30 @@
+name: 文資點位更新與範圍交疊
+on:
+  schedule:
+    - cron: '41 20 1 * *'   # 每月2日 04:41（台北時間）
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: data-bot
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/fetch-heritage.js
+      - run: node tools/build.js
+      - run: node tools/overlap.js
+      - run: node tools/build.js
+      - name: 提交結果
+        run: |
+          git config user.name "wave-data-bot"
+          git config user.email "official@waveintaiwan.com"
+          git add data/heritage.tsv data/heritage_overlap.json docs
+          git diff --cached --quiet && exit 0
+          git commit -m "同步：文資點位與範圍交疊 $(date +%F)"
+          git pull --rebase
+          git push

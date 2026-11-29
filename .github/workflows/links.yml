@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: links
+concurrency: data-bot
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -24,4 +24,5 @@ jobs:
           git add data/link_status.json docs
           git diff --cached --quiet && exit 0
           git commit -m "同步：連結檢查與封存 $(date +%F)"
+          git pull --rebase
           git push

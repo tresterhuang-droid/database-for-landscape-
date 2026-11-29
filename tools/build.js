@@ -73,6 +73,7 @@ fs.writeFileSync(path.join(root, 'docs/costs.js'), 'window.WAVE_COSTS = ' + JSON
 // 每案靜態頁
 const ovp = path.join(root, 'data/heritage_overlap.json');
 const overlaps = fs.existsSync(ovp) ? JSON.parse(fs.readFileSync(ovp, 'utf8')) : {};
+fs.writeFileSync(path.join(root, 'docs/overlap.js'), 'window.WAVE_OVERLAP = ' + JSON.stringify(overlaps) + ';\n');
 require('./static-pages')({ root, cases, events, costs, inst, links, overlaps });
 // 下載檔與更新紀錄
 const dl = path.join(root, 'docs/download'); fs.mkdirSync(dl, { recursive: true });
@@ -80,6 +81,7 @@ fs.copyFileSync(path.join(root, 'sheet/cases.csv'), path.join(dl, 'cases.csv'));
 fs.copyFileSync(path.join(root, 'sheet/events.csv'), path.join(dl, 'events.csv'));
 fs.copyFileSync(path.join(root, 'data/costs.tsv'), path.join(dl, 'costs.tsv'));
 fs.copyFileSync(path.join(root, 'data/institutions.tsv'), path.join(dl, 'institutions.tsv'));
+if (fs.existsSync(path.join(root, 'data/heritage_overlap.json'))) fs.copyFileSync(path.join(root, 'data/heritage_overlap.json'), path.join(dl, 'heritage_overlap.json'));
 fs.writeFileSync(path.join(dl, 'cases.geojson'), JSON.stringify({ type: 'FeatureCollection', features: cases.map(c => ({ type: 'Feature', properties: Object.fromEntries(Object.entries(c).filter(([k]) => !['lat', 'lng'].includes(k)).map(([k, v]) => [k, k === 'sources' ? v.map(s => s.t + ' | ' + s.u).join('\n') : v])), geometry: { type: 'Point', coordinates: [c.lng, c.lat] } })) }));
 fs.writeFileSync(path.join(dl, 'boundaries.geojson'), JSON.stringify(bounds));
 fs.writeFileSync(path.join(dl, 'official.geojson'), JSON.stringify(official));
