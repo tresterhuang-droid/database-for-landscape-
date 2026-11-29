@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>資料下載、引用與更新紀錄｜土地開發與文資爭議地圖｜台灣浪潮協會</title>
-<meta name="description" content="下載土地開發與文資爭議地圖的案件、時間軸與範圍資料；引用格式、授權、更正管道與完整更新紀錄。">
-<meta property="og:title" content="資料下載、引用與更新紀錄｜土地開發與文資爭議地圖｜台灣浪潮協會">
+<title>資料下載、引用與更新紀錄｜台灣爭議地景地圖｜台灣浪潮協會</title>
+<meta name="description" content="下載台灣爭議地景地圖的案件、時間軸與範圍資料；引用格式、授權、更正管道與完整更新紀錄。">
+<meta property="og:title" content="資料下載、引用與更新紀錄｜台灣爭議地景地圖｜台灣浪潮協會">
 <meta property="og:image" content="https://map.waveintaiwan.com/og/site.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,7 +74,7 @@ footer{padding:16px max(4vw,18px);border-top:1px solid var(--line);font-size:13p
   </ul>
 
   <h2 id="license">授權</h2>
-  <p>本站整理的案件資料、時間軸與文字，以<a href="https://creativecommons.org/licenses/by/4.0/deed.zh_TW" target="_blank" rel="noopener">創用 CC 姓名標示 4.0 國際授權</a>釋出。轉載、改作或商業使用均可，請標示「台灣浪潮協會，土地開發與文資爭議地圖」與本站網址。</p>
+  <p>本站整理的案件資料、時間軸與文字，以<a href="https://creativecommons.org/licenses/by/4.0/deed.zh_TW" target="_blank" rel="noopener">創用 CC 姓名標示 4.0 國際授權</a>釋出。轉載、改作或商業使用均可，請標示「台灣浪潮協會，台灣爭議地景地圖」與本站網址。</p>
   <p class="note">地圖底圖與部分範圍圖資來自內政部國土測繪中心、臺北市政府、桃園市政府與內政部地政司，依《政府資料開放授權條款》使用，引用時請一併標示原始提供機關。案件頁所列新聞與文件，著作權屬原作者。</p>
 
   <h2 id="cite">引用格式</h2>
@@ -102,7 +102,7 @@ footer{padding:16px max(4vw,18px);border-top:1px solid var(--line);font-size:13p
   document.getElementById('nCases').textContent = C.length;
   document.getElementById('nEvents').textContent = E.length;
   const today = new Date().toISOString().slice(0, 10);
-  document.getElementById('citeAll').textContent = `台灣浪潮協會（${(L[0] || {}).d?.slice(0, 4) || '2026'}）。土地開發與文資爭議地圖。${location.origin}/。版本 ${(L[0] || {}).h || ''}，查閱日期 ${today}。`;
+  document.getElementById('citeAll').textContent = `台灣浪潮協會（${(L[0] || {}).d?.slice(0, 4) || '2026'}）。台灣爭議地景地圖。${location.origin}/。版本 ${(L[0] || {}).h || ''}，查閱日期 ${today}。`;
   const issue = 'https://github.com/tresterhuang-droid/database-for-landscape-/issues/new?title=' + encodeURIComponent('［更正／補充］') + '&body=' + encodeURIComponent('案件名稱或網址：\n\n需要更正或補充的內容：\n\n可查證的來源：\n');
   document.getElementById('channels').innerHTML =
     (cfg.contactEmail ? `<a class="btn" href="mailto:${esc(cfg.contactEmail)}?subject=${encodeURIComponent('［爭議地圖］更正／補充')}">寄信給協會</a>` : '') +

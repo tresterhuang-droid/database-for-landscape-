@@ -1,4 +1,4 @@
-# 區段徵收地圖 map.waveintaiwan.com
+# 台灣爭議地景地圖 map.waveintaiwan.com
 
 台灣浪潮協會的全台區段徵收案件地圖。純靜態網站，不碰主站 WordPress。
 
@@ -23,7 +23,7 @@
 
 ## 讓同仁用試算表更新資料
 
-1. 開啟 Google 試算表「區段徵收地圖｜資料後台」。
+1. 開啟 Google 試算表「區段徵收地圖｜資料後台」（試算表沿用舊名）。
 2. 檔案 > 共用 > 發布到網路：分別發布 `cases` 與 `events` 工作表，格式選「逗號分隔值（.csv）」。
 3. 把兩個網址填進 `docs/config.js` 的 `casesCsv`、`eventsCsv`。之後改試算表，網站約 5 分鐘內反映（Google 快取）。
 

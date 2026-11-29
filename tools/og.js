@@ -35,7 +35,7 @@ p{font-size:25px;line-height:1.6;color:#3b3e44;margin-top:22px;display:-webkit-b
 .f{margin-top:auto;font-size:22px;color:#5f636b;border-top:2px solid #16181d;padding-top:14px}
 .r{background:#eef2f4;display:grid;place-items:center}
 </style></head><body><div class="l">
-<div class="brand">台灣浪潮協會　土地開發與文資爭議地圖</div>
+<div class="brand">台灣浪潮協會　台灣爭議地景地圖</div>
 ${c ? `<div class="k">${esc(type)}・${esc(c.county)}<span class="b">${esc(c.status)}</span></div><h1>${esc(c.name)}</h1><p>${esc(sum)}</p>`
   : `<div class="k">區段徵收・市地重劃・都市更新・古蹟燒・非正式歷史建築</div><h1>誰決定一塊土地<br>與一棟建物的去留</h1><p>${cases.length} 個案件，事實、時間軸、安置代價與制度脈絡，每案附可查證來源。</p>`}
 <div class="f">map.waveintaiwan.com</div></div>

@@ -17,7 +17,7 @@ const shapeSVG = (shape, fill, size) => {
 const clip = (s, n) => { s = String(s || '').replace(/\s+/g, ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
 const fmtArea = a => a == null ? '' : (a >= 100 ? Math.round(a).toLocaleString('en') : a) + ' 公頃';
 
-module.exports = function staticPages({ root, cases, events, costs, inst, links, overlaps = {} }) {
+module.exports = function staticPages({ root, cases, events, costs, inst, links, overlaps = {}, oi = [] }) {
   const out = path.join(root, 'docs/c'); fs.mkdirSync(out, { recursive: true });
   for (const f of fs.readdirSync(out)) if (f.endsWith('.html')) fs.unlinkSync(path.join(out, f));
   const css = fs.readFileSync(path.join(root, 'tools/static-page.css'), 'utf8');
@@ -37,11 +37,11 @@ module.exports = function staticPages({ root, cases, events, costs, inst, links,
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(c.name)}｜${esc(type)}｜土地開發與文資爭議地圖</title>
+<title>${esc(c.name)}｜${esc(type)}｜台灣爭議地景地圖</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="土地開發與文資爭議地圖｜台灣浪潮協會">
+<meta property="og:site_name" content="台灣爭議地景地圖｜台灣浪潮協會">
 <meta property="og:title" content="${esc(c.name)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
@@ -72,11 +72,12 @@ module.exports = function staticPages({ root, cases, events, costs, inst, links,
   ${cr.length ? `<h2>安置與代價</h2><table class="cost"><tbody>${cr.map(r => `<tr><th>${esc(r.key)}</th><td>${esc(r.value)}<small>${esc(r.voice)}${r.as_of ? '・' + esc(r.as_of) : ''}・${src(r.url, r.source)}</small></td></tr>`).join('')}</tbody></table><p class="note">各項數字來自不同時點與口徑，官方與民間說法並列，不加總、不互相換算。</p>` : ''}
   <h2>時間軸</h2>
   ${ev.length ? `<ol class="tl">${ev.map(e => `<li${e.type === '制度' ? ' class="inst"' : ''}><time>${esc(e.date)}</time><span class="ty">${esc(e.type)}</span> ${e.url ? `<a href="${esc(safe(e.url))}" rel="noopener">${esc(e.title)}</a>` : esc(e.title)}</li>`).join('')}</ol>` : '<p class="note">時間軸資料待補。</p>'}
+  ${oi.filter(r => r.case === c.id).map(r => `<h2>延伸閱讀</h2><div class="view"><small>公視《我們的島》專題・最近報導 ${esc(r.latest)}</small><p><b>${esc(r.title)}</b></p><p>${esc(r.summary)}</p><p><a href="https://ourisland.pts.org.tw/content/${esc(r.id)}" rel="noopener">到《我們的島》閱讀完整專題 →</a></p><small>摘要由台灣浪潮協會改寫，非原文轉載；著作權屬公共電視《我們的島》。</small></div>`).join('')}
   ${c.wave_view ? `<h2>浪潮觀點</h2><div class="view"><small>協會評析，非事實陳述</small><p>${esc(c.wave_view)}</p></div>` : ''}
   <h2>資料來源</h2>
   <ol class="src">${(c.sources || []).map(s => `<li>${src(s.u, s.t)}</li>`).join('')}</ol>
   <h2>引用與更正</h2>
-  <p class="cite">台灣浪潮協會。〈${esc(c.name)}〉，土地開發與文資爭議地圖。${url}。最後查證 ${esc(c.verified || '')}。</p>
+  <p class="cite">台灣浪潮協會。〈${esc(c.name)}〉，台灣爭議地景地圖。${url}。最後查證 ${esc(c.verified || '')}。</p>
   <p class="note">發現錯誤或有可查證的補充資料，請來信 <a href="mailto:official@waveintaiwan.com?subject=${encodeURIComponent('［更正／補充］' + c.name)}">official@waveintaiwan.com</a>。資料以 CC BY 4.0 授權，可自由引用，請註明出處。</p>
 </main>
 <footer>資料整理：台灣浪潮協會　｜　<a href="../data.html">資料下載與引用</a></footer>

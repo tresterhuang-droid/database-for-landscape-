@@ -66,6 +66,11 @@ fs.writeFileSync(path.join(root, 'docs/links.js'), 'window.WAVE_LINKS = ' + JSON
 const inst = fs.readFileSync(path.join(root, 'data/institutions.tsv'), 'utf8').trim().split('\n').slice(1).map(l => { const [date, domain, kind, title, note, cs, source, url] = l.split('\t'); return { date, domain, kind, title, note, cases: cs ? cs.split(',') : [], source, url }; });
 for (const r of inst) { for (const c of r.cases) if (!ids.has(c)) throw new Error('制度時間軸未知案件 ' + c); if (!/^https?:\/\//.test(r.url)) throw new Error('制度時間軸缺來源 ' + r.title); }
 fs.writeFileSync(path.join(root, 'docs/institutions.js'), 'window.WAVE_INST = ' + JSON.stringify(inst) + ';\n');
+// 延伸閱讀層：公視《我們的島》專題（摘要由本會改寫，連回原報導）
+const oi = JSON.parse(fs.readFileSync(path.join(root, 'data/ourisland.json'), 'utf8'));
+const OIB = 'https://ourisland.pts.org.tw/content/';
+for (const r of oi) { if (r.case && !ids.has(r.case)) throw new Error('我們的島未知案件 ' + r.case); if (!(r.lat > 10 && r.lng > 110)) throw new Error('我們的島缺座標 ' + r.id); }
+fs.writeFileSync(path.join(root, 'docs/ourisland.js'), 'window.WAVE_OI = ' + JSON.stringify(oi.map(r => ({ ...r, url: OIB + r.id, reports: r.reports.map(([id, t]) => ({ t, u: OIB + id })) }))) + ';\n');
 // 安置與代價指標
 const costs = fs.readFileSync(path.join(root, 'data/costs.tsv'), 'utf8').trim().split('\n').slice(1).map(l => { const [cs, key, value, as_of, voice, source, url] = l.split('\t'); return { case: cs, key, value, as_of: as_of || '', voice, source, url }; });
 for (const r of costs) { if (!ids.has(r.case)) throw new Error('代價指標未知案件 ' + r.case); if (!/^https?:\/\//.test(r.url)) throw new Error('代價指標缺來源 ' + r.case + ' ' + r.key); }
@@ -74,7 +79,7 @@ fs.writeFileSync(path.join(root, 'docs/costs.js'), 'window.WAVE_COSTS = ' + JSON
 const ovp = path.join(root, 'data/heritage_overlap.json');
 const overlaps = fs.existsSync(ovp) ? JSON.parse(fs.readFileSync(ovp, 'utf8')) : {};
 fs.writeFileSync(path.join(root, 'docs/overlap.js'), 'window.WAVE_OVERLAP = ' + JSON.stringify(overlaps) + ';\nwindow.WAVE_OVERLAP_READY = ' + fs.existsSync(ovp) + ';\n');
-require('./static-pages')({ root, cases, events, costs, inst, links, overlaps });
+require('./static-pages')({ root, cases, events, costs, inst, links, overlaps, oi });
 // 下載檔與更新紀錄
 const dl = path.join(root, 'docs/download'); fs.mkdirSync(dl, { recursive: true });
 fs.copyFileSync(path.join(root, 'sheet/cases.csv'), path.join(dl, 'cases.csv'));
