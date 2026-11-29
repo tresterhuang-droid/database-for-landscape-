@@ -73,7 +73,7 @@ fs.writeFileSync(path.join(root, 'docs/costs.js'), 'window.WAVE_COSTS = ' + JSON
 // 每案靜態頁
 const ovp = path.join(root, 'data/heritage_overlap.json');
 const overlaps = fs.existsSync(ovp) ? JSON.parse(fs.readFileSync(ovp, 'utf8')) : {};
-fs.writeFileSync(path.join(root, 'docs/overlap.js'), 'window.WAVE_OVERLAP = ' + JSON.stringify(overlaps) + ';\n');
+fs.writeFileSync(path.join(root, 'docs/overlap.js'), 'window.WAVE_OVERLAP = ' + JSON.stringify(overlaps) + ';\nwindow.WAVE_OVERLAP_READY = ' + fs.existsSync(ovp) + ';\n');
 require('./static-pages')({ root, cases, events, costs, inst, links, overlaps });
 // 下載檔與更新紀錄
 const dl = path.join(root, 'docs/download'); fs.mkdirSync(dl, { recursive: true });

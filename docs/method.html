@@ -67,6 +67,7 @@ footer{padding:16px max(4vw,18px);border-top:1px solid var(--line);font-size:13p
       <li><a href="#fires">古蹟燒母體盤點</a></li>
       <li><a href="#costs">安置與代價指標（區段徵收）</a></li>
       <li><a href="#verify">查證日期與連結封存</a></li>
+      <li><a href="#overlap">開發範圍與文化資產的交疊</a></li>
       <li><a href="#precision">點位、範圍與資料精度</a></li>
       <li><a href="#coverage">目前的收錄數量與縣市覆蓋</a></li>
       <li><a href="#gaps">未盡事項</a></li>
@@ -173,6 +174,11 @@ footer{padding:16px max(4vw,18px);border-top:1px solid var(--line);font-size:13p
   <p><b>每週自動檢查所有來源連結。</b>案件來源、時間軸、代價指標與制度時間軸的連結，每週由程式逐一連線檢查。部分網站會拒絕自動程式的連線，因此只有「找不到頁面」或「無法連線」連續發生兩次以上，才會在來源旁標示「原連結失效」，避免把暫時性錯誤當成失效。</p>
   <p><b>為來源建立網頁封存。</b>檢查時同時查詢網際網路檔案館（Wayback Machine）是否已有該頁快照；沒有的話送出封存請求，每週數量有上限，會在幾週內逐步補齊。來源旁的「封存」連結指向快照，原頁面下架後仍可查看當時的內容。封存由第三方保存，部分網站禁止封存，因此無法保證每個來源都有快照。</p>
 
+  <h2 id="overlap">開發範圍與文化資產的交疊</h2>
+  <p>區段徵收與重劃以「整區」重新配置土地，範圍內原有的建物與記憶，往往在計畫書裡只是一行拆遷補償。這一節把兩套原本分開的公共資料疊在一起：一邊是本站整理的案件範圍，一邊是文化部文化資產局公開的古蹟、歷史建築、聚落建築群與紀念建築點位，逐一判斷哪些文資落在開發範圍內。</p>
+  <p>比對每月自動更新一次。判斷方式是點位是否落在範圍多邊形內，因此有三個限制：第一，文資局的點位多半是建物或基地的代表點，跨越範圍邊界的大型文資可能被判在外；第二，標為「示意範圍」的案件，範圍依段界描繪，邊緣誤差可能達數十公尺；第三，只比對已指定或登錄的文資，未獲身分的老建築，正是本站「非正式歷史建築」關注的對象，不在比對之列。點位落在範圍內，也不代表必然受影響，部分計畫已將文資劃為保存區或公園。</p>
+  <div class="scroll"><table id="ovTable"><caption class="note" style="text-align:left">有範圍圖的案件與範圍內文資（可下載：<a href="download/heritage_overlap.json">heritage_overlap.json</a>）</caption></table></div>
+
   <h2 id="precision">點位、範圍與資料精度</h2>
   <p>地圖上的<b>顏色只表示狀態</b>，五類案件共用同一組定義；<b>形狀表示類型</b>：圓點為區段徵收，方塊為市地重劃，菱形為都市更新，三角為古蹟燒，空心環為非正式歷史建築。區段徵收的圓點大小對應面積；其他類型面積差異太大或不適用，以固定大小呈現。</p>
   <h3>狀態的共同定義</h3>
@@ -208,6 +214,8 @@ footer{padding:16px max(4vw,18px);border-top:1px solid var(--line);font-size:13p
     <li><b>部分事實待核。</b>彰化南郭郡守官舍群火災的年份、拓殖株式會社穀倉的拆除年份、台中刑務所官舍群與陽明山美軍宿舍的修復情形，案件頁已標「待核」或「待補」。</li>
     <li><b>市地重劃與都市更新缺少全國母體。</b>自辦重劃的爭議多散落在判決系統；都更爭議以台北最多報導，新北、高雄等地的案件需要逐一從判決與地方新聞補齊。</li>
     <li><b>安置與代價指標只覆蓋部分案件。</b>目前以航空城、社子島、大埔等爭議最大、資料最多的案件優先，高鐵站區等已完成多年的案件多數仍空白。安置住宅的實際售價、領回土地後的轉售比例、原住戶回住率等更能說明代價的數字，公開資料極少，需要向主管機關申請或實地訪查。</li>
+    <li><b>文資交疊只涵蓋有範圍圖的案件。</b>目前只有11案有公告或示意範圍，其餘以點位呈現的案件無法比對。補上更多官方範圍，交疊分析才會擴及更多案件。</li>
+    <li><b>時間滑桿呈現的是「何時進入地圖」，不是當年狀態。</b>滑桿依每案最早的事件年份顯示案件，顏色仍是目前狀態；各案逐年的狀態變化尚未建檔。</li>
     <li><b>新類型沒有範圍圖。</b>目前只以點位呈現。重劃區範圍可從各縣市地政局的重劃區圖取得，將陸續補上。</li>
     <li><b>制度時間軸只收全國性節點。</b>目前13筆，以《土地徵收條例》、《都市更新條例》、《文化資產保存法》與相關大法官解釋為主；平均地權條例關於自辦重劃的修正、地方自治條例與重要行政函釋尚未收錄。</li>
     <li><b>時間軸較簡略。</b>新類型的時間軸只記錄關鍵節點，部分事件尚未附上個別來源連結，來源列於案件頁底部。</li>
@@ -221,6 +229,8 @@ footer{padding:16px max(4vw,18px);border-top:1px solid var(--line);font-size:13p
 <script src="data.js"></script>
 <script src="fire_inventory.js"></script>
 <script src="costs.js"></script>
+<script src="bounds.js"></script>
+<script src="overlap.js"></script>
 <script>
 (() => {
   const C = window.WAVE_CASES || [];
@@ -232,6 +242,14 @@ footer{padding:16px max(4vw,18px);border-top:1px solid var(--line);font-size:13p
   const rows = K.map(k => `<tr><td>${k}</td>${T.map(t => { const v = n(k, t); return `<td class="n${v ? '' : ' gap'}">${v || ''}</td>`; }).join('')}</tr>`).join('');
   const tot = `<tr><th>合計</th>${T.map(t => `<th class="n">${C.filter(c => (c.type || '區段徵收') === t).length}</th>`).join('')}</tr>`;
   document.getElementById('cov').insertAdjacentHTML('beforeend', head + '<tbody>' + rows + tot + '</tbody>');
+  {
+    const OV = window.WAVE_OVERLAP || {}, BB = (window.WAVE_BOUNDS || { features: [] }).features;
+    const e = t => String(t).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+    const el = document.getElementById('ovTable');
+    if (!Object.keys(OV).length && !window.WAVE_OVERLAP_READY) el.insertAdjacentHTML('beforeend', '<tbody><tr><td class="gap">文資點位資料首次更新中，完成後此表會自動顯示。</td></tr></tbody>');
+    else el.insertAdjacentHTML('beforeend', '<thead><tr><th>案件</th><th>範圍</th><th class="n">文資</th><th>名稱</th></tr></thead><tbody>' + BB.map(b => { const id = b.properties.case, c = C.find(x => x.id === id), o = OV[id] || []; return [c, b, o]; }).filter(([c]) => c).sort((a, b) => b[2].length - a[2].length)
+      .map(([c, b, o]) => `<tr><td><a href="./#${e(c.id)}">${e(c.name)}</a></td><td>${e(b.properties.precision === '示意範圍' ? '示意' : '公告')}</td><td class="n">${o.length || ''}</td><td>${o.map(h => e(h.name)).join('、') || '<span style="color:var(--mute)">無</span>'}</td></tr>`).join('') + '</tbody>');
+  }
   {
     const CR = window.WAVE_COSTS || [], ZS = C.filter(c => (c.type || '區段徵收') === '區段徵收');
     const e = t => String(t).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));

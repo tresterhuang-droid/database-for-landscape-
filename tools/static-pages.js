@@ -68,7 +68,7 @@ module.exports = function staticPages({ root, cases, events, costs, inst, links,
   <p><a class="btn" href="../#${esc(c.id)}">在互動地圖上查看位置、範圍與歷年影像 →</a></p>
   <h2>進度</h2><p>${esc(c.summary)}</p>
   <h2>爭議與各方說法</h2><p>${esc(c.controversy || '資料待補。')}</p>
-  ${ov.length ? `<h2>範圍內的文化資產</h2><p class="note">依文化部文化資產局公開點位，與本案${esc(ov[0].prec)}比對所得。點位落在範圍內不代表必然受開發影響，請以個案審議資料為準。</p><ul class="ov">${ov.map(o => `<li><b>${esc(o.name)}</b>　${esc(o.cls)}${o.lvl ? '（' + esc(o.lvl) + '）' : ''}</li>`).join('')}</ul>` : ''}
+  ${ov.length ? `<h2>範圍內的文化資產</h2><p class="note">依文化部文化資產局公開點位，與本案${esc(ov[0].prec)}比對所得。點位落在範圍內不代表必然受開發影響，請以個案審議資料為準。</p><ul class="ov">${ov.map(o => `<li><a href="${esc(o.url)}" rel="noopener">${esc(o.name)}</a>　${esc(o.lvl || o.cls)}</li>`).join('')}</ul>` : ''}
   ${cr.length ? `<h2>安置與代價</h2><table class="cost"><tbody>${cr.map(r => `<tr><th>${esc(r.key)}</th><td>${esc(r.value)}<small>${esc(r.voice)}${r.as_of ? '・' + esc(r.as_of) : ''}・${src(r.url, r.source)}</small></td></tr>`).join('')}</tbody></table><p class="note">各項數字來自不同時點與口徑，官方與民間說法並列，不加總、不互相換算。</p>` : ''}
   <h2>時間軸</h2>
   ${ev.length ? `<ol class="tl">${ev.map(e => `<li${e.type === '制度' ? ' class="inst"' : ''}><time>${esc(e.date)}</time><span class="ty">${esc(e.type)}</span> ${e.url ? `<a href="${esc(safe(e.url))}" rel="noopener">${esc(e.title)}</a>` : esc(e.title)}</li>`).join('')}</ol>` : '<p class="note">時間軸資料待補。</p>'}
