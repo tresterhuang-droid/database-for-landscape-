@@ -442,7 +442,7 @@ function styleDots() {
   }
 }
 /* ---------- 延伸閱讀：《我們的島》 ---------- */
-let showOI = true, oiLayer = null;
+let showOI = true, oiLayer = null, oiFieldAll = false;
 // 本站自繪的「島」圖示（非《我們的島》商標）：實心＝專題，空心＝島在現場
 const OIC = '#1f7a74';
 function oiIcon(size, field) {
@@ -453,7 +453,8 @@ const OI = () => window.WAVE_OI || [];
 function drawOI() {
   if (oiLayer) { map.removeLayer(oiLayer); oiLayer = null; }
   if (!showOI) return;
-  oiLayer = L.layerGroup(OI().map(r => L.marker([r.lat, r.lng], {pane: 'dots', icon: L.divIcon({className: 'oi-mk' + (current === 'oi-' + r.id ? ' on' : ''), html: oiIcon(r.field ? 18 : 22, r.field), iconSize: r.field ? [18, 18] : [22, 22], iconAnchor: r.field ? [9, 9] : [11, 11]})})
+  const fieldOn = oiFieldAll || map.getZoom() >= 10;
+  oiLayer = L.layerGroup(OI().filter(r => !r.field || fieldOn || current === 'oi-' + r.id).map(r => L.marker([r.lat, r.lng], {pane: 'dots', icon: L.divIcon({className: 'oi-mk' + (current === 'oi-' + r.id ? ' on' : ''), html: oiIcon(r.field ? 15 : 22, r.field), iconSize: r.field ? [15, 15] : [22, 22], iconAnchor: r.field ? [7, 7] : [11, 11]})})
     .bindTooltip(`《我們的島》${esc(r.title)}`, {direction: 'top'}).on('click', () => go('oi-' + r.id)))).addTo(map);
 }
 function renderOI(r) {
@@ -462,11 +463,11 @@ function renderOI(r) {
   <article class="detail">
     <p class="oi-kicker">${oiIcon(14, !!r.field)} 延伸閱讀・公視《我們的島》${r.field ? '島在現場' : '專題'}・${esc(r.kind)}</p>
     <h2>${esc(r.title)}</h2>
-    <dl class="facts"><dt>地點</dt><dd>${esc(r.place)}</dd><dt>${r.field ? '日期' : '最近報導'}</dt><dd>${esc(r.latest)}</dd>${c ? `<dt>本站案件</dt><dd><a href="#${esc(c.id)}">${esc(c.name)}</a></dd>` : ''}</dl>
+    <dl class="facts"><dt>地點</dt><dd>${esc(r.place)}${r.field && r.prec === '鄉鎮' ? '<small>（鄉鎮代表點）</small>' : ''}${r.field && r.prec === '縣市' ? '<small>（縣市代表點）</small>' : ''}</dd><dt>${r.field ? '日期' : '最近報導'}</dt><dd>${esc(r.latest)}</dd>${c ? `<dt>本站案件</dt><dd><a href="#${esc(c.id)}">${esc(c.name)}</a></dd>` : ''}</dl>
     <h3 class="sec">${r.field ? '現場紀錄摘要' : '專題摘要'}</h3><p>${esc(r.summary)}</p>
     ${r.reports.length ? `<h3 class="sec">近三年相關報導</h3><ul class="oi-list">${r.reports.map(x => `<li><a href="${esc(safeUrl(x.u))}" target="_blank" rel="noopener">${esc(x.t)}</a></li>`).join('')}</ul>` : ''}
     <p><a class="btn-out" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">到《我們的島》閱讀${r.field ? '原報導' : '完整專題'} →</a></p>
-    <p class="cost-note">摘要由台灣浪潮協會依報導內容改寫，非原文轉載；報導與影音著作權屬公共電視《我們的島》。點位為專題所述地區的大致位置。<a href="method.html#ourisland">收錄說明</a></p>
+    <p class="cost-note">摘要由台灣浪潮協會依報導內容改寫，非原文轉載；報導與影音著作權屬公共電視《我們的島》。${r.field ? '點位依報導中的地名定位，非精確場址。' : '點位為專題所述地區的大致位置。'}<a href="method.html#ourisland">收錄說明</a></p>
   </article>`;
   document.getElementById('back').onclick = () => { location.hash = ''; };
   map.flyTo([r.lat, r.lng], Math.max(map.getZoom(), 11), {duration: .6});
@@ -529,7 +530,7 @@ function renderChrome() {
     `<div><b>${CASES.length}</b>案件</div>` + TYPES.map(s => `<div><b>${nt(s.k)}</b>${s.k}</div>`).join('');
   document.getElementById('legend').innerHTML = '<b class="lh">狀態</b>' + usedS.map(s => `<div><i style="background:${s.c}"></i>${s.k}</div>`).join('') +
     '<hr><b class="lh">類型</b>' + TYPES.map(s => `<div class="lg">${shapeSVG(s.shape, rc('var(--mute)'), 12)}<span>${s.k}</span></div>`).join('') +
-    `<hr><b class="lh">延伸閱讀</b><label class="lg oi-toggle"><input type="checkbox" id="oiOn" ${showOI ? 'checked' : ''}><span>${oiIcon(13, false)} 《我們的島》專題 ${OI().filter(r => !r.field).length}</span></label><div class="lg" style="padding-left:20px">${oiIcon(12, true)}<span>島在現場 ${OI().filter(r => r.field).length}</span></div>`;
+    `<hr><b class="lh">延伸閱讀</b><label class="lg oi-toggle"><input type="checkbox" id="oiOn" ${showOI ? 'checked' : ''}><span>${oiIcon(13, false)} 《我們的島》專題 ${OI().filter(r => !r.field).length}</span></label><div class="lg" style="padding-left:20px">${oiIcon(12, true)}<span>島在現場 ${OI().filter(r => r.field).length}</span></div><div style="font-size:11px;color:var(--mute);padding-left:20px;max-width:150px;line-height:1.4">放大地圖或點選上方「我們的島」時顯示</div>`;
   document.getElementById('oiOn').onchange = e => { showOI = e.target.checked; drawOI(); renderQuick(); };
   document.getElementById('chips').innerHTML =
     `<div class="chips">${usedS.map(s => `<button class="chip" data-s="${s.k}" aria-pressed="${active.has(s.k)}" title="${esc(s.d)}"><i style="background:${s.c}"></i>${s.k} ${n(s.k)}</button>`).join('')}</div>` +
@@ -557,6 +558,7 @@ function renderQuick() {
 }
 function setQuick(k) {
   active = new Set(STATUS.map(s => s.k));
+  oiFieldAll = k === 'oi';
   if (k === 'all') { caseOn = true; activeT = new Set(TYPES.map(s => s.k)); showOI = true; }
   else if (k === 'cases') { caseOn = true; activeT = new Set(TYPES.map(s => s.k)); showOI = false; }
   else if (k === 'oi') { caseOn = false; showOI = true; }
@@ -708,7 +710,7 @@ function route() {
 addEventListener('hashchange', route);
 document.getElementById('q').addEventListener('input', e => { query = e.target.value.trim(); styleDots(); if (current) location.hash = ''; else renderHome(); });
 
-function start() { renderChrome(); renderLayers(); drawDots(); route(); }
+function start() { renderChrome(); renderLayers(); drawDots(); route(); map.on('zoomend', () => { if (showOI && !oiFieldAll) drawOI(); }); }
 start();
 loadSheet().then(ok => { if (ok) start(); });
 }

@@ -70,7 +70,19 @@ fs.writeFileSync(path.join(root, 'docs/institutions.js'), 'window.WAVE_INST = ' 
 const oi = JSON.parse(fs.readFileSync(path.join(root, 'data/ourisland.json'), 'utf8'));
 const OIB = 'https://ourisland.pts.org.tw/content/';
 for (const r of oi) { if (r.case && !ids.has(r.case)) throw new Error('我們的島未知案件 ' + r.case); if (!(r.lat > 10 && r.lng > 110)) throw new Error('我們的島缺座標 ' + r.id); }
-fs.writeFileSync(path.join(root, 'docs/ourisland.js'), 'window.WAVE_OI = ' + JSON.stringify(oi.map(r => ({ ...r, url: OIB + r.id, reports: r.reports.map(([id, t]) => ({ t, u: OIB + id })) }))) + ';\n');
+// 島在現場：依文字地名定位到鄉鎮代表點（或檔案中直接給的座標），同點者以螺旋微移避免重疊
+const { locate, nearest } = require('./gazetteer');
+const field = fs.readFileSync(path.join(root, 'data/ourisland_field.tsv'), 'utf8').trim().split('\n').slice(1).map(l => {
+  const [id, date, title, geo, kind, summary, cs] = l.split('\t');
+  const m = geo.match(/^(\d+\.\d+),(\d+\.\d+)(?:@(.+))?$/);
+  let loc = m ? { lat: +m[1], lng: +m[2], place: m[3] || '', prec: '地點' } : locate(geo);
+  if (!loc) throw new Error('島在現場無法定位 ' + id + ' ' + geo);
+  if (cs && !ids.has(cs)) throw new Error('島在現場未知案件 ' + cs);
+  return { id, field: true, title, latest: date, place: loc.place || nearest(loc.lat, loc.lng), prec: loc.prec, lat: loc.lat, lng: loc.lng, kind, summary, case: cs || '', reports: [] };
+});
+const seen = {};
+for (const r of field) { const k = r.lat.toFixed(3) + ',' + r.lng.toFixed(3); const n = seen[k] = (seen[k] || 0) + 1; if (n > 1) { const a = n * 2.4, d = 0.006 * Math.sqrt(n); r.lat = +(r.lat + d * Math.sin(a)).toFixed(4); r.lng = +(r.lng + d * Math.cos(a)).toFixed(4); } }
+fs.writeFileSync(path.join(root, 'docs/ourisland.js'), 'window.WAVE_OI = ' + JSON.stringify(oi.map(r => ({ ...r, url: OIB + r.id, reports: r.reports.map(([id, t]) => ({ t, u: OIB + id })) })).concat(field.map(r => ({ ...r, url: OIB + r.id })))) + ';\n');
 // 安置與代價指標
 const costs = fs.readFileSync(path.join(root, 'data/costs.tsv'), 'utf8').trim().split('\n').slice(1).map(l => { const [cs, key, value, as_of, voice, source, url] = l.split('\t'); return { case: cs, key, value, as_of: as_of || '', voice, source, url }; });
 for (const r of costs) { if (!ids.has(r.case)) throw new Error('代價指標未知案件 ' + r.case); if (!/^https?:\/\//.test(r.url)) throw new Error('代價指標缺來源 ' + r.case + ' ' + r.key); }
@@ -79,7 +91,7 @@ fs.writeFileSync(path.join(root, 'docs/costs.js'), 'window.WAVE_COSTS = ' + JSON
 const ovp = path.join(root, 'data/heritage_overlap.json');
 const overlaps = fs.existsSync(ovp) ? JSON.parse(fs.readFileSync(ovp, 'utf8')) : {};
 fs.writeFileSync(path.join(root, 'docs/overlap.js'), 'window.WAVE_OVERLAP = ' + JSON.stringify(overlaps) + ';\nwindow.WAVE_OVERLAP_READY = ' + fs.existsSync(ovp) + ';\n');
-require('./static-pages')({ root, cases, events, costs, inst, links, overlaps, oi });
+require('./static-pages')({ root, cases, events, costs, inst, links, overlaps, oi: oi.concat(field) });
 // 下載檔與更新紀錄
 const dl = path.join(root, 'docs/download'); fs.mkdirSync(dl, { recursive: true });
 fs.copyFileSync(path.join(root, 'sheet/cases.csv'), path.join(dl, 'cases.csv'));
