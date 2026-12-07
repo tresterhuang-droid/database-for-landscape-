@@ -1,907 +1,907 @@
 {
  "https://news.pts.org.tw/article/812941": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20261023013153/https://news.pts.org.tw/article/812941"
  },
  "https://news.pts.org.tw/article/641162": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260723130036/https://news.pts.org.tw/article/641162"
  },
  "https://www.cna.com.tw/news/asoc/202605060104.aspx": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20261129085555/https://www.cna.com.tw/news/asoc/202605060104.aspx"
  },
  "https://www.thenewslens.com/article/134462": {
   "status": 403,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20250722050737/https://www.thenewslens.com/article/134462"
  },
  "https://data.gov.tw/dataset/127668": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20250513231225/https://data.gov.tw/dataset/127668"
  },
  "https://news.pts.org.tw/article/400156": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260417002250/https://news.pts.org.tw/article/400156"
  },
  "https://news.pts.org.tw/article/400157": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260415032302/https://news.pts.org.tw/article/400157"
  },
  "https://newtalk.tw/news/view/2016-04-22/72456": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20201025024311/https://newtalk.tw/news/view/2016-04-22/72456"
  },
  "https://news.pts.org.tw/article/358881": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20220705060621/https://news.pts.org.tw/article/358881"
  },
  "https://www.nlma.gov.tw/filesys/file/chinese/committee/apc/apc256.pdf": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20261129083949/https://www.nlma.gov.tw/filesys/file/chinese/committee/apc/apc256.pdf"
  },
  "https://newtalk.tw/news/view/2011-01-05/11135": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20201029031236/https://newtalk.tw/news/view/2011-01-05/11135"
  },
  "https://tdr.lib.ntu.edu.tw/jspui/bitstream/123456789/5946/1/ntu-102-1.pdf": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20261129084010/https://tdr.lib.ntu.edu.tw/jspui/bitstream/123456789/5946/1/ntu-102-1.pdf"
  },
  "https://udn.com/news/story/7314/8950161": {
   "status": 404,
-  "checked": "2026-11-30",
-  "fails": 2,
+  "checked": "2026-12-07",
+  "fails": 3,
   "archive": null
  },
  "https://news.pts.org.tw/article/823034": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20261129084049/https://news.pts.org.tw/article/823034"
  },
  "https://news.pts.org.tw/article/815101": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260703042809/https://news.pts.org.tw/article/815101"
  },
  "https://news.ltn.com.tw/amp/news/politics/paper/1759766": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20261129084147/https://news.ltn.com.tw/amp/news/politics/paper/1759766"
  },
  "https://udn.com/news/story/7323/9192274": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
-  "archive": null
+  "archive": "https://web.archive.org/web/20261130012015/https://udn.com/news/story/7323/9192274"
  },
  "https://udn.com/news/story/7323/8990383": {
   "status": 404,
-  "checked": "2026-11-30",
-  "fails": 2,
+  "checked": "2026-12-07",
+  "fails": 3,
   "archive": "https://web.archive.org/web/20251014235042/https://udn.com/news/story/7323/8990383"
  },
  "https://data.gov.tw/dataset/121676": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20201020084546/https://data.gov.tw/dataset/121676"
  },
  "https://bstp.gov.taipei/download/臺北市北投士林科技園區案_區段徵收範圍—主要計畫.pdf": {
   "status": 404,
-  "checked": "2026-11-30",
-  "fails": 2,
+  "checked": "2026-12-07",
+  "fails": 3,
   "archive": null
  },
  "https://webgis.udd.gov.taipei/book/P099041.pdf": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": null
  },
  "https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/45371": {
-  "status": 200,
-  "checked": "2026-11-30",
+  "status": 403,
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": null
  },
  "https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/37731": {
-  "status": 200,
-  "checked": "2026-11-30",
+  "status": 403,
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20240611033139/https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/37731"
  },
  "https://today.line.me/tw/v2/article/WBYRDzg": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": null
  },
  "https://www.nownews.com/news/6861554": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260909192010/https://www.nownews.com/news/6861554"
  },
  "https://www.ctee.com.tw/news/20250528701043-431401": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": null
  },
  "https://wantrich.chinatimes.com/news/20260418900049-420501": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20261129084424/https://wantrich.chinatimes.com/news/20260418900049-420501"
  },
  "https://www.ctee.com.tw/news/20260408701282-431401": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260411064817/https://www.ctee.com.tw/news/20260408701282-431401"
  },
  "https://money.udn.com/money/amp/story/5621/9782753": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20261129084510/https://money.udn.com/money/amp/story/5621/9782753"
  },
  "https://udn.com/news/story/7323/9023809": {
   "status": 404,
-  "checked": "2026-11-30",
-  "fails": 2,
+  "checked": "2026-12-07",
+  "fails": 3,
   "archive": "https://web.archive.org/web/20260103051747/https://udn.com/news/story/7323/9023809"
  },
  "https://www.setn.com/klist/90369": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20261112222726/https://www.setn.com/klist/90369"
  },
  "https://www.cy.gov.tw/DocFiles/IFDEWebBBS_CY/Docs/101/3RD/02/93/Attach/機場A7糾正案文(定稿).docx": {
-  "status": 200,
-  "checked": "2026-11-30",
+  "status": 403,
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": null
  },
  "https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/45337": {
-  "status": 200,
-  "checked": "2026-11-30",
+  "status": 403,
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20250430142153/https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/45337"
  },
  "https://newtalk.tw/news/view/2015-08-24/63826": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20250808053459/https://newtalk.tw/news/view/2015-08-24/63826"
  },
  "https://news.pts.org.tw/article/431917": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260610153940/https://news.pts.org.tw/article/431917"
  },
  "https://www.gvm.com.tw/article/11764": {
   "status": 202,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260415032342/https://www.gvm.com.tw/article/11764"
  },
  "https://www.housefeel.com.tw/article?id=475": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": null
  },
  "https://news.pts.org.tw/article/696065": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260713063925/https://news.pts.org.tw/article/696065"
  },
  "https://news.pts.org.tw/article/492184": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20220604011158/https://news.pts.org.tw/article/492184"
  },
  "https://news.pts.org.tw/article/482774": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20230531162651/https://news.pts.org.tw/article/482774"
  },
  "https://news.ltn.com.tw/news/HsinchuCounty/breakingnews/5418590": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260428142859/https://news.ltn.com.tw/news/HsinchuCounty/breakingnews/5418590"
  },
  "https://news.pts.org.tw/article/442137": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260606081915/https://news.pts.org.tw/article/442137"
  },
  "https://www.twreporter.org/a/hsinchu-science-park-third": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260608135910/https://www.twreporter.org/a/hsinchu-science-park-third"
  },
  "https://udn.com/news/story/7324/8964311": {
   "status": 404,
-  "checked": "2026-11-30",
-  "fails": 2,
+  "checked": "2026-12-07",
+  "fails": 3,
   "archive": "https://web.archive.org/web/20250917090438/https://udn.com/news/story/7324/8964311"
  },
  "https://www.ctee.com.tw/news/20260918700016-431206": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260920164835/https://www.ctee.com.tw/news/20260918700016-431206"
  },
  "https://rdnet.taichung.gov.tw/media/427817/210200242496.pdf": {
   "status": "error",
-  "checked": "2026-11-30",
-  "fails": 2,
+  "checked": "2026-12-07",
+  "fails": 3,
   "archive": "https://web.archive.org/web/20260311130401/https://rdnet.taichung.gov.tw/media/427817/210200242496.pdf"
  },
  "https://www.storm.mg/article/202992": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260405194357/https://www.storm.mg/article/202992"
  },
  "https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/54689": {
-  "status": 200,
-  "checked": "2026-11-30",
+  "status": 403,
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20250414003312/https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/54689"
  },
  "https://www.gvm.com.tw/article/118999": {
   "status": 202,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260312225832/https://www.gvm.com.tw/article/118999"
  },
  "https://land.chcg.gov.tw/files/_@$110-0512第25次標單資料(全)PDF_32_1100412.pdf": {
   "status": 403,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20240629040046/https://land.chcg.gov.tw/files/_@$110-0512%E7%AC%AC25%E6%AC%A1%E6%A8%99%E5%96%AE%E8%B3%87%E6%96%99(%E5%85%A8)PDF_32_1100412.pdf"
  },
  "https://money.udn.com/money/amp/story/5621/9237534": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260113042147/https://money.udn.com/money/amp/story/5621/9237534"
  },
  "https://udn.com/news/story/7326/9140102": {
   "status": 404,
-  "checked": "2026-11-30",
-  "fails": 2,
+  "checked": "2026-12-07",
+  "fails": 3,
   "archive": "https://web.archive.org/web/20251203200948/https://udn.com/news/story/7326/9140102"
  },
  "https://udn.com/news/story/7240/9558493": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260611014848/https://udn.com/news/story/7240/9558493"
  },
  "https://udn.com/news/story/7240/9496192": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260713033928/https://udn.com/news/story/7240/9496192"
  },
  "https://money.udn.com/money/amp/story/5621/9756025": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20261129090030/https://money.udn.com/money/amp/story/5621/9756025"
  },
  "https://cna.com.tw/news/aloc/202609150134.aspx": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260919184239/https://www.cna.com.tw/news/aloc/202609150134.aspx"
  },
  "https://money.udn.com/money/amp/story/5621/9182697": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260923125048/https://money.udn.com/money/amp/story/5621/9182697"
  },
  "https://news.pts.org.tw/article/819502": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260731110811/https://news.pts.org.tw/article/819502"
  },
  "https://today.line.me/tw/v3/article/ZaRBPKr": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20261116154223/https://today.line.me/tw/v3/article/ZaRBPKr"
  },
  "https://news.pts.org.tw/article/666064": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260810205607/https://news.pts.org.tw/article/666064"
  },
  "https://www.ctee.com.tw/news/20260612701606-431401": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20261129090116/https://www.ctee.com.tw/news/20260612701606-431401"
  },
  "https://news.ltn.com.tw/news/life/breakingnews/5414365": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260425055756/https://news.ltn.com.tw/news/life/breakingnews/5414365"
  },
  "https://money.udn.com/money/story/5621/9057614": {
   "status": 404,
-  "checked": "2026-11-30",
-  "fails": 2,
+  "checked": "2026-12-07",
+  "fails": 3,
   "archive": "https://web.archive.org/web/20251008124128/https://money.udn.com/money/story/5621/9057614"
  },
  "https://www.thenewslens.com/article/23275": {
   "status": 403,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": null
  },
  "https://www.nownews.com/news/3838285": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20210125075913/https://www.nownews.com/news/3838285"
  },
  "https://xintai.ntpc.gov.tw/userfiles/1110700/files/%E6%96%B0%E3%80%81%E6%B3%B0%E5%A1%AD%E4%BB%94%E5%9C%B3%E7%AC%AC%E4%BA%8C%E5%8D%80%E5%B8%82%E5%9C%B0%E9%87%8D%E5%8A%83%E8%AA%AA%E6%98%8E%E6%9C%83%E7%B0%A1%E5%A0%B1.pdf": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260106044745/https://xintai.ntpc.gov.tw/userfiles/1110700/files/%E6%96%B0%E3%80%81%E6%B3%B0%E5%A1%AD%E4%BB%94%E5%9C%B3%E7%AC%AC%E4%BA%8C%E5%8D%80%E5%B8%82%E5%9C%B0%E9%87%8D%E5%8A%83%E8%AA%AA%E6%98%8E%E6%9C%83%E7%B0%A1%E5%A0%B1.pdf"
  },
  "https://news.pts.org.tw/article/796508": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260613130819/https://news.pts.org.tw/article/796508"
  },
  "https://udn.com/news/story/7325/8890046": {
   "status": 404,
-  "checked": "2026-11-30",
-  "fails": 2,
+  "checked": "2026-12-07",
+  "fails": 3,
   "archive": "https://web.archive.org/web/20250723142359/https://udn.com/news/story/7325/8890046"
  },
  "https://udn.com/news/story/7321/9110334": {
   "status": 404,
-  "checked": "2026-11-30",
-  "fails": 2,
+  "checked": "2026-12-07",
+  "fails": 3,
   "archive": "https://web.archive.org/web/20251031184725/https://udn.com/news/story/7321/9110334"
  },
  "https://news.pts.org.tw/article/754552": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260809071843/https://news.pts.org.tw/article/754552"
  },
  "https://cons.judicial.gov.tw/download/download.aspx?id=497841": {
   "status": "error",
-  "checked": "2026-11-30",
-  "fails": 2,
+  "checked": "2026-12-07",
+  "fails": 3,
   "archive": null
  },
  "https://news.pts.org.tw/article/665851": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260809190332/https://news.pts.org.tw/article/665851"
  },
  "https://ec.ltn.com.tw/article/breakingnews/1808570": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20220815123835/https://ec.ltn.com.tw/article/breakingnews/1808570"
  },
  "https://news.pts.org.tw/article/333354": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20160901140249/http://news.pts.org.tw/article/333354"
  },
  "https://www.businesstoday.com.tw/article/category/80392/post/201403200015/": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260508083158/https://www.businesstoday.com.tw/article/category/80392/post/201403200015/"
  },
  "https://www.ettoday.net/news/20180201/1104926.htm": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260616121256/https://www.ettoday.net/news/20180201/1104926.htm"
  },
  "https://www.thenewslens.com/article/75349": {
   "status": 403,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260116020755/https://www.thenewslens.com/article/75349"
  },
  "https://www.mirrormedia.mg/story/20171027pol008": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20261129084933/https://www.mirrormedia.mg/story/20171027pol008"
  },
  "https://ec.ltn.com.tw/article/paper/1463574": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20221118001212/https://ec.ltn.com.tw/article/paper/1463574"
  },
  "https://www.mirrormedia.mg/story/20170830inv001": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20261129085005/https://www.mirrormedia.mg/story/20170830inv001"
  },
  "https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/76337": {
-  "status": 200,
-  "checked": "2026-11-30",
+  "status": 403,
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": null
  },
  "https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/4412": {
-  "status": 200,
-  "checked": "2026-11-30",
+  "status": 403,
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20261129085119/https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/4412"
  },
  "https://news.pts.org.tw/article/276186": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": null
  },
  "https://newtalk.tw/news/view/2013-02-23/33894": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
-  "archive": null
+  "archive": "https://web.archive.org/web/20261130012600/https://newtalk.tw/news/view/2013-02-23/33894"
  },
  "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E6%96%87%E5%8C%96%E8%B3%87%E7%94%A2%E7%81%AB%E7%81%BD%E5%88%97%E8%A1%A8": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260128211826/https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E6%96%87%E5%8C%96%E8%B3%87%E7%94%A2%E7%81%AB%E7%81%BD%E5%88%97%E8%A1%A8"
  },
  "https://zh.wikipedia.org/zh-tw/臺灣文化資產火災列表": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20220703041247/https://zh.wikipedia.org/zh-tw/%E8%87%BA%E7%81%A3%E6%96%87%E5%8C%96%E8%B3%87%E7%94%A2%E7%81%AB%E7%81%BD%E5%88%97%E8%A1%A8"
  },
  "https://udn.com/news/story/7327/9599208": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260727030435/https://udn.com/news/story/7327/9599208"
  },
  "https://www.taiwannews.com.tw/news/4800780": {
   "status": 403,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260511122452/https://www.taiwannews.com.tw/news/4800780"
  },
  "https://news.pts.org.tw/article/418607": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20221205043735/https://news.pts.org.tw/article/418607"
  },
  "https://spectralcodex.com/madou-xie-family-house/": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": null
  },
  "https://news.ltn.com.tw/news/Taipei/paper/1406675": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": null
  },
  "https://news.pts.org.tw/article/512001": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20261116054446/https://news.pts.org.tw/article/512001"
  },
  "https://news.pts.org.tw/article/472928": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20261116054446/https://news.pts.org.tw/article/472928"
  },
  "https://www.thenewslens.com/article/133932": {
   "status": 403,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20230627003053/https://www.thenewslens.com/article/133932"
  },
  "https://news.pts.org.tw/article/799873": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260521072356/https://news.pts.org.tw/article/799873"
  },
  "https://ourisland.pts.org.tw/content/11336": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260416212531/https://ourisland.pts.org.tw/content/11336"
  },
  "https://www.cna.com.tw/news/aloc/202506200336.aspx": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20251226131925/https://www.cna.com.tw/news/aloc/202506200336.aspx"
  },
  "https://news.pts.org.tw/article/765371": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260414222237/https://news.pts.org.tw/article/765371"
  },
  "https://news.pts.org.tw/article/492722": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20220604012313/https://news.pts.org.tw/article/492722"
  },
  "https://wantrich.chinatimes.com/news/20230421900708-420501": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20261129090454/https://wantrich.chinatimes.com/news/20230421900708-420501"
  },
  "https://news.pts.org.tw/article/619612": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20230203190928/https://news.pts.org.tw/article/619612"
  },
  "https://www.nownews.com/news/6089197": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20261129090624/https://www.nownews.com/news/6089197"
  },
  "https://technews.tw/?p=1309762": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20241124182644/https://technews.tw/?p=1309762"
  },
  "https://news.pts.org.tw/article/427572": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20231001105208/https://news.pts.org.tw/article/427572"
  },
  "https://www.thenewslens.com/article/3754": {
   "status": 403,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": null
  },
  "https://udn.com/news/story/7321/8966683": {
   "status": 404,
-  "checked": "2026-11-30",
-  "fails": 2,
+  "checked": "2026-12-07",
+  "fails": 3,
   "archive": "https://web.archive.org/web/20250827085025/https://udn.com/news/story/7321/8966683"
  },
  "https://news.pts.org.tw/article/425656": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20240125024959/https://news.pts.org.tw/article/425656"
  },
  "https://www.nownews.com/news/3540441": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20250221130020/https://www.nownews.com/news/3540441"
  },
  "https://news.ltn.com.tw/news/life/breakingnews/2872904": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20240124032753/https://news.ltn.com.tw/news/life/breakingnews/2872904"
  },
  "https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/53977": {
-  "status": 200,
-  "checked": "2026-11-30",
+  "status": 403,
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20220629103001/https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/53977"
  },
  "https://www.thenewslens.com/article/23112": {
   "status": 403,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": null
  },
  "https://news.pts.org.tw/article/410259": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20231005030502/https://news.pts.org.tw/article/410259"
  },
  "https://newtalk.tw/news/view/2026-05-06/1033570": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260610063745/https://newtalk.tw/news/view/2026-05-06/1033570"
  },
  "https://news.pts.org.tw/hotTopic/65": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20261118082310/https://news.pts.org.tw/hotTopic/65"
  },
  "https://www.housefeel.com.tw/article/%e6%a1%83%e5%9c%92%e8%88%aa%e7%a9%ba%e5%9f%8e-%e7%ac%ac%e4%b8%89%e8%b7%91%e9%81%93-%e5%8d%80%e6%ae%b5%e5%be%b5%e6%94%b6-%e7%88%ad%e8%ad%b0": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260719061844/https://www.housefeel.com.tw/article/%E6%A1%83%E5%9C%92%E8%88%AA%E7%A9%BA%E5%9F%8E-%E7%AC%AC%E4%B8%89%E8%B7%91%E9%81%93-%E5%8D%80%E6%AE%B5%E5%BE%B5%E6%94%B6-%E7%88%AD%E8%AD%B0/"
  },
  "https://www.setn.com/klist/8698": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": null
  },
  "https://news.pts.org.tw/article/809685": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260723130034/https://news.pts.org.tw/article/809685"
  },
  "https://news.pts.org.tw/article/811640": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260808220530/https://news.pts.org.tw/article/811640"
  },
  "https://www.thenewslens.com/article/28121": {
   "status": 403,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20240413191209/https://www.thenewslens.com/article/28121"
  },
  "https://newtalk.tw/news/view/2010-07-22/6729": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": null
  },
  "https://newtalk.tw/news/view/2017-05-16/86868": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20210124155116/https://newtalk.tw/news/view/2017-05-16/86868"
  },
  "https://landeconomics.nccu.edu.tw/upload/29/download_file/5146/18-01-3區段徵收計畫範圍內外農地所有權人對農地價值功能認知之差異比較-以苗栗縣後龍鎮灣寶里為例_王玉真,李承嘉,吳貞儀.pdf": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260813124106/http://landeconomics.nccu.edu.tw/upload/29/download_file/5146/18-01-3%E5%8D%80%E6%AE%B5%E5%BE%B5%E6%94%B6%E8%A8%88%E7%95%AB%E7%AF%84%E5%9C%8D%E5%85%A7%E5%A4%96%E8%BE%B2%E5%9C%B0%E6%89%80%E6%9C%89%E6%AC%8A%E4%BA%BA%E5%B0%8D%E8%BE%B2%E5%9C%B0%E5%83%B9%E5%80%BC%E5%8A%9F%E8%83%BD%E8%AA%8D%E7%9F%A5%E4%B9%8B%E5%B7%AE%E7%95%B0%E6%AF%94%E8%BC%83-%E4%BB%A5%E8%8B%97%E6%A0%97%E7%B8%A3%E5%BE%8C%E9%BE%8D%E9%8E%AE%E7%81%A3%E5%AF%B6%E9%87%8C%E7%82%BA%E4%BE%8B_%E7%8E%8B%E7%8E%89%E7%9C%9F,%E6%9D%8E%E6%89%BF%E5%98%89,%E5%90%B3%E8%B2%9E%E5%84%80.pdf"
  },
  "https://news.pts.org.tw/video/20138": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": null
  },
  "https://www.laws.taipei.gov.tw/law/LawSearch/LawExport/FL046570?type=0": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": null
  },
  "https://www.setn.com/klist/20792": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
-  "archive": null
+  "archive": "https://web.archive.org/web/20261130012957/https://www.setn.com/klist/20792"
  },
  "https://www.news.taichung.gov.tw/media/750568/水湳經貿園區各項建設.odt": {
   "status": "error",
-  "checked": "2026-11-30",
-  "fails": 2,
+  "checked": "2026-12-07",
+  "fails": 3,
   "archive": null
  },
  "https://www.nantun.taichung.gov.tw/media/945018/附件1.odt": {
   "status": "error",
-  "checked": "2026-11-30",
-  "fails": 2,
+  "checked": "2026-12-07",
+  "fails": 3,
   "archive": null
  },
  "https://news.pts.org.tw/article/486332": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20230720023501/https://news.pts.org.tw/article/486332"
  },
  "https://newtalk.tw/news/view/2020-06-22/425044": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20201014122810/https://newtalk.tw/news/view/2020-06-22/425044"
  },
  "https://news.pts.org.tw/article/657170": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20230920005235/https://news.pts.org.tw/article/657170"
  },
  "https://news.pts.org.tw/article/730739": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260822191447/https://news.pts.org.tw/article/730739"
  },
  "https://udn.com/news/story/7323/9278186": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260120184434/https://udn.com/news/story/7323/9278186"
  },
  "https://news.pts.org.tw/article/403725": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260812015928/https://news.pts.org.tw/article/403725"
  },
  "https://news.pts.org.tw/article/813984": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20261129091043/https://news.pts.org.tw/article/813984"
  },
  "https://news.pts.org.tw/article/381411": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260508091210/https://news.pts.org.tw/article/381411"
  },
  "https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/27535": {
-  "status": 200,
-  "checked": "2026-11-30",
+  "status": 403,
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": null
  },
  "https://news.pts.org.tw/article/482814": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20250722094735/https://news.pts.org.tw/article/482814"
  },
  "https://www.businesstoday.com.tw/article/category/80404/post/201109150036/": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260825204827/https://www.businesstoday.com.tw/article/category/80404/post/201109150036/"
  },
  "https://money.udn.com/money/story/5635/9219085": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260101230731/https://money.udn.com/money/story/5635/9219085"
  },
  "https://www-ws.gov.taipei/001/Upload/305/relfile/11455/4360/26a257be-d184-4cc5-8be7-1a139233896e.pdf": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20250413215608/https://www-ws.gov.taipei/001/Upload/305/relfile/11455/4360/26a257be-d184-4cc5-8be7-1a139233896e.pdf"
  },
  "https://hue.repo.nii.ac.jp/record/375/files/kenkyu2017400310.pdf": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20250607090134/https://hue.repo.nii.ac.jp/record/375/files/kenkyu2017400310.pdf"
  },
  "https://laws.gov.taipei/law/Judge/CourtContent/D,709": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": null
  },
  "https://www.president.gov.tw/File/Doc/ffe20722-7abf-4a60-95a0-6edd8a03790f": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20251021125219/https://www.president.gov.tw/File/Doc/ffe20722-7abf-4a60-95a0-6edd8a03790f"
  },
  "https://zh.wikisource.org/wiki/%E6%9A%AB%E5%AE%9A%E5%8F%A4%E8%B9%9F%E6%A2%9D%E4%BB%B6%E5%8F%8A%E7%A8%8B%E5%BA%8F%E8%BE%A6%E6%B3%95_(%E6%B0%91%E5%9C%8B94%E5%B9%B4)": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260713131756/https://zh.wikisource.org/wiki/%E6%9A%AB%E5%AE%9A%E5%8F%A4%E8%B9%9F%E6%A2%9D%E4%BB%B6%E5%8F%8A%E7%A8%8B%E5%BA%8F%E8%BE%A6%E6%B3%95_(%E6%B0%91%E5%9C%8B94%E5%B9%B4)"
  },
  "https://laws.gov.taipei/law/LawSearch/LawExport/FL003242?type=0": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": null
  },
  "https://www.thenewslens.com/article/111084": {
   "status": 403,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20230627075949/https://www.thenewslens.com/article/111084"
  },
  "https://www.setn.com/klist/710": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": null
  },
  "https://laws.gov.taipei/law/Judge/CourtContent/D,732": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": null
  },
  "https://www.president.gov.tw/PORTALS/0/BULLETINS/PAPER/PDF/7257-3.PDF": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20250708183027/https://www.president.gov.tw/PORTALS/0/BULLETINS/PAPER/PDF/7257-3.PDF"
  },
  "https://laws.gov.taipei/law/Judge/CourtContent/D,739": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": null
  },
  "https://laws.gov.taipei/Law/LawSearch/LawRelateCourt/FL013073?no=7": {
   "status": 200,
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "fails": 0,
   "archive": "https://web.archive.org/web/20260124184355/https://laws.gov.taipei/Law/LawSearch/LawRelateCourt/FL013073?no=7"
  }
